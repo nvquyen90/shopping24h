@@ -399,6 +399,31 @@
   /* v6: icon menu */
   .menu a { display: flex; align-items: center; gap: 10px; }
   .menu a svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+
+  /* v7: nút liên hệ nổi */
+  .chat-fab {
+    position: fixed; right: 18px; bottom: 76px; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--navy); color: #fff; border: none; cursor: pointer; z-index: 45;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .chat-fab:hover { background: var(--navy-2); transform: translateY(-2px); }
+  .chat-fab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .chat-panel {
+    position: fixed; right: 18px; bottom: 140px; width: 280px; max-width: calc(100vw - 36px);
+    background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 12px 32px rgba(15,27,45,0.18);
+    padding: 18px; z-index: 46; display: none;
+  }
+  .chat-panel.show { display: block; }
+  .chat-panel h4 { margin: 0 0 4px; color: var(--navy); font-size: 1.05rem; }
+  .chat-panel p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+  .chat-panel a.chat-item {
+    display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px;
+    border: 1px solid var(--border); text-decoration: none; color: var(--text); font-weight: 600; margin-bottom: 8px; font-size: 0.93rem;
+  }
+  .chat-panel a.chat-item:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .chat-panel a.chat-item svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .chat-panel .chat-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 4px 0 0; }
 </style>
 <script type="application/ld+json">
 {
@@ -540,6 +565,40 @@
   });
   var btn = document.getElementById('menuBtn');
   btn.addEventListener('click', function(){ document.getElementById('menu').classList.toggle('open'); });
+})();
+</script>
+
+<button class="chat-fab" id="chatFab" aria-label="Mở liên hệ" aria-controls="chatPanel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Liên hệ shopping24h">
+  <h4>Bạn cần hỗ trợ?</h4>
+  <p>Gửi tin nhắn cho chúng tôi, chúng tôi sẽ phản hồi trong 2 đến 3 ngày làm việc.</p>
+  <a class="chat-item" href="mailto:trailuongtai01@gmail.com">
+    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg>
+    Gửi email
+  </a>
+  <a class="chat-item" href="lien-he.html">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Trang liên hệ và câu hỏi thường gặp
+  </a>
+  <button class="chat-close" id="chatClose">Đóng</button>
+</div>
+<script>
+(function(){
+  var fab = document.getElementById('chatFab');
+  var panel = document.getElementById('chatPanel');
+  var close = document.getElementById('chatClose');
+  function setOpen(open){
+    panel.classList.toggle('show', open);
+    fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  fab.addEventListener('click', function(e){ e.stopPropagation(); setOpen(!panel.classList.contains('show')); });
+  close.addEventListener('click', function(){ setOpen(false); });
+  document.addEventListener('click', function(e){
+    if (!panel.contains(e.target) && e.target !== fab) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
 })();
 </script>
 </body>
