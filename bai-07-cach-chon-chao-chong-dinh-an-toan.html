@@ -376,6 +376,25 @@
   @media (max-width: 960px) {
     .menu a { white-space: nowrap; }
   }
+/* v5: thẻ sản phẩm đều nhau, nút căn thẳng hàng; trang chi tiết riêng */
+  .pcard { height: 100%; }
+  .pbody { display: flex; flex-direction: column; flex-grow: 1; }
+  .pfoot { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pfoot .btn-detail, .pfoot .buy-btn {
+    flex: 1 1 140px; text-align: center; justify-content: center; text-decoration: none;
+    padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+  }
+  .btn-detail { background: var(--navy); color: #fff; }
+  .btn-detail:hover { background: var(--navy-2); }
+  .pfoot .buy-btn { border: 1px solid var(--border); background: #fff; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+  .pfoot .buy-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .pcard .pbody p.short { min-height: 4.2em; }
+  .crumb { font-size: 0.9rem; margin-bottom: 14px; }
+  .crumb a { color: var(--muted); text-decoration: none; }
+  .crumb a:hover { color: var(--accent-dark); }
+  .product-hero { width: 100%; max-width: 620px; display: block; margin: 8px auto 18px; border-radius: 14px; }
+  .product-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+  .product-actions a { flex: 1 1 200px; text-align: center; }
 </style>
 <script type="application/ld+json">
 {
@@ -452,7 +471,24 @@
         <p>Dùng lửa vừa phải, tránh đun chảo không có thức ăn ở nhiệt cao, và dùng đũa gỗ hoặc silicon thay vì dụng cụ kim loại.</p>
         <h2>Kết luận</h2>
         <p>Một chiếc chảo chống dính tốt là chiếc có lớp phủ rõ nguồn gốc, đáy dày và được dùng đúng cách.</p>
-      </article></div></section>
+      
+      <div class="rel-products">
+        <h2>Sản phẩm liên quan</h2>
+        <div class="pgrid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+        <div class="pcard">
+          <img src="bo-chao-redchef-9-mon.jpg" alt="Bộ 9 nồi chảo chống dính Redchef">
+          <div class="pbody">
+            <h3>Bộ 9 nồi chảo chống dính Redchef</h3>
+            <p class="short">Bộ 9 món, lớp phủ gốm không chứa PFAS, PTFE, PFOA, tay cầm tháo rời.</p>
+            <div class="pfoot">
+              <a class="btn-detail" href="san-pham-bo-chao-redchef-9-mon.html">Xem chi tiết</a>
+              <a class="buy-btn" href="https://s.lazada.vn/s.ZY9Hcj?t=p-i3ZYNO6-sHGElco" rel="nofollow sponsored" target="_blank"><span class="dot lazada"></span>Lazada</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </article></div></section>
 </main>
 
 <footer>
