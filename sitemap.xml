@@ -250,4 +250,19 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://shopping24h.ggff.net/bai-23-cach-chon-may-ep-trai-cay-ly-tam-ong-nap-lon-cho-nha-ban-ron.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shopping24h.ggff.net/bai-24-bo-dao-keo-nha-bep-kem-gia-cam-co-gi-tien-loi.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shopping24h.ggff.net/bai-25-chon-binh-giu-nhiet-dung-tich-lon-cho-gia-dinh-va-da-ngoai.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
