@@ -405,6 +405,31 @@
   .chat-panel a.chat-item:hover { border-color: var(--accent); color: var(--accent-dark); }
   .chat-panel a.chat-item svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .chat-panel .chat-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 4px 0 0; }
+
+  /* v8: mục lục và chia sẻ */
+  .toc { background:#f7f9fc; border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin:18px 0 26px; }
+  .toc strong { display:block; color:var(--navy); margin-bottom:8px; }
+  .toc ol { margin:0; padding-left:20px; }
+  .toc li { margin:4px 0; }
+  .toc a { color:var(--text); text-decoration:none; }
+  .toc a:hover { color:var(--accent-dark); }
+  .share-box { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:28px 0 8px; padding-top:18px; border-top:1px solid var(--border); }
+  .share-box span { font-weight:600; color:var(--navy); margin-right:4px; }
+  .share-box a, .share-box button { font-size:0.88rem; padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--text); text-decoration:none; cursor:pointer; font-family:inherit; }
+  .share-box a:hover, .share-box button:hover { border-color:var(--accent); color:var(--accent-dark); }
+
+  /* v10: tiện ích bài viết */
+  .rel-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); margin:12px 0 4px; }
+  .rel-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px; text-decoration:none; color:var(--text); display:block; }
+  .rel-card:hover { border-color:var(--accent); }
+  .rel-card strong { display:block; color:var(--navy); font-size:0.98rem; line-height:1.35; margin-bottom:6px; }
+  .rel-card span { color:var(--muted); font-size:0.85rem; }
+  .crumb-line { font-size:0.88rem; color:var(--muted); margin-bottom:12px; }
+  .crumb-line a { color:var(--muted); text-decoration:none; }
+  .crumb-line a:hover { color:var(--accent-dark); }
+  .fbtn { border:1px solid var(--border); background:#fff; color:var(--text); padding:8px 14px; border-radius:999px; font-size:0.9rem; cursor:pointer; font-family:inherit; }
+  .fbtn:hover { border-color:var(--accent); }
+  .fbtn.on { background:var(--navy); color:#fff; border-color:var(--navy); }
 </style>
 <script type="application/ld+json">
 {
@@ -471,8 +496,9 @@
 
 <main>
 <section><div class="wrap"><article class="article">
-        <div class="meta"><a href="baiviet.html">← Về danh sách bài viết</a></div>
-        <h1>Máy hút bụi cầm tay: chọn theo nhu cầu</h1>
+        <div class="meta"><a href="baiviet.html">← Về danh sách bài viết</a> · Khoảng 2 phút đọc</div>
+        <div class="crumb-line"><a href="index.html">Trang chủ</a> / <a href="baiviet.html">Bài viết</a> / Máy hút bụi cầm tay: chọn theo nhu cầu</div>
+      <h1>Máy hút bụi cầm tay: chọn theo nhu cầu</h1>
         <div class="byline meta">Tác giả: <a href="ve-chung-toi.html">shopping24h</a> · Cập nhật: 29/11/2026</div>
         <p>Máy hút bụi cầm tay tiện cho việc dọn dẹp nhanh, nhưng mỗi loại phù hợp với không gian và thói quen khác nhau.</p>
         <h2>Có dây hay không dây</h2>
@@ -483,7 +509,10 @@
         <p>Đầu hút khe, đầu chải và vòi dài là những phụ kiện hữu ích cho sofa, góc tủ và rèm.</p>
         <h2>Kết luận</h2>
         <p>Nếu nhà bạn chủ yếu là sàn và thảm nhỏ, máy không dây nhẹ là đủ. Với nhà rộng hoặc nhiều thú cưng, nên cân nhắc loại mạnh hơn.</p>
-      </article></div></section>
+      
+      <h2>Bài viết liên quan</h2>
+      <div class="rel-grid"><a class="rel-card" href="bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html"><strong>Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html"><strong>Cách chọn máy xay sinh tố cho người mới</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html"><strong>Máy ép chậm và máy ép li tâm khác nhau thế nào?</strong><span>Khoảng 2 phút đọc</span></a></div>
+    </article></div></section>
 </main>
 
 <footer>
@@ -563,6 +592,40 @@
     if (!panel.contains(e.target) && e.target !== fab) setOpen(false);
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script>
+(function(){
+  var art = document.querySelector('.article');
+  if (!art) return;
+  var h2s = art.querySelectorAll(':scope > h2');
+  if (h2s.length >= 3) {
+    var toc = document.createElement('nav');
+    toc.className = 'toc';
+    var html = '<strong>Nội dung bài viết</strong><ol>';
+    h2s.forEach(function(h, i){
+      if (!h.id) h.id = 'muc-' + (i + 1);
+      html += '<li><a href="#' + h.id + '">' + h.textContent + '</a></li>';
+    });
+    html += '</ol>';
+    toc.innerHTML = html;
+    var anchor = art.querySelector('.meta') || art.querySelector('h1');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(toc, anchor.nextSibling);
+  }
+  var url = encodeURIComponent(location.href);
+  var title = encodeURIComponent(document.title);
+  var box = document.createElement('div');
+  box.className = 'share-box';
+  box.innerHTML = '<span>Chia sẻ:</span>' +
+    '<a href="https://www.facebook.com/sharer/sharer.php?u=' + url + '" target="_blank" rel="noopener">Facebook</a>' +
+    '<a href="https://twitter.com/intent/tweet?url=' + url + '&text=' + title + '" target="_blank" rel="noopener">X</a>' +
+    '<button type="button" id="copyLink">Sao chép liên kết</button>';
+  art.appendChild(box);
+  document.getElementById('copyLink').addEventListener('click', function(){
+    navigator.clipboard.writeText(location.href).then(function(){
+      document.getElementById('copyLink').textContent = 'Đã sao chép';
+    });
+  });
 })();
 </script>
 </body>

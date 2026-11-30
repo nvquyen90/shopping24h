@@ -454,6 +454,11 @@
   .chat-panel a.chat-item:hover { border-color: var(--accent); color: var(--accent-dark); }
   .chat-panel a.chat-item svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .chat-panel .chat-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 4px 0 0; }
+
+  /* v8: bộ lọc và bảng so sánh */
+  .fbtn { border:1px solid var(--border); background:#fff; color:var(--text); padding:8px 14px; border-radius:999px; font-size:0.9rem; cursor:pointer; font-family:inherit; }
+  .fbtn:hover { border-color:var(--accent); }
+  .fbtn.on { background:var(--navy); color:#fff; border-color:var(--navy); }
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -504,8 +509,18 @@
       <strong>Công bố:</strong> Một số liên kết trong bài là liên kết tiếp thị liên kết. Nếu bạn mua qua các liên kết này, shopping24h có thể nhận hoa hồng mà không tính thêm chi phí cho bạn. Điều này không ảnh hưởng đến cách chúng tôi đánh giá sản phẩm.
     </div>
 
+    
+    <div class="filters" id="filters" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px;">
+      <button class="fbtn on" data-f="all">Tất cả</button>
+      <button class="fbtn" data-f="nau">Nấu ăn</button>
+      <button class="fbtn" data-f="bep">Bếp</button>
+      <button class="fbtn" data-f="pha-che">Pha chế</button>
+      <button class="fbtn" data-f="loc-nuoc">Lọc nước</button>
+      <button class="fbtn" data-f="lanh">Làm lạnh</button>
+      <button class="fbtn" data-f="an-ninh">An ninh</button>
+    </div>
     <div class="pgrid">
-      <div class="pcard">
+      <div class="pcard" data-cat="nau">
         <img src="noi-chien-15l-2.jpg" alt="Nồi chiên không dầu 15 lít 1500W">
         <div class="pbody">
           <div class="tag">Nồi chiên không dầu</div>
@@ -517,7 +532,7 @@
           </div>
         </div>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-cat="lanh">
         <img src="tu-lanh-inox-4-canh.jpg" alt="Tủ lạnh inox 4 cánh hai nhiệt độ">
         <div class="pbody">
           <div class="tag">Tủ lạnh nhà hàng</div>
@@ -529,7 +544,7 @@
           </div>
         </div>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-cat="an-ninh">
         <img src="kerui-bo-bao-dong.jpg" alt="Bộ báo động KERUI 4.3 inch">
         <div class="pbody">
           <div class="tag">Hệ thống an ninh</div>
@@ -541,7 +556,7 @@
           </div>
         </div>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-cat="loc-nuoc">
         <img src="may-loc-nuoc-kangaroo-kg11s9-h4.jpg" alt="Máy lọc nước Kangaroo KG11S9-H4">
         <div class="pbody">
           <div class="tag">Máy lọc nước</div>
@@ -553,7 +568,7 @@
           </div>
         </div>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-cat="nau">
         <img src="noi-com-philips-hd3170.jpg" alt="Nồi cơm điện tử mini Philips HD3170">
         <div class="pbody">
           <div class="tag">Nồi cơm điện</div>
@@ -565,7 +580,7 @@
           </div>
         </div>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-cat="pha-che">
         <img src="may-xay-nau-kangaroo-kgnm135b01.jpg" alt="Máy xay nấu đa năng Kangaroo KGNM135B01">
         <div class="pbody">
           <div class="tag">Máy xay nấu đa năng</div>
@@ -577,7 +592,7 @@
           </div>
         </div>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-cat="bep">
         <img src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Bếp từ đôi Kangaroo KGIC38D1C">
         <div class="pbody">
           <div class="tag">Bếp từ</div>
@@ -589,7 +604,7 @@
           </div>
         </div>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-cat="nau">
         <img src="bo-chao-redchef-9-mon.jpg" alt="Bộ 9 nồi chảo chống dính Redchef">
         <div class="pbody">
           <div class="tag">Đồ nấu bếp</div>
@@ -601,7 +616,7 @@
           </div>
         </div>
       </div>
-      <div class="pcard">
+      <div class="pcard" data-cat="pha-che">
         <img src="may-xay-ca-phe-wancle.jpg" alt="Máy xay cà phê điện Wancle">
         <div class="pbody">
           <div class="tag">Máy pha cà phê</div>
@@ -614,6 +629,26 @@
         </div>
       </div>
     </div>
+    <h2 style="color:var(--navy);margin-top:34px;">Bảng so sánh nhanh</h2>
+    <p style="color:var(--muted);font-size:0.92rem;">Thông số theo mô tả của nhà sản xuất hoặc người bán. Ô để trống là thông tin chưa có, nên kiểm tra trước khi mua.</p>
+    <div style="overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:14px;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.92rem;min-width:620px;">
+        <thead><tr style="background:#f5f7fa;text-align:left;">
+          <th style="padding:12px;">Sản phẩm</th><th style="padding:12px;">Công suất</th><th style="padding:12px;">Dung tích</th><th style="padding:12px;">Bảo hành</th><th style="padding:12px;">Phù hợp với</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:12px;border-top:1px solid var(--border);">Nồi chiên không dầu 15 lít</td><td style="padding:12px;border-top:1px solid var(--border);">1500W</td><td style="padding:12px;border-top:1px solid var(--border);">15 lít</td><td style="padding:12px;border-top:1px solid var(--border);">12 tháng</td><td style="padding:12px;border-top:1px solid var(--border);">Nấu cho đông người</td></tr>
+          <tr><td style="padding:12px;border-top:1px solid var(--border);">Bộ 9 nồi chảo Redchef</td><td style="padding:12px;border-top:1px solid var(--border);">—</td><td style="padding:12px;border-top:1px solid var(--border);">Size 18 và 20 cm</td><td style="padding:12px;border-top:1px solid var(--border);">1 năm</td><td style="padding:12px;border-top:1px solid var(--border);">Căn hộ, bếp nhỏ</td></tr>
+          <tr><td style="padding:12px;border-top:1px solid var(--border);">Bếp từ đôi Kangaroo KGIC38D1C</td><td style="padding:12px;border-top:1px solid var(--border);">3800W (tối đa 2200W mỗi vùng)</td><td style="padding:12px;border-top:1px solid var(--border);">2 vùng nấu</td><td style="padding:12px;border-top:1px solid var(--border);">24 tháng</td><td style="padding:12px;border-top:1px solid var(--border);">Nấu 2 món cùng lúc</td></tr>
+          <tr><td style="padding:12px;border-top:1px solid var(--border);">Máy xay nấu Kangaroo KGNM135B01</td><td style="padding:12px;border-top:1px solid var(--border);">1350W</td><td style="padding:12px;border-top:1px solid var(--border);">1,35 lít</td><td style="padding:12px;border-top:1px solid var(--border);">12 tháng</td><td style="padding:12px;border-top:1px solid var(--border);">Sữa hạt, súp, cháo</td></tr>
+          <tr><td style="padding:12px;border-top:1px solid var(--border);">Máy lọc nước Kangaroo KG11S9-H4</td><td style="padding:12px;border-top:1px solid var(--border);">—</td><td style="padding:12px;border-top:1px solid var(--border);">Bầu nóng và lạnh 1 lít mỗi loại</td><td style="padding:12px;border-top:1px solid var(--border);">24 tháng</td><td style="padding:12px;border-top:1px solid var(--border);">Gia đình nhỏ</td></tr>
+          <tr><td style="padding:12px;border-top:1px solid var(--border);">Nồi cơm điện Philips HD3170/66</td><td style="padding:12px;border-top:1px solid var(--border);">600W</td><td style="padding:12px;border-top:1px solid var(--border);">0,85 lít</td><td style="padding:12px;border-top:1px solid var(--border);">—</td><td style="padding:12px;border-top:1px solid var(--border);">1 đến 2 người</td></tr>
+          <tr><td style="padding:12px;border-top:1px solid var(--border);">Máy xay cà phê Wancle</td><td style="padding:12px;border-top:1px solid var(--border);">200W</td><td style="padding:12px;border-top:1px solid var(--border);">2 đến 12 cốc</td><td style="padding:12px;border-top:1px solid var(--border);">—</td><td style="padding:12px;border-top:1px solid var(--border);">Pha cà phê tại nhà</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">Chưa có thông tin: tủ lạnh inox 4 cánh (dung tích cần xác nhận với người bán), bộ báo động KERUI (thông số chưa đầy đủ).</p>
+
 
     <div class="review-note">
       <strong>Trước khi mua, hãy kiểm tra:</strong>
@@ -708,6 +743,21 @@
     if (!panel.contains(e.target) && e.target !== fab) setOpen(false);
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script>
+(function(){
+  var btns = document.querySelectorAll('#filters .fbtn');
+  var cards = document.querySelectorAll('.pgrid .pcard');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-f');
+      btns.forEach(function(x){ x.classList.toggle('on', x === b); });
+      cards.forEach(function(c){
+        c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none';
+      });
+    });
+  });
 })();
 </script>
 </body>

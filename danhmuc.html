@@ -405,6 +405,19 @@
   .chat-panel a.chat-item:hover { border-color: var(--accent); color: var(--accent-dark); }
   .chat-panel a.chat-item svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .chat-panel .chat-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 4px 0 0; }
+
+  /* v10: tiện ích bài viết */
+  .rel-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); margin:12px 0 4px; }
+  .rel-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px; text-decoration:none; color:var(--text); display:block; }
+  .rel-card:hover { border-color:var(--accent); }
+  .rel-card strong { display:block; color:var(--navy); font-size:0.98rem; line-height:1.35; margin-bottom:6px; }
+  .rel-card span { color:var(--muted); font-size:0.85rem; }
+  .crumb-line { font-size:0.88rem; color:var(--muted); margin-bottom:12px; }
+  .crumb-line a { color:var(--muted); text-decoration:none; }
+  .crumb-line a:hover { color:var(--accent-dark); }
+  .fbtn { border:1px solid var(--border); background:#fff; color:var(--text); padding:8px 14px; border-radius:999px; font-size:0.9rem; cursor:pointer; font-family:inherit; }
+  .fbtn:hover { border-color:var(--accent); }
+  .fbtn.on { background:var(--navy); color:#fff; border-color:var(--navy); }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NX14CJBMY"></script>
@@ -458,8 +471,17 @@
       <h2>Danh mục sản phẩm</h2>
       <p>16 chủ đề về đồ gia dụng và nhà bếp nhỏ, được sắp xếp để bạn dễ tìm.</p>
     </div>
-<div class="grid">
-        <div class="card"><div class="tag">Danh mục</div><h3>Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?</h3><p>Dung tích là tiêu chí đầu tiên cần xác định khi mua nồi chiên không dầu. Chọn đúng dung tích giúp bạn nấu đủ cho cả nhà mà không tốn điện hay chiếm diện tích bếp.</p><a class="more" href="bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html">Đọc bài →</a></div>
+<div class="filters" id="filters" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px;">
+        <button class="fbtn on" data-f="all">Tất cả</button>
+        <button class="fbtn" data-f="nau">Nấu ăn</button>
+        <button class="fbtn" data-f="bep">Bếp</button>
+        <button class="fbtn" data-f="pha-che">Pha chế</button>
+        <button class="fbtn" data-f="loc-nuoc">Lọc nước</button>
+        <button class="fbtn" data-f="lanh">Làm lạnh</button>
+        <button class="fbtn" data-f="lam-sach">Làm sạch</button>
+      </div>
+      <div class="grid">
+        <div class="card" data-cat="nau"><div class="tag">Danh mục</div><h3>Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?</h3><p>Dung tích là tiêu chí đầu tiên cần xác định khi mua nồi chiên không dầu. Chọn đúng dung tích giúp bạn nấu đủ cho cả nhà mà không tốn điện hay chiếm diện tích bếp.</p><a class="more" href="bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html">Đọc bài →</a></div>
         <div class="card"><div class="tag">Danh mục</div><h3>Cách chọn máy xay sinh tố cho người mới</h3><p>Máy xay sinh tố tưởng đơn giản nhưng chất lượng khác nhau khá nhiều. Ba yếu tố quan trọng nhất là công suất, chất liệu lưỡi dao và dung tích cối.</p><a class="more" href="bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html">Đọc bài →</a></div>
         <div class="card"><div class="tag">Danh mục</div><h3>Máy ép chậm và máy ép li tâm khác nhau thế nào?</h3><p>Hai loại máy ép phổ biến nhất hiện nay hoạt động theo cách khác nhau, dẫn đến chất lượng nước ép và cách sử dụng cũng khác.</p><a class="more" href="bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html">Đọc bài →</a></div>
         <div class="card"><div class="tag">Danh mục</div><h3>RO, UF hay nano: nên chọn công nghệ lọc nước nào?</h3><p>Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình.</p><a class="more" href="bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html">Đọc bài →</a></div>
@@ -557,6 +579,19 @@
     if (!panel.contains(e.target) && e.target !== fab) setOpen(false);
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script>
+(function(){
+  var btns = document.querySelectorAll('#filters .fbtn');
+  var cards = document.querySelectorAll('.grid .card');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-f');
+      btns.forEach(function(x){ x.classList.toggle('on', x === b); });
+      cards.forEach(function(c){ c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none'; });
+    });
+  });
 })();
 </script>
 </body>
