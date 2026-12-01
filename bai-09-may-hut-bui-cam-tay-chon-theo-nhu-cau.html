@@ -555,12 +555,115 @@
 @media (max-width: 560px) {
   .cookie-bar { left:10px; right:76px; bottom:10px; padding:12px 14px; }
 }
-/* v13: bình luận */ .comments { margin-top:36px; padding-top:24px; border-top:1px solid var(--border); } .comments h2 { margin-top:0; }/* v17: bài viết liên quan */
+/* v17: bài viết liên quan */
 .rel-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); margin:12px 0 4px; }
 .rel-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px; text-decoration:none; color:var(--text); display:block; }
 .rel-card:hover { border-color:var(--accent); }
 .rel-card strong { display:block; color:var(--navy); font-size:0.98rem; line-height:1.35; margin-bottom:6px; }
 .rel-card span { color:var(--muted); font-size:0.85rem; }
+
+/* v18: local comments & product star ratings */
+.comments { margin-top:36px; padding-top:24px; border-top:1px solid var(--border); }
+.comments h2 { margin-top:0; }
+.cmt-form, .rev-form { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:16px; margin:14px 0 20px; }
+.cmt-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+@media (max-width:600px){ .cmt-row { grid-template-columns:1fr; } }
+.cmt-input, .cmt-textarea { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-family:inherit; font-size:0.95rem; background:#fff; color:var(--text); }
+.cmt-input:focus, .cmt-textarea:focus { outline:none; border-color:var(--accent); }
+.cmt-textarea { min-height:84px; resize:vertical; margin-bottom:10px; }
+.cmt-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.cmt-submit { background:var(--accent); color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; font-size:0.94rem; cursor:pointer; }
+.cmt-submit:hover { background:var(--accent-dark); }
+.cmt-list { display:flex; flex-direction:column; gap:12px; margin-top:12px; }
+.cmt-item { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.cmt-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:0.9rem; }
+.cmt-author { font-weight:700; color:var(--navy); }
+.cmt-date { color:var(--muted); font-size:0.82rem; }
+.cmt-body { margin:0; font-size:0.95rem; line-height:1.55; white-space:pre-line; }
+.cmt-empty { color:var(--muted); font-size:0.92rem; font-style:italic; margin:8px 0; }
+.fb-alt { margin-top:20px; padding-top:14px; border-top:1px dashed var(--border); }
+.fb-alt summary { cursor:pointer; color:var(--muted); font-size:0.9rem; font-weight:600; }
+.prod-reviews { margin-top:36px; padding-top:24px; border-top:1px solid var(--border); }
+.prod-reviews h2 { margin-top:0; }
+.rev-summary { display:flex; flex-wrap:wrap; align-items:center; gap:18px; background:#fff7e8; border:1px solid #f5d89a; border-radius:12px; padding:14px 18px; margin:12px 0 16px; }
+.rev-score { font-size:2rem; font-weight:800; color:#b45309; line-height:1; }
+.rev-stars-static { color:#f59e0b; font-size:1.15rem; letter-spacing:1px; }
+.rev-count { color:var(--muted); font-size:0.9rem; }
+.rev-filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+.rev-fbtn { background:#fff; border:1px solid var(--border); border-radius:999px; padding:5px 12px; font-size:0.85rem; cursor:pointer; color:var(--text); }
+.rev-fbtn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+.star-picker { display:inline-flex; gap:4px; align-items:center; margin-bottom:10px; }
+.star-btn { background:none; border:none; font-size:1.6rem; line-height:1; cursor:pointer; color:#cbd5e1; padding:0 2px; }
+.star-btn.on { color:#f59e0b; }
+.rev-badge { display:inline-block; background:#ecfdf5; color:#047857; font-size:0.78rem; font-weight:600; padding:2px 8px; border-radius:999px; margin-left:6px; }
+
+
+/* v19: nested replies for comments & product reviews */
+.cmt-reply-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--navy);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.cmt-reply-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+.reply-form {
+  margin-top: 10px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.reply-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 560px) {
+  .reply-row { grid-template-columns: 1fr; }
+}
+.reply-cancel {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.reply-list {
+  margin-top: 10px;
+  margin-left: 18px;
+  padding-left: 14px;
+  border-left: 2px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .reply-list { margin-left: 8px; padding-left: 10px; }
+}
+.reply-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.reply-body {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -662,11 +765,27 @@
         </div>
       </div>
       <h2>Bài viết liên quan</h2>
-      <div class="rel-grid"><a class="rel-card" href="bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html"><strong>Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html"><strong>Cách chọn máy xay sinh tố cho người mới</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html"><strong>Máy ép chậm và máy ép li tâm khác nhau thế nào?</strong><span>Khoảng 2 phút đọc</span></a></div>
+      <div class="rel-grid"><a class="rel-card" href="bai-35-cach-chon-robot-hut-bui-lau-nha-tu-dong-cho-gia-dinh.html"><strong>Cách chọn robot hút bụi lau nhà tự động cho gia đình</strong><span>Khoảng 3 phút đọc</span></a><a class="rel-card" href="bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html"><strong>Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html"><strong>Cách chọn máy xay sinh tố cho người mới</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html"><strong>Máy ép chậm và máy ép li tâm khác nhau thế nào?</strong><span>Khoảng 2 phút đọc</span></a></div>
     <section class="comments" id="binh-luan">
-        <h2>Bình luận</h2>
-        <p style="color:var(--muted);font-size:0.9rem;">Đăng nhập Facebook để bình luận. Chỉ hiện khung bình luận khi bạn đồng ý sử dụng cookie.</p>
-        <div id="fb-comments-slot"><button type="button" class="cookie-btn accept" id="loadComments" style="margin-top:8px;">Hiện bình luận</button></div>
+        <h2>Bình luận &amp; Thảo luận</h2>
+        <p style="color:var(--muted);font-size:0.92rem;margin-bottom:10px;">Chia sẻ câu hỏi hoặc kinh nghiệm sử dụng của bạn bên dưới.</p>
+        <form class="cmt-form" id="localCommentForm">
+          <div class="cmt-row">
+            <input type="text" class="cmt-input" id="cmtName" placeholder="Tên của bạn *" maxlength="60" required>
+            <input type="text" class="cmt-input" id="cmtTag" placeholder="Chủ đề quan tâm (không bắt buộc)" maxlength="60">
+          </div>
+          <textarea class="cmt-textarea" id="cmtText" placeholder="Nhập nội dung bình luận của bạn *" maxlength="1000" required></textarea>
+          <div class="cmt-actions">
+            <span style="color:var(--muted);font-size:0.83rem;">Bình luận hiển thị ngay và lưu trên trình duyệt của bạn.</span>
+            <button type="submit" class="cmt-submit">Gửi bình luận</button>
+          </div>
+        </form>
+        <div class="cmt-list" id="localCommentList"></div>
+        <details class="fb-alt">
+          <summary>Bình luận bằng tài khoản Facebook (tùy chọn)</summary>
+          <p style="color:var(--muted);font-size:0.88rem;margin:8px 0;">Chỉ tải khung Facebook khi bạn nhấn nút bên dưới hoặc đã đồng ý cookie.</p>
+          <div id="fb-comments-slot"><button type="button" class="cookie-btn accept" id="loadComments" style="margin-top:4px;">Tải khung Facebook</button></div>
+        </details>
       </section>
     </article></div></section>
 </main>
@@ -710,7 +829,7 @@
 
 <script>
 (function(){
-  var PAGES = [{"u": "bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html", "t": "Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?", "d": "Dung tích là tiêu chí đầu tiên cần xác định khi mua nồi chiên không dầu. Chọn đúng dung tích giúp bạn nấu đủ cho cả nhà mà không tốn điện hay chiếm diện tích bếp."}, {"u": "bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html", "t": "Cách chọn máy xay sinh tố cho người mới", "d": "Máy xay sinh tố tưởng đơn giản nhưng chất lượng khác nhau khá nhiều. Ba yếu tố quan trọng nhất là công suất, chất liệu lưỡi dao và dung tích cối."}, {"u": "bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html", "t": "Máy ép chậm và máy ép li tâm khác nhau thế nào?", "d": "Hai loại máy ép phổ biến nhất hiện nay hoạt động theo cách khác nhau, dẫn đến chất lượng nước ép và cách sử dụng cũng khác."}, {"u": "bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html", "t": "RO, UF hay nano: nên chọn công nghệ lọc nước nào?", "d": "Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình."}, {"u": "bai-05-tieu-chi-chon-noi-com-dien-cho-gia-dinh.html", "t": "Tiêu chí chọn nồi cơm điện cho gia đình", "d": "Nồi cơm điện là thiết bị dùng hằng ngày nên chất lượng nấu và độ bền rất quan trọng. Bạn nên chọn theo số người ăn và cách nấu của gia đình."}, {"u": "bai-06-bep-tu-hay-bep-hong-ngoai-nen-mua-loai-nao.html", "t": "Bếp từ hay bếp hồng ngoại: nên mua loại nào?", "d": "Bếp từ và bếp hồng ngoại đều phổ biến trong bếp gia đình, nhưng nguyên lý nấu và yêu cầu về nồi hoàn toàn khác nhau."}, {"u": "bai-07-cach-chon-chao-chong-dinh-an-toan.html", "t": "Cách chọn chảo chống dính an toàn", "d": "Chảo chống dính giúp nấu ít dầu và dễ rửa. Để dùng lâu bền và an toàn, bạn cần chú ý đến lớp phủ, đáy chảo và cách sử dụng."}, {"u": "bai-08-nen-chon-loai-dao-bep-nao-cho-gia-dinh.html", "t": "Nên chọn loại dao bếp nào cho gia đình?", "d": "Một bộ dao bếp tốt giúp nấu nướng nhanh và an toàn hơn. Bạn không cần nhiều dao, chỉ cần vài loại thực sự cần thiết."}, {"u": "bai-09-may-hut-bui-cam-tay-chon-theo-nhu-cau.html", "t": "Máy hút bụi cầm tay: chọn theo nhu cầu", "d": "Máy hút bụi cầm tay tiện cho việc dọn dẹp nhanh, nhưng mỗi loại phù hợp với không gian và thói quen khác nhau."}, {"u": "bai-10-noi-ap-suat-dien-co-nen-mua-khong.html", "t": "Nồi áp suất điện có nên mua không?", "d": "Nồi áp suất điện giúp nấu nhanh các món cần hầm lâu. Tuy nhiên, không phải gia đình nào cũng cần một chiếc."}, {"u": "bai-11-chon-lo-vi-song-theo-kich-thuoc-bep.html", "t": "Chọn lò vi sóng theo kích thước bếp", "d": "Lò vi sóng chiếm khá nhiều không gian trên bàn bếp. Đo đạc trước khi mua giúp bạn tránh chọn nhầm kích thước."}, {"u": "bai-12-dung-tich-va-chat-lieu-binh-dun-sieu-toc.html", "t": "Dung tích và chất liệu bình đun siêu tốc", "d": "Bình đun siêu tốc là thiết bị đun nước nhanh và tiết kiệm thời gian. Dung tích và chất liệu thân bình ảnh hưởng đến cách bạn sử dụng."}, {"u": "bai-13-may-pha-ca-phe-mini-cho-gia-dinh.html", "t": "Máy pha cà phê mini cho gia đình", "d": "Máy pha cà phê mini giúp bạn thưởng thức cà phê tại nhà mà không cần ra quán. Nên chọn loại phù hợp với cách bạn uống cà phê."}, {"u": "bai-14-cach-bao-quan-noi-chien-khong-dau-dung-cach.html", "t": "Cách bảo quản nồi chiên không dầu đúng cách", "d": "Nồi chiên không dầu bền hơn nếu được vệ sinh và cất giữ đúng cách. Một số thói quen nhỏ có thể làm giảm tuổi thọ máy rất nhanh."}, {"u": "bai-15-cach-ve-sinh-may-xay-va-may-ep.html", "t": "Cách vệ sinh máy xay và máy ép", "d": "Máy xay và máy ép tiếp xúc trực tiếp với thực phẩm nên cần vệ sinh kỹ sau mỗi lần dùng. Vệ sinh đúng cách cũng giúp bảo vệ lưỡi dao và gioăng cao su."}, {"u": "bai-16-sai-lam-thuong-gap-khi-mua-do-gia-dung-online.html", "t": "Sai lầm thường gặp khi mua đồ gia dụng online", "d": "Mua đồ gia dụng trên sàn thương mại điện tử tiện lợi, nhưng dễ mắc một số sai lầm nếu chỉ nhìn giá và hình ảnh."}, {"u": "bai-17-cach-doc-cong-suat-w-tren-nhan-san-pham.html", "t": "Cách đọc công suất (W) trên nhãn sản phẩm", "d": "Công suất là thông số xuất hiện trên hầu hết đồ gia dụng. Hiểu ý nghĩa của nó giúp bạn so sánh các sản phẩm chính xác hơn."}, {"u": "bai-18-cach-kiem-tra-danh-gia-san-pham-tren-san-thuong-mai-die.html", "t": "Cách kiểm tra đánh giá sản phẩm trên sàn thương mại điện tử", "d": "Đánh giá của người mua là nguồn thông tin quan trọng, nhưng không phải đánh giá nào cũng đáng tin. Biết cách lọc giúp bạn ra quyết định tốt hơn."}, {"u": "bai-19-bo-dung-cu-nha-bep-co-ban-cho-nguoi-moi-o-rieng.html", "t": "Bộ dụng cụ nhà bếp cơ bản cho người mới ở riêng", "d": "Khi mới ở riêng, bạn không cần mua đầy đủ mọi thứ ngay. Một bộ dụng cụ cơ bản đủ để nấu phần lớn món ăn hằng ngày."}, {"u": "baiviet.html", "t": "Bài viết", "d": "shopping24h - Bài viết - shopping24h"}, {"u": "danhmuc.html", "t": "Danh mục đồ gia dụng", "d": "shopping24h - Danh mục đồ gia dụng - shopping24h"}, {"u": "gioi-thieu.html", "t": "Giới thiệu shopping24h", "d": "shopping24h - Giới thiệu shopping24h"}, {"u": "index.html", "t": "shopping24h - Review đồ gia dụng và nhà bếp nhỏ", "d": "shopping24h - shopping24h - Review đồ gia dụng và nhà bếp nhỏ"}, {"u": "review-noi-chien.html", "t": "Top nồi chiên không dầu cho gia đình 4 người", "d": "shopping24h - Top nồi chiên không dầu cho gia đình 4 người - shopping24h"}];
+  var PAGES = [{"u": "bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html", "t": "Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?", "d": "Dung tích là tiêu chí đầu tiên cần xác định khi mua nồi chiên không dầu. Chọn đúng dung tích giúp bạn nấu đủ cho cả nhà mà không tốn điện hay chiếm diện tích bếp."}, {"u": "bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html", "t": "Cách chọn máy xay sinh tố cho người mới", "d": "Máy xay sinh tố tưởng đơn giản nhưng chất lượng khác nhau khá nhiều. Ba yếu tố quan trọng nhất là công suất, chất liệu lưỡi dao và dung tích cối."}, {"u": "bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html", "t": "Máy ép chậm và máy ép li tâm khác nhau thế nào?", "d": "Hai loại máy ép phổ biến nhất hiện nay hoạt động theo cách khác nhau, dẫn đến chất lượng nước ép và cách sử dụng cũng khác."}, {"u": "bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html", "t": "RO, UF hay nano: nên chọn công nghệ lọc nước nào?", "d": "Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình."}, {"u": "bai-05-tieu-chi-chon-noi-com-dien-cho-gia-dinh.html", "t": "Tiêu chí chọn nồi cơm điện cho gia đình", "d": "Nồi cơm điện là thiết bị dùng hằng ngày nên chất lượng nấu và độ bền rất quan trọng. Bạn nên chọn theo số người ăn và cách nấu của gia đình."}, {"u": "bai-06-bep-tu-hay-bep-hong-ngoai-nen-mua-loai-nao.html", "t": "Bếp từ hay bếp hồng ngoại: nên mua loại nào?", "d": "Bếp từ và bếp hồng ngoại đều phổ biến trong bếp gia đình, nhưng nguyên lý nấu và yêu cầu về nồi hoàn toàn khác nhau."}, {"u": "bai-07-cach-chon-chao-chong-dinh-an-toan.html", "t": "Cách chọn chảo chống dính an toàn", "d": "Chảo chống dính giúp nấu ít dầu và dễ rửa. Để dùng lâu bền và an toàn, bạn cần chú ý đến lớp phủ, đáy chảo và cách sử dụng."}, {"u": "bai-08-nen-chon-loai-dao-bep-nao-cho-gia-dinh.html", "t": "Nên chọn loại dao bếp nào cho gia đình?", "d": "Một bộ dao bếp tốt giúp nấu nướng nhanh và an toàn hơn. Bạn không cần nhiều dao, chỉ cần vài loại thực sự cần thiết."}, {"u": "bai-09-may-hut-bui-cam-tay-chon-theo-nhu-cau.html", "t": "Máy hút bụi cầm tay: chọn theo nhu cầu", "d": "Máy hút bụi cầm tay tiện cho việc dọn dẹp nhanh, nhưng mỗi loại phù hợp với không gian và thói quen khác nhau."}, {"u": "bai-10-noi-ap-suat-dien-co-nen-mua-khong.html", "t": "Nồi áp suất điện có nên mua không?", "d": "Nồi áp suất điện giúp nấu nhanh các món cần hầm lâu. Tuy nhiên, không phải gia đình nào cũng cần một chiếc."}, {"u": "bai-11-chon-lo-vi-song-theo-kich-thuoc-bep.html", "t": "Chọn lò vi sóng theo kích thước bếp", "d": "Lò vi sóng chiếm khá nhiều không gian trên bàn bếp. Đo đạc trước khi mua giúp bạn tránh chọn nhầm kích thước."}, {"u": "bai-12-dung-tich-va-chat-lieu-binh-dun-sieu-toc.html", "t": "Dung tích và chất liệu bình đun siêu tốc", "d": "Bình đun siêu tốc là thiết bị đun nước nhanh và tiết kiệm thời gian. Dung tích và chất liệu thân bình ảnh hưởng đến cách bạn sử dụng."}, {"u": "bai-13-may-pha-ca-phe-mini-cho-gia-dinh.html", "t": "Máy pha cà phê mini cho gia đình", "d": "Máy pha cà phê mini giúp bạn thưởng thức cà phê tại nhà mà không cần ra quán. Nên chọn loại phù hợp với cách bạn uống cà phê."}, {"u": "bai-14-cach-bao-quan-noi-chien-khong-dau-dung-cach.html", "t": "Cách bảo quản nồi chiên không dầu đúng cách", "d": "Nồi chiên không dầu bền hơn nếu được vệ sinh và cất giữ đúng cách. Một số thói quen nhỏ có thể làm giảm tuổi thọ máy rất nhanh."}, {"u": "bai-15-cach-ve-sinh-may-xay-va-may-ep.html", "t": "Cách vệ sinh máy xay và máy ép", "d": "Máy xay và máy ép tiếp xúc trực tiếp với thực phẩm nên cần vệ sinh kỹ sau mỗi lần dùng. Vệ sinh đúng cách cũng giúp bảo vệ lưỡi dao và gioăng cao su."}, {"u": "bai-16-sai-lam-thuong-gap-khi-mua-do-gia-dung-online.html", "t": "Sai lầm thường gặp khi mua đồ gia dụng online", "d": "Mua đồ gia dụng trên sàn thương mại điện tử tiện lợi, nhưng dễ mắc một số sai lầm nếu chỉ nhìn giá và hình ảnh."}, {"u": "bai-17-cach-doc-cong-suat-w-tren-nhan-san-pham.html", "t": "Cách đọc công suất (W) trên nhãn sản phẩm", "d": "Công suất là thông số xuất hiện trên hầu hết đồ gia dụng. Hiểu ý nghĩa của nó giúp bạn so sánh các sản phẩm chính xác hơn."}, {"u": "bai-18-cach-kiem-tra-danh-gia-san-pham-tren-san-thuong-mai-die.html", "t": "Cách kiểm tra đánh giá sản phẩm trên sàn thương mại điện tử", "d": "Đánh giá của người mua là nguồn thông tin quan trọng, nhưng không phải đánh giá nào cũng đáng tin. Biết cách lọc giúp bạn ra quyết định tốt hơn."}, {"u": "bai-19-bo-dung-cu-nha-bep-co-ban-cho-nguoi-moi-o-rieng.html", "t": "Bộ dụng cụ nhà bếp cơ bản cho người mới ở riêng", "d": "Khi mới ở riêng, bạn không cần mua đầy đủ mọi thứ ngay. Một bộ dụng cụ cơ bản đủ để nấu phần lớn món ăn hằng ngày."}, {"u": "baiviet.html", "t": "Bài viết", "d": "shopping24h - Bài viết - shopping24h"}, {"u": "danhmuc.html", "t": "Danh mục đồ gia dụng", "d": "shopping24h - Danh mục đồ gia dụng - shopping24h"}, {"u": "gioi-thieu.html", "t": "Giới thiệu shopping24h", "d": "shopping24h - Giới thiệu shopping24h"}, {"u": "index.html", "t": "shopping24h - Review đồ gia dụng và nhà bếp nhỏ", "d": "shopping24h - shopping24h - Review đồ gia dụng và nhà bếp nhỏ"}, {"u": "review-noi-chien.html", "t": "Top nồi chiên không dầu cho gia đình 4 người", "d": "shopping24h - Top nồi chiên không dầu cho gia đình 4 người - shopping24h"}, {"u": "bai-29-cach-chon-may-xay-nau-sua-hat-da-nang-cho-gia-dinh.html", "t": "Cách chọn máy xay nấu sữa hạt đa năng cho gia đình", "d": "Hướng dẫn chọn máy xay nấu đa năng theo công suất gia nhiệt, lưỡi dao inox, dung tích cối và độ ồn để nấu sữa hạt, súp, sinh tố tiện lợi."}, {"u": "bai-30-cach-chon-may-xay-ca-phe-mini-tai-nha.html", "t": "Cách chọn máy xay cà phê mini tại nhà giữ trọn hương vị", "d": "Kinh nghiệm chọn máy xay cà phê mini theo kiểu lưỡi xay, dung tích hộc hạt, độ mịn bột và cách vệ sinh để pha phin hay espresso đều chuẩn vị."}, {"u": "bai-31-kinh-nghiem-chon-bep-tu-doi-am-cho-gia-dinh.html", "t": "Kinh nghiệm chọn bếp từ đôi âm cho gia đình nấu ăn hằng ngày", "d": "Những tiêu chí quan trọng khi chọn bếp từ đôi: mặt kính chịu lực chịu nhiệt, tổng công suất, mâm từ, tính năng an toàn và kích thước khoét đá."}, {"u": "bai-32-cach-chon-bo-noi-chao-chong-dinh-dung-duoc-cho-bep-tu.html", "t": "Cách chọn bộ nồi chảo chống dính dùng được cho bếp từ", "d": "Hướng dẫn chọn bộ nồi chảo đồng bộ cho gia đình: chất liệu đáy từ, lớp phủ chống dính an toàn, tay cầm cách nhiệt và kích cỡ đủ dùng."}, {"u": "bai-33-cach-chon-thiet-bi-bao-dong-chong-trom-cho-nha-o-va-cua-hang.html", "t": "Cách chọn thiết bị báo động chống trộm cho nhà ở và cửa hàng nhỏ", "d": "Tiêu chí chọn bộ báo động chống trộm độc lập hoặc kết nối điện thoại: cảm biến cửa từ, hồng ngoại PIR, âm lượng còi hú và pin dự phòng."}, {"u": "bai-34-kinh-nghiem-chon-tu-lanh-cong-nghiep-inox-4-canh-cho-quan-an.html", "t": "Kinh nghiệm chọn tủ lạnh công nghiệp inox 4 cánh cho quán ăn, nhà hàng", "d": "Hướng dẫn chọn tủ mát, tủ đông inox 4 cánh cho bếp kinh doanh: dung tích thực, chất liệu inox chống gỉ, chế độ làm lạnh quạt gió và tiêu thụ điện."}, {"u": "bai-35-cach-chon-robot-hut-bui-lau-nha-tu-dong-cho-gia-dinh.html", "t": "Cách chọn robot hút bụi lau nhà tự động cho căn hộ và nhà phố", "d": "Hướng dẫn chọn robot hút bụi lau nhà theo công nghệ điều hướng LiDAR, lực hút Pa, dung lượng pin, khả năng vượt gờ và diện tích mặt sàn."}];
   function norm(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase(); }
   var input = document.getElementById('siteSearch');
   var box = document.getElementById('results');
@@ -847,11 +966,220 @@
 </script>
 <script>
 (function(){
+  function esc(s){
+    return String(s || '').replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmtNow(){
+    var d = new Date();
+    var pad = function(n){ return n < 10 ? '0' + n : n; };
+    return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function makeId(){
+    return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+  var pageKey = (location.pathname.split('/').pop() || 'index.html').replace(/[^a-zA-Z0-9._-]/g, '_');
+
+  function renderRepliesHtml(replies){
+    if (!replies || !replies.length) return '';
+    return '<div class="reply-list">' + replies.map(function(r){
+      return '<div class="reply-item"><div class="cmt-head"><span class="cmt-author">' + esc(r.name) + '</span><span class="cmt-date">' + esc(r.date) + '</span></div><p class="reply-body">' + esc(r.text) + '</p></div>';
+    }).join('') + '</div>';
+  }
+
+  function bindReplyHandlers(container, getItems, saveItems, onRerender){
+    container.querySelectorAll('.cmt-reply-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var targetId = btn.getAttribute('data-reply-to');
+        var existing = container.querySelector('.reply-form[data-for="' + targetId + '"]');
+        if (existing) { existing.remove(); return; }
+        container.querySelectorAll('.reply-form').forEach(function(f){ f.remove(); });
+
+        var form = document.createElement('form');
+        form.className = 'reply-form';
+        form.setAttribute('data-for', targetId);
+        form.innerHTML =
+          '<div class="reply-row">' +
+            '<input type="text" class="cmt-input r-name" placeholder="Tên của bạn *" maxlength="60" required>' +
+            '<button type="button" class="reply-cancel">Hủy</button>' +
+          '</div>' +
+          '<textarea class="cmt-textarea r-text" style="min-height:64px;" placeholder="Nhập nội dung trả lời..." maxlength="800" required></textarea>' +
+          '<div class="cmt-actions"><button type="submit" class="cmt-submit" style="padding:7px 14px;font-size:0.86rem;">Gửi trả lời</button></div>';
+
+        btn.insertAdjacentElement('afterend', form);
+        var nameInp = form.querySelector('.r-name');
+        if (nameInp) nameInp.focus();
+
+        form.querySelector('.reply-cancel').addEventListener('click', function(){
+          form.remove();
+        });
+
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          var rName = form.querySelector('.r-name').value.trim();
+          var rText = form.querySelector('.r-text').value.trim();
+          if (!rName || !rText) return;
+          var items = getItems();
+          for (var i = 0; i < items.length; i++){
+            if (items[i].id === targetId){
+              if (!Array.isArray(items[i].replies)) items[i].replies = [];
+              items[i].replies.push({ id: makeId(), name: rName, text: rText, date: fmtNow() });
+              break;
+            }
+          }
+          saveItems(items);
+          onRerender();
+        });
+      });
+    });
+  }
+
+  var cmtForm = document.getElementById('localCommentForm');
+  var cmtList = document.getElementById('localCommentList');
+  if (cmtForm && cmtList) {
+    var cKey = 's24h_comments_' + pageKey;
+    function getCmts(){
+      try {
+        var raw = JSON.parse(localStorage.getItem(cKey) || '[]');
+        return raw.map(function(it, idx){
+          if (!it.id) it.id = 'cmt_' + idx + '_' + String(it.date || '').replace(/[^a-zA-Z0-9]/g, '');
+          if (!Array.isArray(it.replies)) it.replies = [];
+          return it;
+        });
+      } catch(e){ return []; }
+    }
+    function saveCmts(arr){ try { localStorage.setItem(cKey, JSON.stringify(arr)); } catch(e){} }
+    function renderCmts(){
+      var items = getCmts();
+      if (!items.length) {
+        cmtList.innerHTML = '<p class="cmt-empty">Chưa có bình luận nào cho bài viết này. Hãy để lại bình luận đầu tiên!</p>';
+        return;
+      }
+      cmtList.innerHTML = items.map(function(it){
+        var tagHtml = it.tag ? '<span class="rev-badge">' + esc(it.tag) + '</span>' : '';
+        var rCount = (it.replies && it.replies.length) ? ' (' + it.replies.length + ')' : '';
+        return '<div class="cmt-item" data-id="' + esc(it.id) + '">' +
+          '<div class="cmt-head"><div><span class="cmt-author">' + esc(it.name) + '</span>' + tagHtml + '</div><span class="cmt-date">' + esc(it.date) + '</span></div>' +
+          '<p class="cmt-body">' + esc(it.text) + '</p>' +
+          '<button type="button" class="cmt-reply-btn" data-reply-to="' + esc(it.id) + '">Trả lời' + rCount + '</button>' +
+          renderRepliesHtml(it.replies) +
+          '</div>';
+      }).join('');
+      bindReplyHandlers(cmtList, getCmts, saveCmts, renderCmts);
+    }
+    cmtForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('cmtName').value.trim();
+      var tag = document.getElementById('cmtTag').value.trim();
+      var text = document.getElementById('cmtText').value.trim();
+      if (!name || !text) return;
+      var items = getCmts();
+      items.unshift({ id: makeId(), name: name, tag: tag, text: text, date: fmtNow(), replies: [] });
+      saveCmts(items);
+      document.getElementById('cmtText').value = '';
+      document.getElementById('cmtTag').value = '';
+      renderCmts();
+    });
+    renderCmts();
+  }
+
+  var revForm = document.getElementById('prodReviewForm');
+  var revList = document.getElementById('prodReviewList');
+  if (revForm && revList) {
+    var rKey = 's24h_reviews_' + pageKey;
+    var selectedStar = 5;
+    var filterStar = 0;
+    var labels = {1:'1/5 - Chưa hài lòng', 2:'2/5 - Tạm được', 3:'3/5 - Bình thường', 4:'4/5 - Hài lòng', 5:'5/5 - Rất hài lòng'};
+    var starBtns = document.querySelectorAll('#starPicker .star-btn');
+    var starLbl = document.getElementById('starLabel');
+    function updatePicker(val){
+      selectedStar = val;
+      starBtns.forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-val')) <= val); });
+      if (starLbl) starLbl.textContent = labels[val] || '';
+    }
+    starBtns.forEach(function(b){
+      b.addEventListener('click', function(){ updatePicker(Number(b.getAttribute('data-val'))); });
+    });
+
+    function getRevs(){
+      try {
+        var raw = JSON.parse(localStorage.getItem(rKey) || '[]');
+        return raw.map(function(it, idx){
+          if (!it.id) it.id = 'rev_' + idx + '_' + String(it.date || '').replace(/[^a-zA-Z0-9]/g, '');
+          if (!Array.isArray(it.replies)) it.replies = [];
+          return it;
+        });
+      } catch(e){ return []; }
+    }
+    function saveRevs(arr){ try { localStorage.setItem(rKey, JSON.stringify(arr)); } catch(e){} }
+    function starsStr(n){ var s = ''; for (var i = 1; i <= 5; i++) s += (i <= n ? '★' : '☆'); return s; }
+    function renderRevs(){
+      var all = getRevs();
+      var avgEl = document.getElementById('revAvgScore');
+      var starsEl = document.getElementById('revAvgStars');
+      var cntEl = document.getElementById('revTotalCount');
+      if (!all.length) {
+        if (avgEl) avgEl.textContent = '5.0';
+        if (starsEl) starsEl.textContent = '★★★★★';
+        if (cntEl) cntEl.textContent = 'Chưa có đánh giá nào — hãy là người đầu tiên nhận xét sản phẩm này!';
+        revList.innerHTML = '<p class="cmt-empty">Chưa có đánh giá nào hiển thị.</p>';
+        return;
+      }
+      var sum = all.reduce(function(acc, x){ return acc + (Number(x.star) || 5); }, 0);
+      var avg = (sum / all.length).toFixed(1);
+      if (avgEl) avgEl.textContent = avg;
+      if (starsEl) starsEl.textContent = starsStr(Math.round(sum / all.length));
+      if (cntEl) cntEl.textContent = 'Dựa trên ' + all.length + ' đánh giá từ người dùng';
+
+      var shown = filterStar ? all.filter(function(x){ return Number(x.star) === filterStar; }) : all;
+      if (!shown.length) {
+        revList.innerHTML = '<p class="cmt-empty">Chưa có đánh giá ' + filterStar + ' sao nào.</p>';
+        return;
+      }
+      revList.innerHTML = shown.map(function(it){
+        var usageHtml = it.usage ? '<span class="rev-badge">' + esc(it.usage) + '</span>' : '';
+        var rCount = (it.replies && it.replies.length) ? ' (' + it.replies.length + ')' : '';
+        return '<div class="cmt-item" data-id="' + esc(it.id) + '">' +
+          '<div class="cmt-head"><div><span class="cmt-author">' + esc(it.name) + '</span>' + usageHtml + ' <span style="color:#f59e0b;margin-left:6px;">' + starsStr(Number(it.star)||5) + '</span></div><span class="cmt-date">' + esc(it.date) + '</span></div>' +
+          '<p class="cmt-body">' + esc(it.text) + '</p>' +
+          '<button type="button" class="cmt-reply-btn" data-reply-to="' + esc(it.id) + '">Trả lời' + rCount + '</button>' +
+          renderRepliesHtml(it.replies) +
+          '</div>';
+      }).join('');
+      bindReplyHandlers(revList, getRevs, saveRevs, renderRevs);
+    }
+    document.querySelectorAll('#revFilters .rev-fbtn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('#revFilters .rev-fbtn').forEach(function(x){ x.classList.remove('active'); });
+        btn.classList.add('active');
+        filterStar = Number(btn.getAttribute('data-star') || 0);
+        renderRevs();
+      });
+    });
+    revForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('revName').value.trim();
+      var usage = document.getElementById('revUsage').value.trim();
+      var text = document.getElementById('revText').value.trim();
+      if (!name || !text) return;
+      var items = getRevs();
+      items.unshift({ id: makeId(), name: name, usage: usage, star: selectedStar, text: text, date: fmtNow(), replies: [] });
+      saveRevs(items);
+      document.getElementById('revText').value = '';
+      document.getElementById('revUsage').value = '';
+      updatePicker(5);
+      renderRevs();
+    });
+    renderRevs();
+  }
+
   var APP_ID = '1018151458033271';
   var loaded = false;
   function loadFB(){
     if (loaded) return; loaded = true;
     var slot = document.getElementById('fb-comments-slot');
+    if (!slot) return;
     slot.innerHTML = '<div id="fb-root"></div><div class="fb-comments" data-href="' + location.href + '" data-width="100%" data-numposts="10" data-order-by="reverse_time"></div>';
     var s = document.createElement('script');
     s.async = true; s.defer = true; s.crossOrigin = 'anonymous';
@@ -860,11 +1188,11 @@
     setTimeout(function(){
       if (!slot.querySelector('iframe')) {
         var note = document.createElement('p');
-        note.style.cssText = 'color:#8a5a00;background:#fff7e8;border-radius:10px;padding:12px 14px;font-size:0.9rem;';
-        note.innerHTML = 'Khung bình luận chưa tải được. Hãy mở bài viết trên địa chỉ <b>https://shopping24h.ggff.net</b> (không mở từ file trên máy tính), và tắt tiện ích chặn quảng cáo hoặc chặn theo dõi nếu có.';
+        note.style.cssText = 'color:#8a5a00;background:#fff7e8;border-radius:10px;padding:12px 14px;font-size:0.88rem;margin-top:8px;';
+        note.innerHTML = 'Khung Facebook chưa tải được (do mở file cục bộ hoặc trình duyệt chặn theo dõi). Bạn vẫn có thể dùng khung bình luận trực tiếp phía trên.';
         slot.appendChild(note);
       }
-    }, 7000);
+    }, 6000);
   }
   try { if (localStorage.getItem('cookieConsent') === 'yes') loadFB(); } catch(e){}
   var btn = document.getElementById('loadComments');
