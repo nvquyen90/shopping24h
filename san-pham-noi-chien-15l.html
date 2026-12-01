@@ -767,50 +767,8 @@
   });
 })();
 </script>
-<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Thông báo cookie">
-  <p>Website sử dụng Google Analytics (<code>G-4NX14CJBMY</code>) và cookie để đo lường lượt xem và cải thiện trải nghiệm đọc. Xem chi tiết tại <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</p>
-  <div class="cookie-actions">
-    <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Đồng ý</button>
-    <button type="button" class="cookie-btn cookie-decline" id="cookieDecline">Từ chối</button>
-  </div>
-</div>
-<script>
-(function(){
-  var KEY = 'shopping24h_cookie_consent_v1';
-  var banner = document.getElementById('cookieBanner');
-  var btnAccept = document.getElementById('cookieAccept');
-  var btnDecline = document.getElementById('cookieDecline');
-  function applyConsent(choice){
-    if (typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', {
-        'analytics_storage': choice === 'accepted' ? 'granted' : 'denied',
-        'ad_storage': 'denied'
-      });
-    }
-  }
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch(e) {}
-  if (saved === 'accepted' || saved === 'declined') {
-    applyConsent(saved);
-  } else if (banner) {
-    banner.classList.add('show');
-  }
-  if (btnAccept) {
-    btnAccept.addEventListener('click', function(){
-      try { localStorage.setItem(KEY, 'accepted'); } catch(e) {}
-      applyConsent('accepted');
-      if (banner) banner.classList.remove('show');
-    });
-  }
-  if (btnDecline) {
-    btnDecline.addEventListener('click', function(){
-      try { localStorage.setItem(KEY, 'declined'); } catch(e) {}
-      applyConsent('declined');
-      if (banner) banner.classList.remove('show');
-    });
-  }
-})();
-</script>
+
+
 <div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Thông báo cookie" style="display:none;">
   <div class="cookie-text">Website dùng cookie để đo lượt truy cập bằng Google Analytics và cải thiện nội dung. Bạn có thể xem thêm tại <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</div>
   <div class="cookie-actions">
@@ -868,12 +826,19 @@
     s.async = true; s.defer = true; s.crossOrigin = 'anonymous';
     s.src = 'https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v18.0&appId=' + APP_ID;
     document.body.appendChild(s);
+    setTimeout(function(){
+      if (!slot.querySelector('iframe')) {
+        var note = document.createElement('p');
+        note.style.cssText = 'color:#8a5a00;background:#fff7e8;border-radius:10px;padding:12px 14px;font-size:0.9rem;';
+        note.innerHTML = 'Khung bình luận chưa tải được. Hãy mở bài viết trên địa chỉ <b>https://shopping24h.ggff.net</b> (không mở từ file trên máy tính), và tắt tiện ích chặn quảng cáo hoặc chặn theo dõi nếu có.';
+        slot.appendChild(note);
+      }
+    }, 7000);
   }
-  // Tự tải khung nếu người đọc đã đồng ý cookie trước đó
   try { if (localStorage.getItem('cookieConsent') === 'yes') loadFB(); } catch(e){}
   var btn = document.getElementById('loadComments');
   if (btn) btn.addEventListener('click', function(){
-    try { if (localStorage.getItem('cookieConsent') !== 'yes') { localStorage.setItem('cookieConsent','yes'); if (window.gtag) window.gtag('consent','update',{}); } } catch(e){}
+    try { localStorage.setItem('cookieConsent','yes'); } catch(e){}
     loadFB();
   });
 })();
