@@ -664,6 +664,113 @@
   white-space: pre-line;
 }
 
+
+/* v20: balanced detail buttons & prominent affiliate CTAs across cards & articles */
+.pbody p.short {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 4.1em;
+  line-height: 1.4;
+}
+.pfoot {
+  margin-top: auto;
+  padding-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+.pfoot > a:only-child {
+  grid-column: 1 / -1;
+}
+.pfoot .btn-detail,
+.pfoot .buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  flex: none;
+}
+.pfoot .btn-detail {
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--navy);
+}
+.pfoot .btn-detail:hover {
+  background: var(--navy-2);
+}
+.pfoot .buy-btn,
+a.buy-btn,
+a.nh-btn-pri {
+  background: linear-gradient(135deg, #ff5722, #e64a19) !important;
+  color: #ffffff !important;
+  border: 1px solid #d84315 !important;
+  box-shadow: 0 4px 12px rgba(230, 74, 25, 0.25);
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.pfoot .buy-btn:hover,
+a.buy-btn:hover,
+a.nh-btn-pri:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(230, 74, 25, 0.35);
+  color: #ffffff !important;
+}
+.pfoot .buy-btn .dot,
+a.buy-btn .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
+  flex-shrink: 0;
+}
+.nh-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+  align-items: stretch;
+}
+.nh-foot > a:only-child {
+  grid-column: 1 / -1;
+}
+.nh-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  box-sizing: border-box;
+}
+.nh-btn-sec {
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--navy);
+}
+.nh-btn-sec:hover {
+  background: var(--navy-2);
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -764,8 +871,11 @@
         </div>
         </div>
       </div>
+      <div class="disclosure" style="background:#f8fafc;border:1px solid var(--border);border-left:4px solid var(--accent);padding:14px 16px;border-radius:10px;margin:18px 0;">
+        <strong>Gợi ý sản phẩm liên quan:</strong> Nếu bạn cần tủ lạnh mini lưu trữ thuốc / insulin 2–8°C với màn hình hiển thị nhiệt độ, 2 chế độ làm lạnh – giữ ấm cho gia đình, văn phòng, ký túc xá hoặc ô tô, xem chi tiết tại <a href="san-pham-tu-lanh-luu-tru-insulin-2-8-do.html"><strong>Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C</strong></a> (<a href="https://s.lazada.vn/s.Z1E8bY?t=p-iEaM1tV-s23atHRc" rel="nofollow sponsored" target="_blank">xem trên Lazada →</a>).
+      </div>
       <h2>Bài viết liên quan</h2>
-      <div class="rel-grid"><a class="rel-card" href="bai-17-cach-doc-cong-suat-w-tren-nhan-san-pham.html"><strong>Cách đọc công suất (W) trên nhãn sản phẩm</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-18-cach-kiem-tra-danh-gia-san-pham-tren-san-thuong-mai-die.html"><strong>Cách kiểm tra đánh giá sản phẩm trên sàn thương mại điện tử</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-20-may-rua-bat-mini-cho-can-ho-nho.html"><strong>Máy rửa bát mini: có đáng mua cho căn hộ nhỏ?</strong><span>Khoảng 2 phút đọc</span></a></div>
+      <div class="rel-grid"><a class="rel-card" href="san-pham-tu-lanh-luu-tru-insulin-2-8-do.html"><strong>Review Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C</strong><span>2 chế độ làm lạnh – giữ ấm · Lazada</span></a><a class="rel-card" href="bai-17-cach-doc-cong-suat-w-tren-nhan-san-pham.html"><strong>Cách đọc công suất (W) trên nhãn sản phẩm</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-18-cach-kiem-tra-danh-gia-san-pham-tren-san-thuong-mai-die.html"><strong>Cách kiểm tra đánh giá sản phẩm trên sàn thương mại điện tử</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-20-may-rua-bat-mini-cho-can-ho-nho.html"><strong>Máy rửa bát mini: có đáng mua cho căn hộ nhỏ?</strong><span>Khoảng 2 phút đọc</span></a></div>
     <section class="comments" id="binh-luan">
         <h2>Bình luận &amp; Thảo luận</h2>
         <p style="color:var(--muted);font-size:0.92rem;margin-bottom:10px;">Chia sẻ câu hỏi hoặc kinh nghiệm sử dụng của bạn bên dưới.</p>
@@ -829,7 +939,7 @@
 
 <script>
 (function(){
-  var PAGES = [{"u": "bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html", "t": "Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?", "d": "Dung tích là tiêu chí đầu tiên cần xác định khi mua nồi chiên không dầu. Chọn đúng dung tích giúp bạn nấu đủ cho cả nhà mà không tốn điện hay chiếm diện tích bếp."}, {"u": "bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html", "t": "Cách chọn máy xay sinh tố cho người mới", "d": "Máy xay sinh tố tưởng đơn giản nhưng chất lượng khác nhau khá nhiều. Ba yếu tố quan trọng nhất là công suất, chất liệu lưỡi dao và dung tích cối."}, {"u": "bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html", "t": "Máy ép chậm và máy ép li tâm khác nhau thế nào?", "d": "Hai loại máy ép phổ biến nhất hiện nay hoạt động theo cách khác nhau, dẫn đến chất lượng nước ép và cách sử dụng cũng khác."}, {"u": "bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html", "t": "RO, UF hay nano: nên chọn công nghệ lọc nước nào?", "d": "Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình."}, {"u": "bai-05-tieu-chi-chon-noi-com-dien-cho-gia-dinh.html", "t": "Tiêu chí chọn nồi cơm điện cho gia đình", "d": "Nồi cơm điện là thiết bị dùng hằng ngày nên chất lượng nấu và độ bền rất quan trọng. Bạn nên chọn theo số người ăn và cách nấu của gia đình."}, {"u": "bai-06-bep-tu-hay-bep-hong-ngoai-nen-mua-loai-nao.html", "t": "Bếp từ hay bếp hồng ngoại: nên mua loại nào?", "d": "Bếp từ và bếp hồng ngoại đều phổ biến trong bếp gia đình, nhưng nguyên lý nấu và yêu cầu về nồi hoàn toàn khác nhau."}, {"u": "bai-07-cach-chon-chao-chong-dinh-an-toan.html", "t": "Cách chọn chảo chống dính an toàn", "d": "Chảo chống dính giúp nấu ít dầu và dễ rửa. Để dùng lâu bền và an toàn, bạn cần chú ý đến lớp phủ, đáy chảo và cách sử dụng."}, {"u": "bai-08-nen-chon-loai-dao-bep-nao-cho-gia-dinh.html", "t": "Nên chọn loại dao bếp nào cho gia đình?", "d": "Một bộ dao bếp tốt giúp nấu nướng nhanh và an toàn hơn. Bạn không cần nhiều dao, chỉ cần vài loại thực sự cần thiết."}, {"u": "bai-09-may-hut-bui-cam-tay-chon-theo-nhu-cau.html", "t": "Máy hút bụi cầm tay: chọn theo nhu cầu", "d": "Máy hút bụi cầm tay tiện cho việc dọn dẹp nhanh, nhưng mỗi loại phù hợp với không gian và thói quen khác nhau."}, {"u": "bai-10-noi-ap-suat-dien-co-nen-mua-khong.html", "t": "Nồi áp suất điện có nên mua không?", "d": "Nồi áp suất điện giúp nấu nhanh các món cần hầm lâu. Tuy nhiên, không phải gia đình nào cũng cần một chiếc."}, {"u": "bai-11-chon-lo-vi-song-theo-kich-thuoc-bep.html", "t": "Chọn lò vi sóng theo kích thước bếp", "d": "Lò vi sóng chiếm khá nhiều không gian trên bàn bếp. Đo đạc trước khi mua giúp bạn tránh chọn nhầm kích thước."}, {"u": "bai-12-dung-tich-va-chat-lieu-binh-dun-sieu-toc.html", "t": "Dung tích và chất liệu bình đun siêu tốc", "d": "Bình đun siêu tốc là thiết bị đun nước nhanh và tiết kiệm thời gian. Dung tích và chất liệu thân bình ảnh hưởng đến cách bạn sử dụng."}, {"u": "bai-13-may-pha-ca-phe-mini-cho-gia-dinh.html", "t": "Máy pha cà phê mini cho gia đình", "d": "Máy pha cà phê mini giúp bạn thưởng thức cà phê tại nhà mà không cần ra quán. Nên chọn loại phù hợp với cách bạn uống cà phê."}, {"u": "bai-14-cach-bao-quan-noi-chien-khong-dau-dung-cach.html", "t": "Cách bảo quản nồi chiên không dầu đúng cách", "d": "Nồi chiên không dầu bền hơn nếu được vệ sinh và cất giữ đúng cách. Một số thói quen nhỏ có thể làm giảm tuổi thọ máy rất nhanh."}, {"u": "bai-15-cach-ve-sinh-may-xay-va-may-ep.html", "t": "Cách vệ sinh máy xay và máy ép", "d": "Máy xay và máy ép tiếp xúc trực tiếp với thực phẩm nên cần vệ sinh kỹ sau mỗi lần dùng. Vệ sinh đúng cách cũng giúp bảo vệ lưỡi dao và gioăng cao su."}, {"u": "bai-16-sai-lam-thuong-gap-khi-mua-do-gia-dung-online.html", "t": "Sai lầm thường gặp khi mua đồ gia dụng online", "d": "Mua đồ gia dụng trên sàn thương mại điện tử tiện lợi, nhưng dễ mắc một số sai lầm nếu chỉ nhìn giá và hình ảnh."}, {"u": "bai-17-cach-doc-cong-suat-w-tren-nhan-san-pham.html", "t": "Cách đọc công suất (W) trên nhãn sản phẩm", "d": "Công suất là thông số xuất hiện trên hầu hết đồ gia dụng. Hiểu ý nghĩa của nó giúp bạn so sánh các sản phẩm chính xác hơn."}, {"u": "bai-18-cach-kiem-tra-danh-gia-san-pham-tren-san-thuong-mai-die.html", "t": "Cách kiểm tra đánh giá sản phẩm trên sàn thương mại điện tử", "d": "Đánh giá của người mua là nguồn thông tin quan trọng, nhưng không phải đánh giá nào cũng đáng tin. Biết cách lọc giúp bạn ra quyết định tốt hơn."}, {"u": "bai-19-bo-dung-cu-nha-bep-co-ban-cho-nguoi-moi-o-rieng.html", "t": "Bộ dụng cụ nhà bếp cơ bản cho người mới ở riêng", "d": "Khi mới ở riêng, bạn không cần mua đầy đủ mọi thứ ngay. Một bộ dụng cụ cơ bản đủ để nấu phần lớn món ăn hằng ngày."}, {"u": "baiviet.html", "t": "Bài viết", "d": "shopping24h - Bài viết - shopping24h"}, {"u": "danhmuc.html", "t": "Danh mục đồ gia dụng", "d": "shopping24h - Danh mục đồ gia dụng - shopping24h"}, {"u": "gioi-thieu.html", "t": "Giới thiệu shopping24h", "d": "shopping24h - Giới thiệu shopping24h"}, {"u": "index.html", "t": "shopping24h - Review đồ gia dụng và nhà bếp nhỏ", "d": "shopping24h - shopping24h - Review đồ gia dụng và nhà bếp nhỏ"}, {"u": "review-noi-chien.html", "t": "Top nồi chiên không dầu cho gia đình 4 người", "d": "shopping24h - Top nồi chiên không dầu cho gia đình 4 người - shopping24h"}, {"u": "bai-29-cach-chon-may-xay-nau-sua-hat-da-nang-cho-gia-dinh.html", "t": "Cách chọn máy xay nấu sữa hạt đa năng cho gia đình", "d": "Hướng dẫn chọn máy xay nấu đa năng theo công suất gia nhiệt, lưỡi dao inox, dung tích cối và độ ồn để nấu sữa hạt, súp, sinh tố tiện lợi."}, {"u": "bai-30-cach-chon-may-xay-ca-phe-mini-tai-nha.html", "t": "Cách chọn máy xay cà phê mini tại nhà giữ trọn hương vị", "d": "Kinh nghiệm chọn máy xay cà phê mini theo kiểu lưỡi xay, dung tích hộc hạt, độ mịn bột và cách vệ sinh để pha phin hay espresso đều chuẩn vị."}, {"u": "bai-31-kinh-nghiem-chon-bep-tu-doi-am-cho-gia-dinh.html", "t": "Kinh nghiệm chọn bếp từ đôi âm cho gia đình nấu ăn hằng ngày", "d": "Những tiêu chí quan trọng khi chọn bếp từ đôi: mặt kính chịu lực chịu nhiệt, tổng công suất, mâm từ, tính năng an toàn và kích thước khoét đá."}, {"u": "bai-32-cach-chon-bo-noi-chao-chong-dinh-dung-duoc-cho-bep-tu.html", "t": "Cách chọn bộ nồi chảo chống dính dùng được cho bếp từ", "d": "Hướng dẫn chọn bộ nồi chảo đồng bộ cho gia đình: chất liệu đáy từ, lớp phủ chống dính an toàn, tay cầm cách nhiệt và kích cỡ đủ dùng."}, {"u": "bai-33-cach-chon-thiet-bi-bao-dong-chong-trom-cho-nha-o-va-cua-hang.html", "t": "Cách chọn thiết bị báo động chống trộm cho nhà ở và cửa hàng nhỏ", "d": "Tiêu chí chọn bộ báo động chống trộm độc lập hoặc kết nối điện thoại: cảm biến cửa từ, hồng ngoại PIR, âm lượng còi hú và pin dự phòng."}, {"u": "bai-34-kinh-nghiem-chon-tu-lanh-cong-nghiep-inox-4-canh-cho-quan-an.html", "t": "Kinh nghiệm chọn tủ lạnh công nghiệp inox 4 cánh cho quán ăn, nhà hàng", "d": "Hướng dẫn chọn tủ mát, tủ đông inox 4 cánh cho bếp kinh doanh: dung tích thực, chất liệu inox chống gỉ, chế độ làm lạnh quạt gió và tiêu thụ điện."}, {"u": "bai-35-cach-chon-robot-hut-bui-lau-nha-tu-dong-cho-gia-dinh.html", "t": "Cách chọn robot hút bụi lau nhà tự động cho căn hộ và nhà phố", "d": "Hướng dẫn chọn robot hút bụi lau nhà theo công nghệ điều hướng LiDAR, lực hút Pa, dung lượng pin, khả năng vượt gờ và diện tích mặt sàn."}];
+  var PAGES = [{"u": "bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html", "t": "Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?", "d": "Dung tích là tiêu chí đầu tiên cần xác định khi mua nồi chiên không dầu. Chọn đúng dung tích giúp bạn nấu đủ cho cả nhà mà không tốn điện hay chiếm diện tích bếp."}, {"u": "bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html", "t": "Cách chọn máy xay sinh tố cho người mới", "d": "Máy xay sinh tố tưởng đơn giản nhưng chất lượng khác nhau khá nhiều. Ba yếu tố quan trọng nhất là công suất, chất liệu lưỡi dao và dung tích cối."}, {"u": "bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html", "t": "Máy ép chậm và máy ép li tâm khác nhau thế nào?", "d": "Hai loại máy ép phổ biến nhất hiện nay hoạt động theo cách khác nhau, dẫn đến chất lượng nước ép và cách sử dụng cũng khác."}, {"u": "bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html", "t": "RO, UF hay nano: nên chọn công nghệ lọc nước nào?", "d": "Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình."}, {"u": "bai-05-tieu-chi-chon-noi-com-dien-cho-gia-dinh.html", "t": "Tiêu chí chọn nồi cơm điện cho gia đình", "d": "Nồi cơm điện là thiết bị dùng hằng ngày nên chất lượng nấu và độ bền rất quan trọng. Bạn nên chọn theo số người ăn và cách nấu của gia đình."}, {"u": "bai-06-bep-tu-hay-bep-hong-ngoai-nen-mua-loai-nao.html", "t": "Bếp từ hay bếp hồng ngoại: nên mua loại nào?", "d": "Bếp từ và bếp hồng ngoại đều phổ biến trong bếp gia đình, nhưng nguyên lý nấu và yêu cầu về nồi hoàn toàn khác nhau."}, {"u": "bai-07-cach-chon-chao-chong-dinh-an-toan.html", "t": "Cách chọn chảo chống dính an toàn", "d": "Chảo chống dính giúp nấu ít dầu và dễ rửa. Để dùng lâu bền và an toàn, bạn cần chú ý đến lớp phủ, đáy chảo và cách sử dụng."}, {"u": "bai-08-nen-chon-loai-dao-bep-nao-cho-gia-dinh.html", "t": "Nên chọn loại dao bếp nào cho gia đình?", "d": "Một bộ dao bếp tốt giúp nấu nướng nhanh và an toàn hơn. Bạn không cần nhiều dao, chỉ cần vài loại thực sự cần thiết."}, {"u": "bai-09-may-hut-bui-cam-tay-chon-theo-nhu-cau.html", "t": "Máy hút bụi cầm tay: chọn theo nhu cầu", "d": "Máy hút bụi cầm tay tiện cho việc dọn dẹp nhanh, nhưng mỗi loại phù hợp với không gian và thói quen khác nhau."}, {"u": "bai-10-noi-ap-suat-dien-co-nen-mua-khong.html", "t": "Nồi áp suất điện có nên mua không?", "d": "Nồi áp suất điện giúp nấu nhanh các món cần hầm lâu. Tuy nhiên, không phải gia đình nào cũng cần một chiếc."}, {"u": "bai-11-chon-lo-vi-song-theo-kich-thuoc-bep.html", "t": "Chọn lò vi sóng theo kích thước bếp", "d": "Lò vi sóng chiếm khá nhiều không gian trên bàn bếp. Đo đạc trước khi mua giúp bạn tránh chọn nhầm kích thước."}, {"u": "bai-12-dung-tich-va-chat-lieu-binh-dun-sieu-toc.html", "t": "Dung tích và chất liệu bình đun siêu tốc", "d": "Bình đun siêu tốc là thiết bị đun nước nhanh và tiết kiệm thời gian. Dung tích và chất liệu thân bình ảnh hưởng đến cách bạn sử dụng."}, {"u": "bai-13-may-pha-ca-phe-mini-cho-gia-dinh.html", "t": "Máy pha cà phê mini cho gia đình", "d": "Máy pha cà phê mini giúp bạn thưởng thức cà phê tại nhà mà không cần ra quán. Nên chọn loại phù hợp với cách bạn uống cà phê."}, {"u": "bai-14-cach-bao-quan-noi-chien-khong-dau-dung-cach.html", "t": "Cách bảo quản nồi chiên không dầu đúng cách", "d": "Nồi chiên không dầu bền hơn nếu được vệ sinh và cất giữ đúng cách. Một số thói quen nhỏ có thể làm giảm tuổi thọ máy rất nhanh."}, {"u": "bai-15-cach-ve-sinh-may-xay-va-may-ep.html", "t": "Cách vệ sinh máy xay và máy ép", "d": "Máy xay và máy ép tiếp xúc trực tiếp với thực phẩm nên cần vệ sinh kỹ sau mỗi lần dùng. Vệ sinh đúng cách cũng giúp bảo vệ lưỡi dao và gioăng cao su."}, {"u": "bai-16-sai-lam-thuong-gap-khi-mua-do-gia-dung-online.html", "t": "Sai lầm thường gặp khi mua đồ gia dụng online", "d": "Mua đồ gia dụng trên sàn thương mại điện tử tiện lợi, nhưng dễ mắc một số sai lầm nếu chỉ nhìn giá và hình ảnh."}, {"u": "bai-17-cach-doc-cong-suat-w-tren-nhan-san-pham.html", "t": "Cách đọc công suất (W) trên nhãn sản phẩm", "d": "Công suất là thông số xuất hiện trên hầu hết đồ gia dụng. Hiểu ý nghĩa của nó giúp bạn so sánh các sản phẩm chính xác hơn."}, {"u": "bai-18-cach-kiem-tra-danh-gia-san-pham-tren-san-thuong-mai-die.html", "t": "Cách kiểm tra đánh giá sản phẩm trên sàn thương mại điện tử", "d": "Đánh giá của người mua là nguồn thông tin quan trọng, nhưng không phải đánh giá nào cũng đáng tin. Biết cách lọc giúp bạn ra quyết định tốt hơn."}, {"u": "bai-19-bo-dung-cu-nha-bep-co-ban-cho-nguoi-moi-o-rieng.html", "t": "Bộ dụng cụ nhà bếp cơ bản cho người mới ở riêng", "d": "Khi mới ở riêng, bạn không cần mua đầy đủ mọi thứ ngay. Một bộ dụng cụ cơ bản đủ để nấu phần lớn món ăn hằng ngày."}, {"u": "baiviet.html", "t": "Bài viết", "d": "shopping24h - Bài viết - shopping24h"}, {"u": "danhmuc.html", "t": "Danh mục đồ gia dụng", "d": "shopping24h - Danh mục đồ gia dụng - shopping24h"}, {"u": "gioi-thieu.html", "t": "Giới thiệu shopping24h", "d": "shopping24h - Giới thiệu shopping24h"}, {"u": "index.html", "t": "shopping24h - Review đồ gia dụng và nhà bếp nhỏ", "d": "shopping24h - shopping24h - Review đồ gia dụng và nhà bếp nhỏ"}, {"u": "review-noi-chien.html", "t": "Top nồi chiên không dầu cho gia đình 4 người", "d": "shopping24h - Top nồi chiên không dầu cho gia đình 4 người - shopping24h"}, {"u": "bai-29-cach-chon-may-xay-nau-sua-hat-da-nang-cho-gia-dinh.html", "t": "Cách chọn máy xay nấu sữa hạt đa năng cho gia đình", "d": "Hướng dẫn chọn máy xay nấu đa năng theo công suất gia nhiệt, lưỡi dao inox, dung tích cối và độ ồn để nấu sữa hạt, súp, sinh tố tiện lợi."}, {"u": "bai-30-cach-chon-may-xay-ca-phe-mini-tai-nha.html", "t": "Cách chọn máy xay cà phê mini tại nhà giữ trọn hương vị", "d": "Kinh nghiệm chọn máy xay cà phê mini theo kiểu lưỡi xay, dung tích hộc hạt, độ mịn bột và cách vệ sinh để pha phin hay espresso đều chuẩn vị."}, {"u": "bai-31-kinh-nghiem-chon-bep-tu-doi-am-cho-gia-dinh.html", "t": "Kinh nghiệm chọn bếp từ đôi âm cho gia đình nấu ăn hằng ngày", "d": "Những tiêu chí quan trọng khi chọn bếp từ đôi: mặt kính chịu lực chịu nhiệt, tổng công suất, mâm từ, tính năng an toàn và kích thước khoét đá."}, {"u": "bai-32-cach-chon-bo-noi-chao-chong-dinh-dung-duoc-cho-bep-tu.html", "t": "Cách chọn bộ nồi chảo chống dính dùng được cho bếp từ", "d": "Hướng dẫn chọn bộ nồi chảo đồng bộ cho gia đình: chất liệu đáy từ, lớp phủ chống dính an toàn, tay cầm cách nhiệt và kích cỡ đủ dùng."}, {"u": "bai-33-cach-chon-thiet-bi-bao-dong-chong-trom-cho-nha-o-va-cua-hang.html", "t": "Cách chọn thiết bị báo động chống trộm cho nhà ở và cửa hàng nhỏ", "d": "Tiêu chí chọn bộ báo động chống trộm độc lập hoặc kết nối điện thoại: cảm biến cửa từ, hồng ngoại PIR, âm lượng còi hú và pin dự phòng."}, {"u": "bai-34-kinh-nghiem-chon-tu-lanh-cong-nghiep-inox-4-canh-cho-quan-an.html", "t": "Kinh nghiệm chọn tủ lạnh công nghiệp inox 4 cánh cho quán ăn, nhà hàng", "d": "Hướng dẫn chọn tủ mát, tủ đông inox 4 cánh cho bếp kinh doanh: dung tích thực, chất liệu inox chống gỉ, chế độ làm lạnh quạt gió và tiêu thụ điện."}, {"u": "bai-35-cach-chon-robot-hut-bui-lau-nha-tu-dong-cho-gia-dinh.html", "t": "Cách chọn robot hút bụi lau nhà tự động cho căn hộ và nhà phố", "d": "Hướng dẫn chọn robot hút bụi lau nhà theo công nghệ điều hướng LiDAR, lực hút Pa, dung lượng pin, khả năng vượt gờ và diện tích mặt sàn."}, {"u": "san-pham-tu-lanh-toshiba-194l-gr-rt252we-pmv52.html", "t": "Tủ lạnh Toshiba Inverter 194 lít GR-RT252WE-PMV(52)", "d": "Tủ lạnh Toshiba Inverter 194 lít GR-RT252WE-PMV(52) có ngăn Cooling Zone giữ tươi thịt cá không cần rã đông, khử mùi diệt khuẩn PureBio Ag+ Bio, công nghệ Origin Inverter êm ái tiết kiệm điện và bảo hành 24 tháng tại nhà."}, {"u": "san-pham-tu-lanh-o-to-mini-cam-tay-sast-12v-24v.html", "t": "Tủ lạnh ô tô mini cầm tay SAST 12V/24V 2 cánh nóng lạnh", "d": "Tủ lạnh ô tô mini cầm tay SAST 12V/24V và 220V thiết kế 2 cánh chia ngăn độc lập, làm lạnh sâu 2–3°C và hâm nóng 65°C, màn hình LED cảm ứng, chạy êm chỉ ~50W, kèm link mua trên Lazada."}, {"u": "san-pham-tu-lanh-luu-tru-insulin-2-8-do.html", "t": "Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C", "d": "Tủ lạnh mini lưu trữ thuốc và insulin 2–8°C thiết kế nhỏ gọn, màn hình hiển thị nhiệt độ, 2 chế độ làm lạnh – giữ ấm, dùng cho gia đình, văn phòng, ký túc xá và ô tô, kèm link mua trên Lazada."}];
   function norm(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase(); }
   var input = document.getElementById('siteSearch');
   var box = document.getElementById('results');

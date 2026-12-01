@@ -667,6 +667,113 @@
 @media (max-width: 560px) {
   .cookie-bar { left:10px; right:76px; bottom:10px; padding:12px 14px; }
 }
+
+/* v20: balanced detail buttons & prominent affiliate CTAs across cards & articles */
+.pbody p.short {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 4.1em;
+  line-height: 1.4;
+}
+.pfoot {
+  margin-top: auto;
+  padding-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+.pfoot > a:only-child {
+  grid-column: 1 / -1;
+}
+.pfoot .btn-detail,
+.pfoot .buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  flex: none;
+}
+.pfoot .btn-detail {
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--navy);
+}
+.pfoot .btn-detail:hover {
+  background: var(--navy-2);
+}
+.pfoot .buy-btn,
+a.buy-btn,
+a.nh-btn-pri {
+  background: linear-gradient(135deg, #ff5722, #e64a19) !important;
+  color: #ffffff !important;
+  border: 1px solid #d84315 !important;
+  box-shadow: 0 4px 12px rgba(230, 74, 25, 0.25);
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.pfoot .buy-btn:hover,
+a.buy-btn:hover,
+a.nh-btn-pri:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(230, 74, 25, 0.35);
+  color: #ffffff !important;
+}
+.pfoot .buy-btn .dot,
+a.buy-btn .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
+  flex-shrink: 0;
+}
+.nh-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+  align-items: stretch;
+}
+.nh-foot > a:only-child {
+  grid-column: 1 / -1;
+}
+.nh-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  box-sizing: border-box;
+}
+.nh-btn-sec {
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--navy);
+}
+.nh-btn-sec:hover {
+  background: var(--navy-2);
+}
+
 </style>
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
