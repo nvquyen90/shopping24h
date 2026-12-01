@@ -659,16 +659,28 @@
     }
   }
 
+/* v11 */.rlabel{display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);margin-bottom:2px}/* v11: sản phẩm mới trên trang chủ */
+.hp-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.hp-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.hp-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.hp-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1f3f6}
+.hp-body{padding:16px 18px 18px}
+.hp-body strong{display:block;color:var(--navy);font-size:1rem;margin:4px 0 6px;line-height:1.35}
+.hp-body small{color:var(--muted);font-size:.88rem}
+/* v12: thông báo cookie */
+.cookie-bar { position:fixed; left:18px; right:90px; bottom:18px; z-index:60; background:#0f1b2d; color:#e6ecf5; border-radius:14px; padding:14px 18px; box-shadow:0 12px 30px rgba(0,0,0,0.3); display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.9rem; line-height:1.5; }
+.cookie-bar a { color:#ffb199; }
+.cookie-text { flex:1 1 280px; }
+.cookie-actions { display:flex; gap:8px; flex:none; }
+.cookie-btn { border:none; border-radius:10px; padding:9px 16px; font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
+.cookie-btn.accept { background:var(--accent); color:#fff; }
+.cookie-btn.accept:hover { background:var(--accent-dark); }
+.cookie-btn.decline { background:transparent; color:#e6ecf5; border:1px solid rgba(255,255,255,0.35); }
+@media (max-width: 560px) {
+  .cookie-bar { left:10px; right:76px; bottom:10px; padding:12px 14px; }
+}
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4NX14CJBMY"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'wait_for_update': 500});
-  gtag('js', new Date());
-  gtag('config', 'G-4NX14CJBMY');
-</script>
+
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body id="top">
@@ -728,7 +740,7 @@
             <a class="btn-secondary" href="review-noi-chien.html">Xem review sản phẩm</a>
           </div>
           <div class="hero-stats">
-            <span><strong>25</strong> bài hướng dẫn</span>
+            <span><strong>28</strong> bài hướng dẫn</span>
             <span>·</span>
             <span><strong>12</strong> sản phẩm review</span>
             <span>·</span>
@@ -753,10 +765,19 @@
         </div>
       </div>
     </div>
-  <div class="wrap" style="margin-top:-40px;">
+  <div class="wrap" style="margin-top:0;padding-top:12px;">
+    <div class="home-products" style="margin-bottom:36px;">
+      <h2 style="color:var(--navy);">Sản phẩm mới</h2>
+      <p style="color:var(--muted);">Các sản phẩm vừa được thêm vào, kèm thông số và hướng dẫn chi tiết.</p>
+      <div class="hp-grid">
+        <a class="hp-card" href="san-pham-binh-giu-nhiet-elmich-el8352.html"><img src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bình giữ nhiệt Elmich 1,9 lít"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Bình giữ nhiệt Elmich 1,9 lít</strong><small>Inox 304, giữ lạnh và giữ nóng lâu, miệng bình rộng dễ vệ sinh.</small></div></a>
+        <a class="hp-card" href="san-pham-bo-dao-redchef-6-mon.html"><img src="bo-dao-redchef-6-mon.jpg" alt="Bộ dao Redchef 6 món"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Bộ dao Redchef 6 món</strong><small>Thép không gỉ, đủ dao cho sơ chế hằng ngày, có giá cắm dao.</small></div></a>
+        <a class="hp-card" href="san-pham-may-ep-bosch-mes25a0.html"><img src="may-ep-bosch-mes25a0.jpg" alt="Máy ép trái cây Bosch MES25A0"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Máy ép trái cây Bosch MES25A0</strong><small>Ly tâm 700W, ống nạp lớn, ép nguyên quả và dễ tháo rửa.</small></div></a>
+      </div>
+    </div>
     <div class="page-head" style="background:transparent;">
       <h2 style="color:var(--navy);">Bài viết mới nhất</h2>
-      <p>16 bài hướng dẫn và so sánh đồ gia dụng, cập nhật đều đặn.</p>
+      <p>Các bài hướng dẫn và so sánh mới nhất, cập nhật đều đặn.</p>
     </div>
 <div class="grid">
         <div class="card"><img class="card-thumb" src="may-loc-nuoc-kangaroo-kg11s9-h4.jpg" alt="Máy lọc nước" loading="lazy"><div class="tag">Bài viết</div><h3>RO, UF hay nano: nên chọn công nghệ lọc nước nào?</h3><p>Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình.</p><a class="more" href="bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html">Đọc bài →</a></div>
@@ -833,7 +854,7 @@
     if (!q) { box.classList.remove('show'); box.innerHTML = ''; return; }
     var hits = PAGES.filter(function(p){ return norm(p.t + ' ' + p.d).indexOf(q) !== -1; }).slice(0, 8);
     box.innerHTML = hits.length
-      ? hits.map(function(p){ return '<a href="' + p.u + '">' + p.t + '<small>' + p.d + '</small></a>'; }).join('')
+      ? hits.map(function(p){ return '<a href="' + p.u + '"><span class="rlabel">' + (p.u.indexOf('san-pham')===0 ? 'Sản phẩm' : (p.u.indexOf('bai-')===0 ? 'Bài viết' : 'Trang')) + '</span>' + p.t + '<small>' + p.d + '</small></a>'; }).join('')
       : '<a>Không tìm thấy kết quả phù hợp</a>';
     box.classList.add('show');
   }
@@ -930,6 +951,51 @@
       if (banner) banner.classList.remove('show');
     });
   }
+})();
+</script>
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Thông báo cookie" style="display:none;">
+  <div class="cookie-text">Website dùng cookie để đo lượt truy cập bằng Google Analytics và cải thiện nội dung. Bạn có thể xem thêm tại <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn decline" id="cookieDecline">Từ chối</button>
+    <button type="button" class="cookie-btn accept" id="cookieAccept">Đồng ý</button>
+  </div>
+</div>
+<script>
+(function(){
+  var GA_ID = 'G-4NX14CJBMY';
+  var KEY = 'cookieConsent';
+  var bar = null;
+  function loadAnalytics(){
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+  }
+  function hideBar(){ if (bar) bar.style.display = 'none'; }
+  function showBar(){ if (bar) bar.style.display = 'flex'; }
+  window.showCookieBar = function(){ try { localStorage.removeItem(KEY); } catch(e){} showBar(); };
+  function setChoice(v){
+    try { localStorage.setItem(KEY, v); } catch(e){}
+    hideBar();
+    if (v === 'yes') loadAnalytics();
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    bar = document.getElementById('cookieBar');
+    if (!bar) return;
+    document.getElementById('cookieAccept').addEventListener('click', function(){ setChoice('yes'); });
+    document.getElementById('cookieDecline').addEventListener('click', function(){ setChoice('no'); });
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch(e){}
+    if (saved === 'yes') { loadAnalytics(); hideBar(); }
+    else if (saved === 'no') { hideBar(); }
+    else { showBar(); }
+  });
 })();
 </script>
 </body>

@@ -8,15 +8,7 @@
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="Y663HHubpBALoHAo2p_J7u2JU9kw-XXKRV3QHqISox8" />
 <link rel="canonical" href="https://shopping24h.ggff.net/san-pham-noi-com-dien-philips-hd3170.html">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4NX14CJBMY"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'wait_for_update': 500});
-  gtag('js', new Date());
-  gtag('config', 'G-4NX14CJBMY');
-</script>
+
 <style>
   :root {
     --navy: #0f1b2d;
@@ -549,7 +541,19 @@
   .faq-acc-body p:last-child { margin-bottom: 0; }
   .faq-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
 
-</style>
+/* v11 */.rlabel{display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);margin-bottom:2px}/* v12: thông báo cookie */
+.cookie-bar { position:fixed; left:18px; right:90px; bottom:18px; z-index:60; background:#0f1b2d; color:#e6ecf5; border-radius:14px; padding:14px 18px; box-shadow:0 12px 30px rgba(0,0,0,0.3); display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.9rem; line-height:1.5; }
+.cookie-bar a { color:#ffb199; }
+.cookie-text { flex:1 1 280px; }
+.cookie-actions { display:flex; gap:8px; flex:none; }
+.cookie-btn { border:none; border-radius:10px; padding:9px 16px; font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
+.cookie-btn.accept { background:var(--accent); color:#fff; }
+.cookie-btn.accept:hover { background:var(--accent-dark); }
+.cookie-btn.decline { background:transparent; color:#e6ecf5; border:1px solid rgba(255,255,255,0.35); }
+@media (max-width: 560px) {
+  .cookie-bar { left:10px; right:76px; bottom:10px; padding:12px 14px; }
+}
+/* v13: bình luận */ .comments { margin-top:36px; padding-top:24px; border-top:1px solid var(--border); } .comments h2 { margin-top:0; }</style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body id="top">
@@ -644,6 +648,11 @@
         <a class="buy-btn" href="https://s.lazada.vn/s.ZYarHf?t=p-i2eEz4h-sD4WgSg" rel="nofollow sponsored" target="_blank"><span class="dot lazada"></span>Xem trên Lazada</a>
       </div>
       <p><a href="review-noi-chien.html">← Quay lại Review mẫu</a></p>
+    <section class="comments" id="binh-luan">
+        <h2>Bình luận</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">Đăng nhập Facebook để bình luận. Chỉ hiện khung bình luận khi bạn đồng ý sử dụng cookie.</p>
+        <div id="fb-comments-slot"><button type="button" class="cookie-btn accept" id="loadComments" style="margin-top:8px;">Hiện bình luận</button></div>
+      </section>
     </article>
   </div>
 </section>
@@ -696,7 +705,7 @@
     if (!q) { box.classList.remove('show'); box.innerHTML = ''; return; }
     var hits = PAGES.filter(function(p){ return norm(p.t + ' ' + p.d).indexOf(q) !== -1; }).slice(0, 8);
     box.innerHTML = hits.length
-      ? hits.map(function(p){ return '<a href="' + p.u + '">' + p.t + '<small>' + p.d + '</small></a>'; }).join('')
+      ? hits.map(function(p){ return '<a href="' + p.u + '"><span class="rlabel">' + (p.u.indexOf('san-pham')===0 ? 'Sản phẩm' : (p.u.indexOf('bai-')===0 ? 'Bài viết' : 'Trang')) + '</span>' + p.t + '<small>' + p.d + '</small></a>'; }).join('')
       : '<a>Không tìm thấy kết quả phù hợp</a>';
     box.classList.add('show');
   });
@@ -803,6 +812,73 @@
       if (banner) banner.classList.remove('show');
     });
   }
+})();
+</script>
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Thông báo cookie" style="display:none;">
+  <div class="cookie-text">Website dùng cookie để đo lượt truy cập bằng Google Analytics và cải thiện nội dung. Bạn có thể xem thêm tại <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn decline" id="cookieDecline">Từ chối</button>
+    <button type="button" class="cookie-btn accept" id="cookieAccept">Đồng ý</button>
+  </div>
+</div>
+<script>
+(function(){
+  var GA_ID = 'G-4NX14CJBMY';
+  var KEY = 'cookieConsent';
+  var bar = null;
+  function loadAnalytics(){
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+  }
+  function hideBar(){ if (bar) bar.style.display = 'none'; }
+  function showBar(){ if (bar) bar.style.display = 'flex'; }
+  window.showCookieBar = function(){ try { localStorage.removeItem(KEY); } catch(e){} showBar(); };
+  function setChoice(v){
+    try { localStorage.setItem(KEY, v); } catch(e){}
+    hideBar();
+    if (v === 'yes') loadAnalytics();
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    bar = document.getElementById('cookieBar');
+    if (!bar) return;
+    document.getElementById('cookieAccept').addEventListener('click', function(){ setChoice('yes'); });
+    document.getElementById('cookieDecline').addEventListener('click', function(){ setChoice('no'); });
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch(e){}
+    if (saved === 'yes') { loadAnalytics(); hideBar(); }
+    else if (saved === 'no') { hideBar(); }
+    else { showBar(); }
+  });
+})();
+</script>
+<script>
+(function(){
+  var APP_ID = '1018151458033271';
+  var loaded = false;
+  function loadFB(){
+    if (loaded) return; loaded = true;
+    var slot = document.getElementById('fb-comments-slot');
+    slot.innerHTML = '<div id="fb-root"></div><div class="fb-comments" data-href="' + location.href + '" data-width="100%" data-numposts="10" data-order-by="reverse_time"></div>';
+    var s = document.createElement('script');
+    s.async = true; s.defer = true; s.crossOrigin = 'anonymous';
+    s.src = 'https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v18.0&appId=' + APP_ID;
+    document.body.appendChild(s);
+  }
+  // Tự tải khung nếu người đọc đã đồng ý cookie trước đó
+  try { if (localStorage.getItem('cookieConsent') === 'yes') loadFB(); } catch(e){}
+  var btn = document.getElementById('loadComments');
+  if (btn) btn.addEventListener('click', function(){
+    try { if (localStorage.getItem('cookieConsent') !== 'yes') { localStorage.setItem('cookieConsent','yes'); if (window.gtag) window.gtag('consent','update',{}); } } catch(e){}
+    loadFB();
+  });
 })();
 </script>
 </body>

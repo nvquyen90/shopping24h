@@ -531,16 +531,57 @@
   .faq-acc-body p:last-child { margin-bottom: 0; }
   .faq-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
 
+/* v11 */.rlabel{display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);margin-bottom:2px}/* v11: ô nhóm */
+.cat-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:8px 0 18px}
+.cat-tile{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 12px;text-align:center;cursor:pointer;font-family:inherit;color:var(--navy);font-weight:600;font-size:0.95rem;box-shadow:var(--shadow)}
+.cat-tile:hover{border-color:var(--accent);transform:translateY(-2px)}
+.cat-tile svg{width:34px;height:34px;stroke:var(--accent-dark);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 8px}
+/* v12: thông báo cookie */
+.cookie-bar { position:fixed; left:18px; right:90px; bottom:18px; z-index:60; background:#0f1b2d; color:#e6ecf5; border-radius:14px; padding:14px 18px; box-shadow:0 12px 30px rgba(0,0,0,0.3); display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.9rem; line-height:1.5; }
+.cookie-bar a { color:#ffb199; }
+.cookie-text { flex:1 1 280px; }
+.cookie-actions { display:flex; gap:8px; flex:none; }
+.cookie-btn { border:none; border-radius:10px; padding:9px 16px; font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
+.cookie-btn.accept { background:var(--accent); color:#fff; }
+.cookie-btn.accept:hover { background:var(--accent-dark); }
+.cookie-btn.decline { background:transparent; color:#e6ecf5; border:1px solid rgba(255,255,255,0.35); }
+@media (max-width: 560px) {
+  .cookie-bar { left:10px; right:76px; bottom:10px; padding:12px 14px; }
+}
+/* v16: danh mục dạng chọn nhóm */
+.dm-page { padding:44px 0 56px; }
+.cat-tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; margin:8px 0 22px; }
+.cat-tile { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px 10px; text-align:center; cursor:pointer; font-family:inherit; color:var(--navy); font-weight:600; font-size:0.92rem; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; gap:8px; transition:border-color .2s, background .2s, color .2s; }
+.cat-tile svg { width:30px; height:30px; stroke:var(--accent-dark); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s; }
+.cat-tile:hover { border-color:var(--accent); }
+.cat-tile.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+.cat-tile.active svg { stroke:#ffb199; }
+.dm-panel { background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:28px 28px 32px; }
+.dm-head { border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; }
+.dm-head h2 { margin:0 0 6px; color:var(--navy); font-size:1.5rem; }
+.dm-head p { margin:0; color:var(--muted); }
+.dm-h { color:var(--navy); font-size:1.05rem; margin:22px 0 12px; }
+.dm-empty { color:var(--muted); background:#f7f9fc; border-radius:10px; padding:14px 16px; margin:0; }
+.dm-group[hidden] { display:none; }
+.pgrid { display:grid; gap:20px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+.pcard { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+.pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; background:#f1f3f6; }
+.pbody { padding:16px 18px 18px; display:flex; flex-direction:column; flex-grow:1; }
+.pbody h3 { margin:0 0 6px; font-size:1.02rem; color:var(--navy); line-height:1.35; }
+.pbody p.short { margin:0; color:var(--muted); font-size:0.9rem; }
+.pfoot { margin-top:auto; padding-top:14px; }
+.pfoot .btn-detail { display:block; text-align:center; background:var(--navy); color:#fff; text-decoration:none; padding:10px 14px; border-radius:10px; font-weight:600; font-size:0.9rem; }
+.pfoot .btn-detail:hover { background:var(--navy-2); }
+.agrid { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+.acard { display:flex; flex-direction:column; gap:6px; background:#f7f9fc; border:1px solid var(--border); border-radius:12px; padding:16px 18px; text-decoration:none; color:var(--text); }
+.acard:hover { border-color:var(--accent); }
+.acard .tag { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--accent-dark); }
+.acard strong { color:var(--navy); font-size:0.98rem; line-height:1.35; }
+.acard .desc { color:var(--muted); font-size:0.88rem; }
+.acard .more { color:var(--accent-dark); font-weight:600; font-size:0.9rem; margin-top:auto; }
+@media (max-width:560px) { .dm-panel { padding:20px 16px 22px; } }
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4NX14CJBMY"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied', 'wait_for_update': 500});
-  gtag('js', new Date());
-  gtag('config', 'G-4NX14CJBMY');
-</script>
+
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body id="top">
@@ -580,45 +621,20 @@
 </div>
 
 <main>
-<section style="padding-top:48px;">
+<section class="dm-page">
   <div class="wrap">
     <div class="page-head">
       <h2>Danh mục sản phẩm</h2>
-      <p>16 chủ đề về đồ gia dụng và nhà bếp nhỏ, được sắp xếp để bạn dễ tìm.</p>
+      <p>Chọn một nhóm để xem sản phẩm và bài viết liên quan.</p>
     </div>
-<div class="filters" id="filters" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px;">
-        <button class="fbtn on" data-f="all">Tất cả</button>
-        <button class="fbtn" data-f="nau">Nấu ăn</button>
-        <button class="fbtn" data-f="bep">Bếp</button>
-        <button class="fbtn" data-f="pha-che">Pha chế</button>
-        <button class="fbtn" data-f="loc-nuoc">Lọc nước</button>
-        <button class="fbtn" data-f="lanh">Làm lạnh</button>
-        <button class="fbtn" data-f="lam-sach">Làm sạch</button>
+    <div class="cat-tiles" role="tablist"><button type="button" class="cat-tile active" data-group="nau" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z M9 11V8 M15 11V8 M2 11h2 M20 11h2"/></svg><span>Nấu ăn</span></button><button type="button" class="cat-tile" data-group="bep" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg><span>Bếp</span></button><button type="button" class="cat-tile" data-group="pha-che" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M17 11h2a2 2 0 0 1 0 4h-2 M8 2v3 M12 2v3"/></svg><span>Pha chế và đồ uống</span></button><button type="button" class="cat-tile" data-group="loc-nuoc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span>Lọc nước</span></button><button type="button" class="cat-tile" data-group="lanh" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20 M2 12h20 M5 5l14 14 M19 5L5 19"/></svg><span>Làm lạnh</span></button><button type="button" class="cat-tile" data-group="lam-sach" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l-6 9 M8 12l-4 8 M8 12h6l2 3-4 4"/></svg><span>Làm sạch</span></button><button type="button" class="cat-tile" data-group="an-ninh" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>An ninh gia đình</span></button><button type="button" class="cat-tile" data-group="khac" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Kiến thức chung</span></button></div>
+    <div class="dm-panel">
+      <div class="dm-head">
+        <h2 id="dmTitle">Nấu ăn</h2>
+        <p id="dmIntro">Nồi, chảo, nồi cơm, lò nướng và dụng cụ nấu hằng ngày.</p>
       </div>
-      <div class="grid">
-        <div class="card" data-cat="nau"><div class="tag">Danh mục</div><h3>Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?</h3><p>Dung tích là tiêu chí đầu tiên cần xác định khi mua nồi chiên không dầu. Chọn đúng dung tích giúp bạn nấu đủ cho cả nhà mà không tốn điện hay chiếm diện tích bếp.</p><a class="more" href="bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Cách chọn máy xay sinh tố cho người mới</h3><p>Máy xay sinh tố tưởng đơn giản nhưng chất lượng khác nhau khá nhiều. Ba yếu tố quan trọng nhất là công suất, chất liệu lưỡi dao và dung tích cối.</p><a class="more" href="bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Máy ép chậm và máy ép li tâm khác nhau thế nào?</h3><p>Hai loại máy ép phổ biến nhất hiện nay hoạt động theo cách khác nhau, dẫn đến chất lượng nước ép và cách sử dụng cũng khác.</p><a class="more" href="bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>RO, UF hay nano: nên chọn công nghệ lọc nước nào?</h3><p>Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình.</p><a class="more" href="bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Tiêu chí chọn nồi cơm điện cho gia đình</h3><p>Nồi cơm điện là thiết bị dùng hằng ngày nên chất lượng nấu và độ bền rất quan trọng. Bạn nên chọn theo số người ăn và cách nấu của gia đình.</p><a class="more" href="bai-05-tieu-chi-chon-noi-com-dien-cho-gia-dinh.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Bếp từ hay bếp hồng ngoại: nên mua loại nào?</h3><p>Bếp từ và bếp hồng ngoại đều phổ biến trong bếp gia đình, nhưng nguyên lý nấu và yêu cầu về nồi hoàn toàn khác nhau.</p><a class="more" href="bai-06-bep-tu-hay-bep-hong-ngoai-nen-mua-loai-nao.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Cách chọn chảo chống dính an toàn</h3><p>Chảo chống dính giúp nấu ít dầu và dễ rửa. Để dùng lâu bền và an toàn, bạn cần chú ý đến lớp phủ, đáy chảo và cách sử dụng.</p><a class="more" href="bai-07-cach-chon-chao-chong-dinh-an-toan.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Nên chọn loại dao bếp nào cho gia đình?</h3><p>Một bộ dao bếp tốt giúp nấu nướng nhanh và an toàn hơn. Bạn không cần nhiều dao, chỉ cần vài loại thực sự cần thiết.</p><a class="more" href="bai-08-nen-chon-loai-dao-bep-nao-cho-gia-dinh.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Máy hút bụi cầm tay: chọn theo nhu cầu</h3><p>Máy hút bụi cầm tay tiện cho việc dọn dẹp nhanh, nhưng mỗi loại phù hợp với không gian và thói quen khác nhau.</p><a class="more" href="bai-09-may-hut-bui-cam-tay-chon-theo-nhu-cau.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Nồi áp suất điện có nên mua không?</h3><p>Nồi áp suất điện giúp nấu nhanh các món cần hầm lâu. Tuy nhiên, không phải gia đình nào cũng cần một chiếc.</p><a class="more" href="bai-10-noi-ap-suat-dien-co-nen-mua-khong.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Chọn lò vi sóng theo kích thước bếp</h3><p>Lò vi sóng chiếm khá nhiều không gian trên bàn bếp. Đo đạc trước khi mua giúp bạn tránh chọn nhầm kích thước.</p><a class="more" href="bai-11-chon-lo-vi-song-theo-kich-thuoc-bep.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Dung tích và chất liệu bình đun siêu tốc</h3><p>Bình đun siêu tốc là thiết bị đun nước nhanh và tiết kiệm thời gian. Dung tích và chất liệu thân bình ảnh hưởng đến cách bạn sử dụng.</p><a class="more" href="bai-12-dung-tich-va-chat-lieu-binh-dun-sieu-toc.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Máy pha cà phê mini cho gia đình</h3><p>Máy pha cà phê mini giúp bạn thưởng thức cà phê tại nhà mà không cần ra quán. Nên chọn loại phù hợp với cách bạn uống cà phê.</p><a class="more" href="bai-13-may-pha-ca-phe-mini-cho-gia-dinh.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Cách bảo quản nồi chiên không dầu đúng cách</h3><p>Nồi chiên không dầu bền hơn nếu được vệ sinh và cất giữ đúng cách. Một số thói quen nhỏ có thể làm giảm tuổi thọ máy rất nhanh.</p><a class="more" href="bai-14-cach-bao-quan-noi-chien-khong-dau-dung-cach.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Cách vệ sinh máy xay và máy ép</h3><p>Máy xay và máy ép tiếp xúc trực tiếp với thực phẩm nên cần vệ sinh kỹ sau mỗi lần dùng. Vệ sinh đúng cách cũng giúp bảo vệ lưỡi dao và gioăng cao su.</p><a class="more" href="bai-15-cach-ve-sinh-may-xay-va-may-ep.html">Đọc bài →</a></div>
-        <div class="card"><div class="tag">Danh mục</div><h3>Sai lầm thường gặp khi mua đồ gia dụng online</h3><p>Mua đồ gia dụng trên sàn thương mại điện tử tiện lợi, nhưng dễ mắc một số sai lầm nếu chỉ nhìn giá và hình ảnh.</p><a class="more" href="bai-16-sai-lam-thuong-gap-khi-mua-do-gia-dung-online.html">Đọc bài →</a></div>
-      
-        <div class="card"><div class="tag">Bài viết</div><h3>Cách chọn máy ép trái cây ly tâm ống nạp lớn cho nhà bận rộn?</h3><p>Hướng dẫn chọn máy ép trái cây ly tâm ống tiếp nguyên liệu lớn, công suất, khả năng tách bọt và vệ sinh lưới lọc cho gia đình bận rộn.</p><a class="more" href="bai-23-cach-chon-may-ep-trai-cay-ly-tam-ong-nap-lon-cho-nha-ban-ron.html">Đọc bài</a></div>
-      
-        <div class="card"><div class="tag">Bài viết</div><h3>Bộ dao kéo nhà bếp kèm giá cắm có gì tiện lợi cho bếp gia đình?</h3><p>Tìm hiểu lợi ích của bộ dao kéo sơ chế kèm giá cắm, chất liệu thép không gỉ chống ăn mòn và cách sắp xếp dao kéo gọn gàng trên kệ bếp.</p><a class="more" href="bai-24-bo-dao-keo-nha-bep-kem-gia-cam-co-gi-tien-loi.html">Đọc bài</a></div>
-      
-        <div class="card"><div class="tag">Bài viết</div><h3>Chọn bình giữ nhiệt dung tích lớn cho gia đình và dã ngoại thế nào?</h3><p>Kinh nghiệm chọn bình giữ nhiệt dung tích lớn (khoảng 1.5L–2L) cho gia đình, bàn làm việc và dã ngoại: giữ lạnh, giữ nóng, inox 304 và nắp chống tràn.</p><a class="more" href="bai-25-chon-binh-giu-nhiet-dung-tich-lon-cho-gia-dinh-va-da-ngoai.html">Đọc bài</a></div>
-      </div>
+      <div class="dm-group" data-group="nau" data-title="Nấu ăn" data-intro="Nồi, chảo, nồi cơm, lò nướng và dụng cụ nấu hằng ngày."><h3 class="dm-h">Sản phẩm</h3><div class="pgrid"><div class="pcard"><img src="bo-chao-redchef-9-mon.jpg" alt="Bộ 9 nồi chảo chống dính Redchef tay cầm tháo rời"><div class="pbody"><h3>Bộ 9 nồi chảo chống dính Redchef tay cầm tháo rời</h3><p class="short">Bộ 9 món chống dính lớp phủ gốm không chứa PFAS, PTFE, PFOA. Tay cầm tháo rời, dùng được trên mọi loại bếp.</p><div class="pfoot"><a class="btn-detail" href="san-pham-bo-chao-redchef-9-mon.html">Xem chi tiết</a></div></div></div><div class="pcard"><img src="bo-dao-redchef-6-mon.jpg" alt="Redchef Bộ dao kháng khuẩn gia đình nhà bếp kết hợp dao nhà bếp thép không gỉ bộ 6 món"><div class="pbody"><h3>Redchef Bộ dao kháng khuẩn gia đình nhà bếp kết hợp dao nhà bếp thép không gỉ bộ 6 món</h3><p class="short">Review Redchef Bộ dao kháng khuẩn gia đình nhà bếp kết hợp dao nhà bếp thép không gỉ bộ 6 món: 1 giá cắm dao, 1 dao gọt trái cây, 1 dao đầu bếp, 1 kéo, 1 dao thái và 1 dao lọc xương, bảo hành 1 năm.</p><div class="pfoot"><a class="btn-detail" href="san-pham-bo-dao-redchef-6-mon.html">Xem chi tiết</a></div></div></div><div class="pcard"><img src="noi-chien-15l-2.jpg" alt="Nồi chiên không dầu 15 lít 1500W"><div class="pbody"><h3>Nồi chiên không dầu 15 lít 1500W</h3><p class="short">Dung tích lớn, nấu được nhiều món cùng lúc. Có hai màu xanh và đen. Bảo hành 12 tháng.</p><div class="pfoot"><a class="btn-detail" href="san-pham-noi-chien-15l.html">Xem chi tiết</a></div></div></div><div class="pcard"><img src="noi-com-philips-hd3170.jpg" alt="Nồi cơm điện tử mini Philips HD3170/66 0,85 lít 600W"><div class="pbody"><h3>Nồi cơm điện tử mini Philips HD3170/66 0,85 lít 600W</h3><p class="short">Nồi cơm điện tử mini dung tích 0,85 lít, công suất 600W, phù hợp 1 đến 2 người. Có 8 menu nấu tự động và lòng nồi 4 lớp chống dính.</p><div class="pfoot"><a class="btn-detail" href="san-pham-noi-com-dien-philips-hd3170.html">Xem chi tiết</a></div></div></div></div><h3 class="dm-h">Bài viết liên quan</h3><div class="agrid"><a class="acard" href="bai-01-nen-chon-dung-tich-noi-chien-khong-dau-nao-cho-gia-dinh.html"><span class="tag">Bài viết</span><strong>Nên chọn dung tích nồi chiên không dầu nào cho gia đình bạn?</strong><span class="desc">Dung tích là tiêu chí đầu tiên cần xác định khi mua nồi chiên không dầu. Chọn đúng dung tích giúp bạn nấu đủ cho cả nhà mà không tốn điện hay chiếm diện tích bếp.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-05-tieu-chi-chon-noi-com-dien-cho-gia-dinh.html"><span class="tag">Bài viết</span><strong>Tiêu chí chọn nồi cơm điện cho gia đình</strong><span class="desc">Nồi cơm điện là thiết bị dùng hằng ngày nên chất lượng nấu và độ bền rất quan trọng. Bạn nên chọn theo số người ăn và cách nấu của gia đình.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-07-cach-chon-chao-chong-dinh-an-toan.html"><span class="tag">Bài viết</span><strong>Cách chọn chảo chống dính an toàn</strong><span class="desc">Chảo chống dính giúp nấu ít dầu và dễ rửa. Để dùng lâu bền và an toàn, bạn cần chú ý đến lớp phủ, đáy chảo và cách sử dụng.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-08-nen-chon-loai-dao-bep-nao-cho-gia-dinh.html"><span class="tag">Bài viết</span><strong>Nên chọn loại dao bếp nào cho gia đình?</strong><span class="desc">Một bộ dao bếp tốt giúp nấu nướng nhanh và an toàn hơn. Bạn không cần nhiều dao, chỉ cần vài loại thực sự cần thiết.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-10-noi-ap-suat-dien-co-nen-mua-khong.html"><span class="tag">Bài viết</span><strong>Nồi áp suất điện có nên mua không?</strong><span class="desc">Nồi áp suất điện giúp nấu nhanh các món cần hầm lâu. Tuy nhiên, không phải gia đình nào cũng cần một chiếc.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-14-cach-bao-quan-noi-chien-khong-dau-dung-cach.html"><span class="tag">Bài viết</span><strong>Cách bảo quản nồi chiên không dầu đúng cách</strong><span class="desc">Nồi chiên không dầu bền hơn nếu được vệ sinh và cất giữ đúng cách. Một số thói quen nhỏ có thể làm giảm tuổi thọ máy rất nhanh.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-19-bo-dung-cu-nha-bep-co-ban-cho-nguoi-moi-o-rieng.html"><span class="tag">Bài viết</span><strong>Bộ dụng cụ nhà bếp cơ bản cho người mới ở riêng</strong><span class="desc">Khi mới ở riêng, bạn không cần mua đầy đủ mọi thứ ngay. Một bộ dụng cụ cơ bản đủ để nấu phần lớn món ăn hằng ngày.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-21-lo-nuong-dien-mini-nen-chon-the-nao.html"><span class="tag">Bài viết</span><strong>Lò nướng điện mini: nên chọn dung tích và chức năng nào?</strong><span class="desc">Hướng dẫn chọn lò nướng điện mini: dung tích phù hợp số người, các chức năng cần có và những lỗi thường gặp khi mua.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-24-bo-dao-keo-nha-bep-kem-gia-cam-co-gi-tien-loi.html"><span class="tag">Bài viết</span><strong>Bộ dao kéo nhà bếp kèm giá cắm có gì tiện lợi cho bếp gia đình?</strong><span class="desc">Tìm hiểu lợi ích của bộ dao kéo sơ chế kèm giá cắm, chất liệu thép không gỉ chống ăn mòn và cách sắp xếp dao kéo gọn gàng trên kệ bếp.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-28-noi-chien-khong-dau-hay-lo-nuong-nen-mua-loai-nao.html"><span class="tag">Bài viết</span><strong>Nồi chiên không dầu hay lò nướng: nên mua loại nào?</strong><span class="desc">So sánh nồi chiên không dầu và lò nướng theo số người, loại món, không gian bếp và thói quen nấu ăn để chọn đúng thiết bị.</span><span class="more">Đọc bài →</span></a></div></div><div class="dm-group" data-group="bep" data-title="Bếp" data-intro="Bếp từ, bếp hồng ngoại và cách chọn bếp cho nhà bạn." hidden><h3 class="dm-h">Sản phẩm</h3><div class="pgrid"><div class="pcard"><img src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Bếp từ đôi Kangaroo KGIC38D1C tổng công suất 3800W"><div class="pbody"><h3>Bếp từ đôi Kangaroo KGIC38D1C tổng công suất 3800W</h3><p class="short">Bếp từ đôi tổng công suất 3800W, tối đa 2200W mỗi vùng nấu, mặt kính Ceramic, lắp âm hoặc lắp dương. Có nhiều tính năng bảo vệ.</p><div class="pfoot"><a class="btn-detail" href="san-pham-bep-tu-kangaroo-kgic38d1c.html">Xem chi tiết</a></div></div></div></div><h3 class="dm-h">Bài viết liên quan</h3><div class="agrid"><a class="acard" href="bai-06-bep-tu-hay-bep-hong-ngoai-nen-mua-loai-nao.html"><span class="tag">Bài viết</span><strong>Bếp từ hay bếp hồng ngoại: nên mua loại nào?</strong><span class="desc">Bếp từ và bếp hồng ngoại đều phổ biến trong bếp gia đình, nhưng nguyên lý nấu và yêu cầu về nồi hoàn toàn khác nhau.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-11-chon-lo-vi-song-theo-kich-thuoc-bep.html"><span class="tag">Bài viết</span><strong>Chọn lò vi sóng theo kích thước bếp</strong><span class="desc">Lò vi sóng chiếm khá nhiều không gian trên bàn bếp. Đo đạc trước khi mua giúp bạn tránh chọn nhầm kích thước.</span><span class="more">Đọc bài →</span></a></div></div><div class="dm-group" data-group="pha-che" data-title="Pha chế và đồ uống" data-intro="Máy xay, máy ép, máy pha cà phê và bình giữ nhiệt." hidden><h3 class="dm-h">Sản phẩm</h3><div class="pgrid"><div class="pcard"><img src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bình giữ nhiệt gia đình inox 304 Elmich EL8352 dung tích 1.9L"><div class="pbody"><h3>Bình giữ nhiệt gia đình inox 304 Elmich EL8352 dung tích 1.9L</h3><p class="short">Review Bình giữ nhiệt gia đình inox 304 Elmich EL8352 dung tích 1.9L, giữ lạnh tới 40h, giữ nóng tới 10h, tay cầm chắc chắn, bảo hành 6 tháng.</p><div class="pfoot"><a class="btn-detail" href="san-pham-binh-giu-nhiet-elmich-el8352.html">Xem chi tiết</a></div></div></div><div class="pcard"><img src="may-ep-bosch-mes25a0.jpg" alt="Máy Ép Trái Cây Ly Tâm VitaJuice 2 Bosch MES25A0 Công Suất 700W – Màu Trắng"><div class="pbody"><h3>Máy Ép Trái Cây Ly Tâm VitaJuice 2 Bosch MES25A0 Công Suất 700W – Màu Trắng</h3><p class="short">Review và thông số Máy Ép Trái Cây Ly Tâm VitaJuice 2 Bosch MES25A0 công suất 700W, ống nạp 73mm, ca 1,25L, hộc bã 2L, bảo hành 24 tháng.</p><div class="pfoot"><a class="btn-detail" href="san-pham-may-ep-bosch-mes25a0.html">Xem chi tiết</a></div></div></div><div class="pcard"><img src="may-xay-ca-phe-wancle.jpg" alt="Máy xay cà phê điện Wancle 28 mức chỉnh độ mịn"><div class="pbody"><h3>Máy xay cà phê điện Wancle 28 mức chỉnh độ mịn</h3><p class="short">Máy xay cà phê điện 200W với 28 mức chỉnh độ mịn, định lượng 2 đến 12 cốc và tự ngắt khi xong. Phù hợp pha cà phê tại nhà hoặc văn phòng nhỏ.</p><div class="pfoot"><a class="btn-detail" href="san-pham-may-xay-ca-phe-wancle.html">Xem chi tiết</a></div></div></div><div class="pcard"><img src="may-xay-nau-kangaroo-kgnm135b01.jpg" alt="Máy xay nấu đa năng Kangaroo 1.35 lít KGNM135B01"><div class="pbody"><h3>Máy xay nấu đa năng Kangaroo 1.35 lít KGNM135B01</h3><p class="short">Máy xay nấu đa năng dung tích 1,35 lít với 9 chương trình sẵn có, gồm sữa hạt, súp, cháo và trà. Có hẹn giờ và bảng điều khiển tiếng Việt.</p><div class="pfoot"><a class="btn-detail" href="san-pham-may-xay-nau-kangaroo-kgnm135b01.html">Xem chi tiết</a></div></div></div></div><h3 class="dm-h">Bài viết liên quan</h3><div class="agrid"><a class="acard" href="bai-02-cach-chon-may-xay-sinh-to-cho-nguoi-moi.html"><span class="tag">Bài viết</span><strong>Cách chọn máy xay sinh tố cho người mới</strong><span class="desc">Máy xay sinh tố tưởng đơn giản nhưng chất lượng khác nhau khá nhiều. Ba yếu tố quan trọng nhất là công suất, chất liệu lưỡi dao và dung tích cối.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-03-may-ep-cham-va-may-ep-li-tam-khac-nhau-the-nao.html"><span class="tag">Bài viết</span><strong>Máy ép chậm và máy ép li tâm khác nhau thế nào?</strong><span class="desc">Hai loại máy ép phổ biến nhất hiện nay hoạt động theo cách khác nhau, dẫn đến chất lượng nước ép và cách sử dụng cũng khác.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-12-dung-tich-va-chat-lieu-binh-dun-sieu-toc.html"><span class="tag">Bài viết</span><strong>Dung tích và chất liệu bình đun siêu tốc</strong><span class="desc">Bình đun siêu tốc là thiết bị đun nước nhanh và tiết kiệm thời gian. Dung tích và chất liệu thân bình ảnh hưởng đến cách bạn sử dụng.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-13-may-pha-ca-phe-mini-cho-gia-dinh.html"><span class="tag">Bài viết</span><strong>Máy pha cà phê mini cho gia đình</strong><span class="desc">Máy pha cà phê mini giúp bạn thưởng thức cà phê tại nhà mà không cần ra quán. Nên chọn loại phù hợp với cách bạn uống cà phê.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-15-cach-ve-sinh-may-xay-va-may-ep.html"><span class="tag">Bài viết</span><strong>Cách vệ sinh máy xay và máy ép</strong><span class="desc">Máy xay và máy ép tiếp xúc trực tiếp với thực phẩm nên cần vệ sinh kỹ sau mỗi lần dùng. Vệ sinh đúng cách cũng giúp bảo vệ lưỡi dao và gioăng cao su.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-22-binh-giu-nhiet-cach-chon.html"><span class="tag">Bài viết</span><strong>Bình giữ nhiệt: cách chọn chất liệu và dung tích</strong><span class="desc">Cách chọn bình giữ nhiệt phù hợp: chất liệu lòng bình, dung tích theo nhu cầu, và những điều cần kiểm tra để giữ nhiệt tốt.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-23-cach-chon-may-ep-trai-cay-ly-tam-ong-nap-lon-cho-nha-ban-ron.html"><span class="tag">Bài viết</span><strong>Cách chọn máy ép trái cây ly tâm ống nạp lớn cho nhà bận rộn?</strong><span class="desc">Hướng dẫn chọn máy ép trái cây ly tâm ống tiếp nguyên liệu lớn, công suất, khả năng tách bọt và vệ sinh lưới lọc cho gia đình bận rộn.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-25-chon-binh-giu-nhiet-dung-tich-lon-cho-gia-dinh-va-da-ngoai.html"><span class="tag">Bài viết</span><strong>Chọn bình giữ nhiệt dung tích lớn cho gia đình và dã ngoại thế nào?</strong><span class="desc">Kinh nghiệm chọn bình giữ nhiệt dung tích lớn (khoảng 1.5L–2L) cho gia đình, bàn làm việc và dã ngoại: giữ lạnh, giữ nóng, inox 304 và nắp chống tràn.</span><span class="more">Đọc bài →</span></a></div></div><div class="dm-group" data-group="loc-nuoc" data-title="Lọc nước" data-intro="Máy lọc nước RO, UF, nano và cách chọn công nghệ lọc." hidden><h3 class="dm-h">Sản phẩm</h3><div class="pgrid"><div class="pcard"><img src="may-loc-nuoc-kangaroo-kg11s9-h4.jpg" alt="Máy lọc nước Kangaroo Hydrogen Infinity nóng lạnh 11 lõi KG11S9-H4"><div class="pbody"><h3>Máy lọc nước Kangaroo Hydrogen Infinity nóng lạnh 11 lõi KG11S9-H4</h3><p class="short">Máy lọc nước đứng 11 lõi, có 4 chế độ nước gồm RO, nóng, lạnh và Hydrogen. Dáng tủ SLIM gọn, có miễn phí lắp đặt theo chương trình bán hàng.</p><div class="pfoot"><a class="btn-detail" href="san-pham-may-loc-nuoc-kangaroo-kg11s9-h4.html">Xem chi tiết</a></div></div></div></div><h3 class="dm-h">Bài viết liên quan</h3><div class="agrid"><a class="acard" href="bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html"><span class="tag">Bài viết</span><strong>RO, UF hay nano: nên chọn công nghệ lọc nước nào?</strong><span class="desc">Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình.</span><span class="more">Đọc bài →</span></a></div></div><div class="dm-group" data-group="lanh" data-title="Làm lạnh" data-intro="Tủ lạnh, cách bảo quản thực phẩm và tiết kiệm điện." hidden><h3 class="dm-h">Sản phẩm</h3><div class="pgrid"><div class="pcard"><img src="tu-lanh-inox-4-canh.jpg" alt="Tủ lạnh inox 4 cánh hai nhiệt độ"><div class="pbody"><h3>Tủ lạnh inox 4 cánh hai nhiệt độ</h3><p class="short">Tủ đứng bằng inox, có hai chế độ đông và mát. Dành cho nhà hàng và quán ăn cần trữ đồ đông và đồ mát.</p><div class="pfoot"><a class="btn-detail" href="san-pham-tu-lanh-inox-4-canh.html">Xem chi tiết</a></div></div></div></div><h3 class="dm-h">Bài viết liên quan</h3><div class="agrid"><a class="acard" href="bai-27-bao-quan-thuc-pham-trong-tu-lanh-dung-cach.html"><span class="tag">Bài viết</span><strong>Cách bảo quản thực phẩm trong tủ lạnh đúng cách</strong><span class="desc">Hướng dẫn xếp thực phẩm đúng ngăn, đậy kín và ghi ngày để thực phẩm giữ được chất lượng và an toàn khi dùng.</span><span class="more">Đọc bài →</span></a></div></div><div class="dm-group" data-group="lam-sach" data-title="Làm sạch" data-intro="Máy hút bụi, máy rửa bát và vệ sinh nhà bếp." hidden><h3 class="dm-h">Sản phẩm</h3><p class="dm-empty">Sản phẩm trong nhóm này đang được bổ sung.</p><h3 class="dm-h">Bài viết liên quan</h3><div class="agrid"><a class="acard" href="bai-09-may-hut-bui-cam-tay-chon-theo-nhu-cau.html"><span class="tag">Bài viết</span><strong>Máy hút bụi cầm tay: chọn theo nhu cầu</strong><span class="desc">Máy hút bụi cầm tay tiện cho việc dọn dẹp nhanh, nhưng mỗi loại phù hợp với không gian và thói quen khác nhau.</span><span class="more">Đọc bài →</span></a></div></div><div class="dm-group" data-group="an-ninh" data-title="An ninh gia đình" data-intro="Hệ thống báo động và cách bố trí cảm biến." hidden><h3 class="dm-h">Sản phẩm</h3><div class="pgrid"><div class="pcard"><img src="kerui-bo-bao-dong.jpg" alt="Bộ báo động thông minh KERUI 4.3 inch Wi-Fi + 4G"><div class="pbody"><h3>Bộ báo động thông minh KERUI 4.3 inch Wi-Fi + 4G</h3><p class="short">Bộ báo động có màn hình cảm ứng 4.3 inch, kết nối Wi-Fi và 4G, điều khiển qua app Tuya Smart / Smart Life. Trọn bộ có cảm biến cửa, cảm biến chuyển động, remote và còi hú.</p><div class="pfoot"><a class="btn-detail" href="san-pham-bo-bao-dong-kerui.html">Xem chi tiết</a></div></div></div></div></div><div class="dm-group" data-group="khac" data-title="Kiến thức chung" data-intro="Mẹo và hướng dẫn dùng đồ gia dụng hằng ngày." hidden><h3 class="dm-h">Bài viết liên quan</h3><div class="agrid"><a class="acard" href="bai-16-sai-lam-thuong-gap-khi-mua-do-gia-dung-online.html"><span class="tag">Bài viết</span><strong>Sai lầm thường gặp khi mua đồ gia dụng online</strong><span class="desc">Mua đồ gia dụng trên sàn thương mại điện tử tiện lợi, nhưng dễ mắc một số sai lầm nếu chỉ nhìn giá và hình ảnh.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-17-cach-doc-cong-suat-w-tren-nhan-san-pham.html"><span class="tag">Bài viết</span><strong>Cách đọc công suất (W) trên nhãn sản phẩm</strong><span class="desc">Công suất là thông số xuất hiện trên hầu hết đồ gia dụng. Hiểu ý nghĩa của nó giúp bạn so sánh các sản phẩm chính xác hơn.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-18-cach-kiem-tra-danh-gia-san-pham-tren-san-thuong-mai-die.html"><span class="tag">Bài viết</span><strong>Cách kiểm tra đánh giá sản phẩm trên sàn thương mại điện tử</strong><span class="desc">Đánh giá của người mua là nguồn thông tin quan trọng, nhưng không phải đánh giá nào cũng đáng tin. Biết cách lọc giúp bạn ra quyết định tốt hơn.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-20-may-rua-bat-mini-cho-can-ho-nho.html"><span class="tag">Bài viết</span><strong>Máy rửa bát mini: có đáng mua cho căn hộ nhỏ?</strong><span class="desc">Máy rửa bát mini có phù hợp với căn hộ nhỏ không? Cách đánh giá nhu cầu, không gian lắp đặt và chi phí sử dụng trước khi mua.</span><span class="more">Đọc bài →</span></a><a class="acard" href="bai-26-cach-tiet-kiem-dien-khi-dung-do-gia-dung.html"><span class="tag">Bài viết</span><strong>Cách tiết kiệm điện khi dùng đồ gia dụng trong nhà</strong><span class="desc">Những thói quen và cách chọn thiết bị giúp tiết kiệm điện khi dùng tủ lạnh, nồi cơm, bếp và máy lọc nước trong gia đình.</span><span class="more">Đọc bài →</span></a></div></div>
+    </div>
   </div>
 </section>
 </main>
@@ -671,7 +687,7 @@
     if (!q) { box.classList.remove('show'); box.innerHTML = ''; return; }
     var hits = PAGES.filter(function(p){ return norm(p.t + ' ' + p.d).indexOf(q) !== -1; }).slice(0, 8);
     box.innerHTML = hits.length
-      ? hits.map(function(p){ return '<a href="' + p.u + '">' + p.t + '<small>' + p.d + '</small></a>'; }).join('')
+      ? hits.map(function(p){ return '<a href="' + p.u + '"><span class="rlabel">' + (p.u.indexOf('san-pham')===0 ? 'Sản phẩm' : (p.u.indexOf('bai-')===0 ? 'Bài viết' : 'Trang')) + '</span>' + p.t + '<small>' + p.d + '</small></a>'; }).join('')
       : '<a>Không tìm thấy kết quả phù hợp</a>';
     box.classList.add('show');
   });
@@ -716,19 +732,7 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
 })();
 </script>
-<script>
-(function(){
-  var btns = document.querySelectorAll('#filters .fbtn');
-  var cards = document.querySelectorAll('.grid .card');
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var f = b.getAttribute('data-f');
-      btns.forEach(function(x){ x.classList.toggle('on', x === b); });
-      cards.forEach(function(c){ c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none'; });
-    });
-  });
-})();
-</script>
+
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Thông báo cookie">
   <p>Website sử dụng Google Analytics (<code>G-4NX14CJBMY</code>) và cookie để đo lường lượt xem và cải thiện trải nghiệm đọc. Xem chi tiết tại <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</p>
   <div class="cookie-actions">
@@ -771,6 +775,74 @@
       if (banner) banner.classList.remove('show');
     });
   }
+})();
+</script>
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Thông báo cookie" style="display:none;">
+  <div class="cookie-text">Website dùng cookie để đo lượt truy cập bằng Google Analytics và cải thiện nội dung. Bạn có thể xem thêm tại <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn decline" id="cookieDecline">Từ chối</button>
+    <button type="button" class="cookie-btn accept" id="cookieAccept">Đồng ý</button>
+  </div>
+</div>
+<script>
+(function(){
+  var GA_ID = 'G-4NX14CJBMY';
+  var KEY = 'cookieConsent';
+  var bar = null;
+  function loadAnalytics(){
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+  }
+  function hideBar(){ if (bar) bar.style.display = 'none'; }
+  function showBar(){ if (bar) bar.style.display = 'flex'; }
+  window.showCookieBar = function(){ try { localStorage.removeItem(KEY); } catch(e){} showBar(); };
+  function setChoice(v){
+    try { localStorage.setItem(KEY, v); } catch(e){}
+    hideBar();
+    if (v === 'yes') loadAnalytics();
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    bar = document.getElementById('cookieBar');
+    if (!bar) return;
+    document.getElementById('cookieAccept').addEventListener('click', function(){ setChoice('yes'); });
+    document.getElementById('cookieDecline').addEventListener('click', function(){ setChoice('no'); });
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch(e){}
+    if (saved === 'yes') { loadAnalytics(); hideBar(); }
+    else if (saved === 'no') { hideBar(); }
+    else { showBar(); }
+  });
+})();
+</script>
+<script>
+(function(){
+  var tiles = document.querySelectorAll('.cat-tile');
+  var groups = document.querySelectorAll('.dm-group');
+  var title = document.getElementById('dmTitle');
+  var intro = document.getElementById('dmIntro');
+  function show(k){
+    tiles.forEach(function(t){
+      var on = t.getAttribute('data-group') === k;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    groups.forEach(function(g){
+      var on = g.getAttribute('data-group') === k;
+      if (on) { g.removeAttribute('hidden'); title.textContent = g.getAttribute('data-title'); intro.textContent = g.getAttribute('data-intro'); }
+      else { g.setAttribute('hidden', ''); }
+    });
+  }
+  tiles.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-group')); });
+  });
 })();
 </script>
 </body>
