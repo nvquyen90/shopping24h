@@ -265,4 +265,19 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://shopping24h.ggff.net/bai-26-cach-tiet-kiem-dien-khi-dung-do-gia-dung.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://shopping24h.ggff.net/bai-27-bao-quan-thuc-pham-trong-tu-lanh-dung-cach.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://shopping24h.ggff.net/bai-28-noi-chien-khong-dau-hay-lo-nuong-nen-mua-loai-nao.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
