@@ -792,6 +792,7 @@ a.buy-btn .dot {
 </script>
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="comments.css">
 </head>
 <body id="top">
 
@@ -904,27 +905,19 @@ a.buy-btn .dot {
       <h2>Bài viết liên quan</h2>
       <div class="rel-grid"><a class="rel-card" href="san-pham-noi-com-dien-mini-da-nang-hap-lau.html"><strong>Review Nồi cơm điện mini đa năng</strong><span>Nấu cơm, hấp, luộc, lẩu · ₫658,000 · Lazada</span></a><a class="rel-card" href="san-pham-tu-lanh-o-to-mini-cam-tay-sast-12v-24v.html"><strong>Review Tủ lạnh ô tô mini cầm tay SAST 12V/24V 2 cánh nóng lạnh</strong><span>2 cánh nóng lạnh 12V/24V &amp; 220V · Lazada</span></a><a class="rel-card" href="san-pham-tu-lanh-toshiba-194l-gr-rt252we-pmv52.html"><strong>Review Tủ lạnh Toshiba Inverter 194 lít GR-RT252WE-PMV(52)</strong><span>Ngăn Cooling Zone, PureBio Ag+ Bio · Lazada</span></a><a class="rel-card" href="bai-06-bep-tu-hay-bep-hong-ngoai-nen-mua-loai-nao.html"><strong>Bếp từ hay bếp hồng ngoại: nên mua loại nào?</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-08-nen-chon-loai-dao-bep-nao-cho-gia-dinh.html"><strong>Nên chọn loại dao bếp nào cho gia đình?</strong><span>Khoảng 2 phút đọc</span></a><a class="rel-card" href="bai-11-chon-lo-vi-song-theo-kich-thuoc-bep.html"><strong>Chọn lò vi sóng theo kích thước bếp</strong><span>Khoảng 2 phút đọc</span></a></div>
     <section class="comments" id="binh-luan">
-        <h2>Bình luận &amp; Thảo luận</h2>
-        <p style="color:var(--muted);font-size:0.92rem;margin-bottom:10px;">Chia sẻ câu hỏi hoặc kinh nghiệm sử dụng của bạn bên dưới.</p>
-        <form class="cmt-form" id="localCommentForm">
+        <h2>Bình luận</h2>
+        <form class="cmt-form" id="cmtForm">
           <div class="cmt-row">
-            <input type="text" class="cmt-input" id="cmtName" placeholder="Tên của bạn *" maxlength="60" required>
-            <input type="text" class="cmt-input" id="cmtTag" placeholder="Chủ đề quan tâm (không bắt buộc)" maxlength="60">
+            <input type="text" name="name" placeholder="Tên của bạn" maxlength="40" required>
           </div>
-          <textarea class="cmt-textarea" id="cmtText" placeholder="Nhập nội dung bình luận của bạn *" maxlength="1000" required></textarea>
-          <div class="cmt-actions">
-            <span style="color:var(--muted);font-size:0.83rem;">Bình luận hiển thị ngay và lưu trên trình duyệt của bạn.</span>
-            <button type="submit" class="cmt-submit">Gửi bình luận</button>
-          </div>
+          <textarea name="text" placeholder="Nội dung bình luận (không đăng liên kết)" maxlength="800" required></textarea>
+          <button type="submit" class="cookie-btn accept">Gửi bình luận</button>
+          <p class="cmt-msg" id="cmtMsg"></p>
         </form>
-        <div class="cmt-list" id="localCommentList"></div>
-        <details class="fb-alt">
-          <summary>Bình luận bằng tài khoản Facebook (tùy chọn)</summary>
-          <p style="color:var(--muted);font-size:0.88rem;margin:8px 0;">Chỉ tải khung Facebook khi bạn nhấn nút bên dưới hoặc đã đồng ý cookie.</p>
-          <div id="fb-comments-slot"><button type="button" class="cookie-btn accept" id="loadComments" style="margin-top:4px;">Tải khung Facebook</button></div>
-        </details>
+        <div class="cmt-list" id="cmtList"></div>
+        <p class="cmt-note">Bình luận hiển thị ngay sau khi gửi. Xem <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a> để biết cách dữ liệu được xử lý.</p>
       </section>
-    </article></div></section>
+      <script src="comments.js" defer></script></article></div></section>
 </main>
 
 <footer>

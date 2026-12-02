@@ -805,6 +805,7 @@ a.buy-btn .dot {
 </script>
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="comments.css">
 </head>
 <body id="top">
 
@@ -872,27 +873,19 @@ a.buy-btn .dot {
         <strong>Gợi ý sản phẩm liên quan:</strong> Nếu bạn cần tủ lạnh mini lưu trữ thuốc / insulin 2–8°C với màn hình hiển thị nhiệt độ, 2 chế độ làm lạnh – giữ ấm cho gia đình, văn phòng, ký túc xá hoặc ô tô, xem chi tiết tại <a href="san-pham-tu-lanh-luu-tru-insulin-2-8-do.html"><strong>Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C</strong></a> (<a href="https://s.lazada.vn/s.Z1E8bY?t=p-iEaM1tV-s23atHRc" rel="nofollow sponsored" target="_blank">xem trên Lazada →</a>).
       </div>
     <section class="comments" id="binh-luan">
-        <h2>Bình luận &amp; Thảo luận</h2>
-        <p style="color:var(--muted);font-size:0.92rem;margin-bottom:10px;">Chia sẻ câu hỏi hoặc kinh nghiệm sử dụng của bạn bên dưới.</p>
-        <form class="cmt-form" id="localCommentForm">
+        <h2>Bình luận</h2>
+        <form class="cmt-form" id="cmtForm">
           <div class="cmt-row">
-            <input type="text" class="cmt-input" id="cmtName" placeholder="Tên của bạn *" maxlength="60" required>
-            <input type="text" class="cmt-input" id="cmtTag" placeholder="Chủ đề quan tâm (không bắt buộc)" maxlength="60">
+            <input type="text" name="name" placeholder="Tên của bạn" maxlength="40" required>
           </div>
-          <textarea class="cmt-textarea" id="cmtText" placeholder="Nhập nội dung bình luận của bạn *" maxlength="1000" required></textarea>
-          <div class="cmt-actions">
-            <span style="color:var(--muted);font-size:0.83rem;">Bình luận hiển thị ngay và lưu trên trình duyệt của bạn.</span>
-            <button type="submit" class="cmt-submit">Gửi bình luận</button>
-          </div>
+          <textarea name="text" placeholder="Nội dung bình luận (không đăng liên kết)" maxlength="800" required></textarea>
+          <button type="submit" class="cookie-btn accept">Gửi bình luận</button>
+          <p class="cmt-msg" id="cmtMsg"></p>
         </form>
-        <div class="cmt-list" id="localCommentList"></div>
-        <details class="fb-alt">
-          <summary>Bình luận bằng tài khoản Facebook (tùy chọn)</summary>
-          <p style="color:var(--muted);font-size:0.88rem;margin:8px 0;">Chỉ tải khung Facebook khi bạn nhấn nút bên dưới hoặc đã đồng ý cookie.</p>
-          <div id="fb-comments-slot"><button type="button" class="cookie-btn accept" id="loadComments" style="margin-top:4px;">Tải khung Facebook</button></div>
-        </details>
+        <div class="cmt-list" id="cmtList"></div>
+        <p class="cmt-note">Bình luận hiển thị ngay sau khi gửi. Xem <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a> để biết cách dữ liệu được xử lý.</p>
       </section>
-    </article></div></section>
+      <script src="comments.js" defer></script></article></div></section>
 </main>
 
 <footer>

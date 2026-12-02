@@ -773,6 +773,7 @@ a.buy-btn .dot {
 
 </style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="comments.css">
 </head>
 <body>
 <header>
@@ -872,49 +873,33 @@ a.buy-btn .dot {
       </div>
 
       <p style="margin-top:18px;"><a href="review-noi-chien.html">← Quay lại Review mẫu</a></p>
-    <section class="prod-reviews" id="danh-gia-san-pham">
-        <h2>Đánh giá sản phẩm</h2>
-        <div class="rev-summary">
-          <div class="rev-score" id="revAvgScore">5.0</div>
-          <div>
-            <div class="rev-stars-static" id="revAvgStars">★★★★★</div>
-            <div class="rev-count" id="revTotalCount">Chưa có đánh giá nào — hãy là người đầu tiên nhận xét!</div>
+    
+    <section class="comments" id="binh-luan">
+        <h2>Bình luận</h2>
+        <div class="rate-box">
+          <p class="rate-title">Đánh giá sản phẩm</p>
+          <div class="rate-stars">
+            <button type="button" class="rate-star" data-v="1" aria-label="1 sao">★</button>
+            <button type="button" class="rate-star" data-v="2" aria-label="2 sao">★</button>
+            <button type="button" class="rate-star" data-v="3" aria-label="3 sao">★</button>
+            <button type="button" class="rate-star" data-v="4" aria-label="4 sao">★</button>
+            <button type="button" class="rate-star" data-v="5" aria-label="5 sao">★</button>
           </div>
+          <p class="rate-info" id="ratingInfo">Đang tải...</p>
+          <p class="cmt-msg" id="rateMsg"></p>
         </div>
-        <div class="rev-filters" id="revFilters">
-          <button type="button" class="rev-fbtn active" data-star="0">Tất cả</button>
-          <button type="button" class="rev-fbtn" data-star="5">5 ★</button>
-          <button type="button" class="rev-fbtn" data-star="4">4 ★</button>
-          <button type="button" class="rev-fbtn" data-star="3">3 ★</button>
-          <button type="button" class="rev-fbtn" data-star="2">2 ★</button>
-          <button type="button" class="rev-fbtn" data-star="1">1 ★</button>
-        </div>
-        <form class="rev-form" id="prodReviewForm">
-          <div style="margin-bottom:8px;font-weight:600;font-size:0.93rem;">Chọn mức đánh giá của bạn:</div>
-          <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Chọn số sao">
-            <button type="button" class="star-btn on" data-val="1" aria-label="1 sao">★</button>
-            <button type="button" class="star-btn on" data-val="2" aria-label="2 sao">★</button>
-            <button type="button" class="star-btn on" data-val="3" aria-label="3 sao">★</button>
-            <button type="button" class="star-btn on" data-val="4" aria-label="4 sao">★</button>
-            <button type="button" class="star-btn on" data-val="5" aria-label="5 sao">★</button>
-            <span id="starLabel" style="margin-left:8px;font-size:0.9rem;color:#b45309;font-weight:600;">5/5 - Rất hài lòng</span>
-          </div>
+        <form class="cmt-form" id="cmtForm">
           <div class="cmt-row">
-            <input type="text" class="cmt-input" id="revName" placeholder="Tên người đánh giá *" maxlength="60" required>
-            <input type="text" class="cmt-input" id="revUsage" placeholder="Thời gian / nhu cầu sử dụng (VD: Dùng 2 tháng)" maxlength="80">
+            <input type="text" name="name" placeholder="Tên của bạn" maxlength="40" required>
           </div>
-          <textarea class="cmt-textarea" id="revText" placeholder="Chia sẻ cảm nhận thực tế về chất lượng, độ bền, ưu/nhược điểm... *" maxlength="1000" required></textarea>
-          <div class="cmt-actions">
-            <span style="color:var(--muted);font-size:0.83rem;">Đánh giá được tính điểm ngay và lưu theo sản phẩm này.</span>
-            <button type="submit" class="cmt-submit">Gửi đánh giá</button>
-          </div>
+          <textarea name="text" placeholder="Nội dung bình luận (không đăng liên kết)" maxlength="800" required></textarea>
+          <button type="submit" class="cookie-btn accept">Gửi bình luận</button>
+          <p class="cmt-msg" id="cmtMsg"></p>
         </form>
-        <div class="cmt-list" id="prodReviewList"></div>
-        <details class="fb-alt">
-          <summary>Thảo luận thêm qua Facebook (tùy chọn)</summary>
-          <div id="fb-comments-slot" style="margin-top:8px;"><button type="button" class="cookie-btn accept" id="loadComments">Tải khung Facebook</button></div>
-        </details>
+        <div class="cmt-list" id="cmtList"></div>
+        <p class="cmt-note">Bình luận hiển thị ngay sau khi gửi. Xem <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a> để biết cách dữ liệu được xử lý.</p>
       </section>
+      <script src="comments.js" defer></script>
     </article>
   </div>
 </section>
