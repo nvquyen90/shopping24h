@@ -450,4 +450,14 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://shopping24h.ggff.net/san-pham-camera-4g-mhxcees.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shopping24h.ggff.net/san-pham-noi-ap-suat-elmich-pce-8792.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
