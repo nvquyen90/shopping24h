@@ -893,6 +893,7 @@ a.buy-btn .dot {
                 <p class="rate-info" id="ratingInfo">Đang tải tổng hợp đánh giá...</p>
               </div>
             </div>
+            <div class="rate-name-row"><label class="cmt-label" for="rateNameInput">Tên người đánh giá <span class="cmt-req">*</span></label><input type="text" id="rateNameInput" class="rate-name-input" placeholder="Nhập tên của bạn (bắt buộc)" maxlength="40" required aria-required="true"></div>
             <div class="rate-pick-wrap">
               <span class="rate-pick-label">Đánh giá của bạn:</span>
               <div class="rate-stars">
@@ -909,7 +910,7 @@ a.buy-btn .dot {
         </div>
         <form class="cmt-form" id="cmtForm">
           <div class="cmt-row">
-            <input type="text" name="name" placeholder="Tên của bạn" maxlength="40" required>
+            <label class="cmt-label" for="cmtNameInput">Tên của bạn <span class="cmt-req">*</span></label><input type="text" id="cmtNameInput" name="name" placeholder="Nhập tên của bạn (bắt buộc)" maxlength="40" required aria-required="true">
           </div>
           <textarea name="text" placeholder="Nội dung bình luận (không đăng liên kết)" maxlength="800" required></textarea>
           <button type="submit" class="cookie-btn accept">Gửi bình luận</button>
