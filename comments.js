@@ -63,16 +63,17 @@
     if (!k) return;
     try {
       var map = loadUserRateMap();
-      map[k] = s;
+      map[k] = Math.round(s);
       localStorage.setItem(USER_RATE_KEY, JSON.stringify(map));
     } catch(e){}
   }
   function resolveItemStars(item){
-    var direct = Number(item && (item.stars != null ? item.stars : (item.rating != null ? item.rating : item.star)));
+    var rawVal = item && (item.stars != null ? item.stars : (item.rating != null ? item.rating : (item.star != null ? item.star : (item.score != null ? item.score : 0))));
+    var direct = Number(rawVal);
     if (direct >= 1 && direct <= 5) return Math.round(direct);
     var map = loadUserRateMap();
     var k = normNameKey(item && item.name);
-    if (k && map[k] >= 1 && map[k] <= 5) return Math.round(map[k]);
+    if (k && Number(map[k]) >= 1 && Number(map[k]) <= 5) return Math.round(Number(map[k]));
     return 0;
   }
   function renderCommentStarBadge(stars){
@@ -95,12 +96,12 @@
     return '<div class="cmt-item">' +
       '<div class="cmt-head">' +
         '<div class="cmt-author-wrap">' +
-          '<strong>' + esc(i.name) + '</strong>' +
+          '<strong class="cmt-author">' + esc(i.name) + '</strong>' +
           renderCommentStarBadge(st) +
         '</div>' +
         '<span class="cmt-date">' + fmt(i.date) + '</span>' +
       '</div>' +
-      '<p>' + esc(i.text || '') + '</p>' +
+      '<p class="cmt-body">' + esc(i.text || '') + '</p>' +
     '</div>';
   }
   function loadLocalComments(){
@@ -233,11 +234,11 @@
       if (cmtNameInput && !cmtNameInput.value) cmtNameInput.value = savedName;
       if (rateNameInput && !rateNameInput.value) rateNameInput.value = savedName;
       var uMap = loadUserRateMap();
-      var prevS = uMap[normNameKey(savedName)];
+      var prevS = Number(uMap[normNameKey(savedName)] || 0);
       if (prevS >= 1 && prevS <= 5) {
-        selectedRatingStars = prevS;
+        selectedRatingStars = Math.round(prevS);
         document.querySelectorAll('.rate-star').forEach(function(b){
-          b.classList.toggle('on', Number(b.getAttribute('data-v')) <= prevS);
+          b.classList.toggle('on', Number(b.getAttribute('data-v')) <= selectedRatingStars);
         });
       }
     }
