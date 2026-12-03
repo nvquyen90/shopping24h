@@ -8,12 +8,17 @@
 
   var LOCAL_KEY = 's24h_cmt_' + PAGE;
   var RATE_KEY = 's24h_rate_' + PAGE;
+  var USER_RATE_KEY = 's24h_user_rates_' + PAGE;
   var NAME_KEY = 's24h_reviewer_name';
+  var selectedRatingStars = 0;
 
   function esc(s){
     var d = document.createElement('div');
     d.textContent = String(s == null ? '' : s);
     return d.innerHTML;
+  }
+  function normNameKey(n){
+    return String(n || '').replace(/\s+/g, ' ').trim().toLowerCase();
   }
   function fmt(d){
     var dt = new Date(d || Date.now());
@@ -47,6 +52,56 @@
     if (target) {
       target.focus({ preventScroll: false });
     }
+  }
+  function loadUserRateMap(){
+    try { return JSON.parse(localStorage.getItem(USER_RATE_KEY) || '{}') || {}; } catch(e){ return {}; }
+  }
+  function saveUserRateMap(name, stars){
+    var s = Number(stars);
+    if (!(s >= 1 && s <= 5)) return;
+    var k = normNameKey(name);
+    if (!k) return;
+    try {
+      var map = loadUserRateMap();
+      map[k] = s;
+      localStorage.setItem(USER_RATE_KEY, JSON.stringify(map));
+    } catch(e){}
+  }
+  function resolveItemStars(item){
+    var direct = Number(item && (item.stars != null ? item.stars : (item.rating != null ? item.rating : item.star)));
+    if (direct >= 1 && direct <= 5) return Math.round(direct);
+    var map = loadUserRateMap();
+    var k = normNameKey(item && item.name);
+    if (k && map[k] >= 1 && map[k] <= 5) return Math.round(map[k]);
+    return 0;
+  }
+  function renderCommentStarBadge(stars){
+    var s = Number(stars) || 0;
+    if (!(s >= 1 && s <= 5)) return '';
+    var filled = '';
+    var empty = '';
+    for (var i = 1; i <= 5; i++) {
+      if (i <= s) filled += '★';
+      else empty += '★';
+    }
+    return '<span class="cmt-user-stars" title="' + s + ' / 5 sao" aria-label="' + s + ' trên 5 sao">' +
+      '<span class="cmt-stars-on">' + filled + '</span>' +
+      (empty ? '<span class="cmt-stars-off">' + empty + '</span>' : '') +
+      '<span class="cmt-stars-num">' + s + ' sao</span>' +
+    '</span>';
+  }
+  function buildCommentItemHtml(i){
+    var st = resolveItemStars(i);
+    return '<div class="cmt-item">' +
+      '<div class="cmt-head">' +
+        '<div class="cmt-author-wrap">' +
+          '<strong>' + esc(i.name) + '</strong>' +
+          renderCommentStarBadge(st) +
+        '</div>' +
+        '<span class="cmt-date">' + fmt(i.date) + '</span>' +
+      '</div>' +
+      '<p>' + esc(i.text || '') + '</p>' +
+    '</div>';
   }
   function loadLocalComments(){
     try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch(e){ return []; }
@@ -117,9 +172,7 @@
       list.innerHTML = '<p class="cmt-empty">Chưa có bình luận nào. Hãy là người đầu tiên!</p>';
       return;
     }
-    list.innerHTML = arr.map(function(i){
-      return '<div class="cmt-item"><div class="cmt-head"><strong>' + esc(i.name) + '</strong><span class="cmt-date">' + fmt(i.date) + '</span></div><p>' + esc(i.text || '') + '</p></div>';
-    }).join('');
+    list.innerHTML = arr.map(buildCommentItemHtml).join('');
   }
   function renderRating(raw){
     var r = normalizeRate(raw);
@@ -161,9 +214,7 @@
   function appendCommentToList(item){
     var empty = list.querySelector('.cmt-empty');
     if (empty) list.innerHTML = '';
-    list.insertAdjacentHTML('afterbegin',
-      '<div class="cmt-item"><div class="cmt-head"><strong>' + esc(item.name) + '</strong><span class="cmt-date">' + fmt(item.date) + '</span></div><p>' + esc(item.text) + '</p></div>'
-    );
+    list.insertAdjacentHTML('afterbegin', buildCommentItemHtml(item));
   }
 
   var cmtNameInput = form.querySelector('[name="name"]');
@@ -181,6 +232,14 @@
     if (savedName) {
       if (cmtNameInput && !cmtNameInput.value) cmtNameInput.value = savedName;
       if (rateNameInput && !rateNameInput.value) rateNameInput.value = savedName;
+      var uMap = loadUserRateMap();
+      var prevS = uMap[normNameKey(savedName)];
+      if (prevS >= 1 && prevS <= 5) {
+        selectedRatingStars = prevS;
+        document.querySelectorAll('.rate-star').forEach(function(b){
+          b.classList.toggle('on', Number(b.getAttribute('data-v')) <= prevS);
+        });
+      }
     }
   } catch(e){}
 
@@ -242,15 +301,31 @@
     }
 
     syncReviewerName(name, null);
+    var map = loadUserRateMap();
+    var attachedStars = selectedRatingStars || Number(map[normNameKey(name)] || 0) || 0;
+    if (attachedStars >= 1 && attachedStars <= 5) {
+      saveUserRateMap(name, attachedStars);
+    }
+
     if (submitBtn) submitBtn.disabled = true;
     setMsg(msg, 'Đang gửi...', true);
 
-    var fallbackItem = { name: name, text: text, date: new Date().toISOString() };
+    var fallbackItem = {
+      name: name,
+      text: text,
+      stars: attachedStars || undefined,
+      date: new Date().toISOString()
+    };
 
     fetch(API + '/api/comment', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page: PAGE, name: name, text: text })
+      body: JSON.stringify({
+        page: PAGE,
+        name: name,
+        text: text,
+        stars: attachedStars || undefined
+      })
     })
     .then(function(r){
       return r.text().then(function(raw){
@@ -263,8 +338,10 @@
       if (submitBtn) submitBtn.disabled = false;
       if (x.ok && x.d && x.d.item) {
         if (textInput) textInput.value = '';
+        var serverItem = Object.assign({}, x.d.item);
+        if (!serverItem.stars && attachedStars) serverItem.stars = attachedStars;
         setMsg(msg, 'Cảm ơn ' + name + '! Bình luận đã được hiển thị.', true);
-        appendCommentToList(x.d.item);
+        appendCommentToList(serverItem);
         return;
       }
       if (x.status === 400 || x.status === 422) {
@@ -307,8 +384,10 @@
 
       syncReviewerName(name, null);
       var v = Number(btn.getAttribute('data-v'));
+      selectedRatingStars = v;
+      saveUserRateMap(name, v);
       stars.forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-v')) <= v); });
-      setMsg(rateMsg, 'Đang gửi đánh giá của ' + name + '...', true);
+      setMsg(rateMsg, 'Đang gửi đánh giá ' + v + ' sao của ' + name + '...', true);
 
       fetch(API + '/api/rate', {
         method: 'POST',

@@ -61,7 +61,9 @@ export default {
           });
         }
 
-        const item = { name, text, date: new Date().toISOString() };
+        const starsVal = Number(body.stars);
+        const validStars = [1, 2, 3, 4, 5].includes(starsVal) ? starsVal : undefined;
+        const item = validStars ? { name, text, stars: validStars, date: new Date().toISOString() } : { name, text, date: new Date().toISOString() };
         const rawCmt = await kv.get('cmt:' + page);
         const comments = rawCmt ? JSON.parse(rawCmt) : [];
         comments.unshift(item);
