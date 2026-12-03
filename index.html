@@ -571,14 +571,51 @@
     background: rgba(255, 255, 255, 0.18);
     border-color: rgba(255, 255, 255, 0.45);
   }
-  .hero-stats {
+  .hero-updates {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+    max-width: 540px;
+  }
+  .hero-updates-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9fb3c8;
+  }
+  .hero-updates-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 20px;
-    font-size: 0.88rem;
-    color: #c4cdda;
+    gap: 8px;
   }
-  .hero-stats span strong { color: #fff; }
+  .hero-update-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e6eef8;
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .hero-update-pill:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #fff;
+  }
+  .hero-update-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--accent, #ea580c);
+    color: #fff;
+  }
 
 
   /* v13: Hero right collage, subtle overlay & article card thumbnails */
@@ -846,12 +883,13 @@ a.buy-btn .dot {
             <a class="btn-primary" href="danhmuc.html">Khám phá danh mục</a>
             <a class="btn-secondary" href="review-noi-chien.html">Xem review sản phẩm</a>
           </div>
-          <div class="hero-stats">
-            <span><strong>35</strong> bài hướng dẫn</span>
-            <span>·</span>
-            <span><strong>34</strong> sản phẩm review</span>
-            <span>·</span>
-            <span>Thông số đối chiếu rõ ràng</span>
+          <div class="hero-updates" aria-label="Cập nhật bài viết mới trên trang web">
+            <span class="hero-updates-label">Cập nhật bài mới</span>
+            <div class="hero-updates-list">
+              <a class="hero-update-pill" href="bai-55-review-chuong-cua-man-hinh-tuya-7-inch-1080p-wifi.html"><span class="hero-update-badge">Mới</span> Chuông cửa màn hình Tuya 7 inch 1080P</a>
+              <a class="hero-update-pill" href="bai-54-review-may-xay-nau-sua-hat-da-nang-kangaroo-kgnm135b01-1-35l.html"><span class="hero-update-badge">Mới</span> Máy xay nấu Kangaroo 1.35L KGNM135B01</a>
+              <a class="hero-update-pill" href="bai-53-review-bep-tu-doi-hafele-hc-i2732a-536-61-726-schott-ceran.html"><span class="hero-update-badge">Mới</span> Bếp từ đôi Hafele HC-I2732A</a>
+            </div>
           </div>
         </div>
         <div class="hero-collage" aria-label="Hình ảnh nổi bật đồ gia dụng và nhà bếp">
