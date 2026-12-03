@@ -73,7 +73,14 @@ export default {
       if (url.pathname === '/api/rate' && request.method === 'POST') {
         const body = await request.json().catch(() => ({}));
         const page = String(body.page || 'index.html').slice(0, 120);
+        const name = String(body.name || '').replace(/\s+/g, ' ').trim().slice(0, 40);
         const stars = Number(body.stars);
+        if (!name || name.length < 2) {
+          return new Response(JSON.stringify({ error: 'Vui lòng nhập tên trước khi đánh giá.' }), {
+            status: 400,
+            headers: corsHeaders
+          });
+        }
         if (![1, 2, 3, 4, 5].includes(stars)) {
           return new Response(JSON.stringify({ error: 'Số sao không hợp lệ.' }), {
             status: 400,

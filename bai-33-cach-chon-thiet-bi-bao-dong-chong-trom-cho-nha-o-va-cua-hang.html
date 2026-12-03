@@ -897,7 +897,7 @@ a.buy-btn .dot {
         <h2>Bình luận</h2>
         <form class="cmt-form" id="cmtForm">
           <div class="cmt-row">
-            <input type="text" name="name" placeholder="Tên của bạn" maxlength="40" required>
+            <label class="cmt-label" for="cmtNameInput">Tên của bạn <span class="cmt-req">*</span></label><input type="text" id="cmtNameInput" name="name" placeholder="Nhập tên của bạn (bắt buộc)" maxlength="40" required aria-required="true">
           </div>
           <textarea name="text" placeholder="Nội dung bình luận (không đăng liên kết)" maxlength="800" required></textarea>
           <button type="submit" class="cookie-btn accept">Gửi bình luận</button>

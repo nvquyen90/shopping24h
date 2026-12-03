@@ -36,3 +36,8 @@
 .cmt-empty { color:var(--muted); background:#f7f9fc; border-radius:10px; padding:14px 16px; margin:0; }
 .cmt-note { color:var(--muted); font-size:0.85rem; margin-top:14px; }
 @media (max-width:560px) { .cmt-row { grid-template-columns:1fr; } }
+.cmt-req { color:#c0392b; font-weight:700; }
+.cmt-label { display:block; font-size:0.88rem; font-weight:600; color:var(--navy); margin-bottom:5px; }
+.rate-name-row { margin:10px 0 6px; max-width:340px; }
+.rate-name-input { width:100%; border:1px solid var(--border); border-radius:10px; padding:9px 12px; font-family:inherit; font-size:0.93rem; box-sizing:border-box; background:#fff; }
+.rate-name-input:focus, .cmt-form input:focus, .cmt-form textarea:focus { outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(27,43,75,0.08); }

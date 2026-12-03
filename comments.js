@@ -8,6 +8,7 @@
 
   var LOCAL_KEY = 's24h_cmt_' + PAGE;
   var RATE_KEY = 's24h_rate_' + PAGE;
+  var NAME_KEY = 's24h_reviewer_name';
 
   function esc(s){
     var d = document.createElement('div');
@@ -17,6 +18,35 @@
   function fmt(d){
     var dt = new Date(d || Date.now());
     return isNaN(dt.getTime()) ? new Date().toLocaleDateString('vi-VN') : dt.toLocaleDateString('vi-VN');
+  }
+  function getReviewerName(){
+    var cmtNameEl = form.querySelector('[name="name"]');
+    var rateNameEl = document.getElementById('rateNameInput');
+    var v1 = cmtNameEl ? cmtNameEl.value.trim() : '';
+    var v2 = rateNameEl ? rateNameEl.value.trim() : '';
+    return v1 || v2 || '';
+  }
+  function syncReviewerName(val, sourceEl){
+    var clean = String(val || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    var cmtNameEl = form.querySelector('[name="name"]');
+    var rateNameEl = document.getElementById('rateNameInput');
+    if (cmtNameEl && cmtNameEl !== sourceEl && cmtNameEl.value !== val) {
+      cmtNameEl.value = val;
+    }
+    if (rateNameEl && rateNameEl !== sourceEl && rateNameEl.value !== val) {
+      rateNameEl.value = val;
+    }
+    if (clean) {
+      try { localStorage.setItem(NAME_KEY, clean); } catch(e){}
+    }
+  }
+  function focusNameField(preferRateBox){
+    var rateNameEl = document.getElementById('rateNameInput');
+    var cmtNameEl = form.querySelector('[name="name"]');
+    var target = (preferRateBox && rateNameEl) ? rateNameEl : (cmtNameEl || rateNameEl);
+    if (target) {
+      target.focus({ preventScroll: false });
+    }
   }
   function loadLocalComments(){
     try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch(e){ return []; }
@@ -41,7 +71,6 @@
     var count = Number(raw.count || bdCount || 0);
     var sum = Number(raw.sum || bdSum || 0);
     if (bdCount === 0 && count > 0) {
-      // Approximate 5-star share from average if breakdown wasn't stored separately
       var avgNum = Number(raw.avg || (sum / count) || 5);
       b5 = Math.max(0, Math.round(count * Math.max(0, Math.min(1, (avgNum - 1) / 4))));
       b4 = Math.max(0, count - b5);
@@ -89,7 +118,7 @@
       return;
     }
     list.innerHTML = arr.map(function(i){
-      return '<div class="cmt-item"><div class="cmt-head"><strong>' + esc(i.name || 'Khách') + '</strong><span class="cmt-date">' + fmt(i.date) + '</span></div><p>' + esc(i.text || '') + '</p></div>';
+      return '<div class="cmt-item"><div class="cmt-head"><strong>' + esc(i.name) + '</strong><span class="cmt-date">' + fmt(i.date) + '</span></div><p>' + esc(i.text || '') + '</p></div>';
     }).join('');
   }
   function renderRating(raw){
@@ -106,7 +135,7 @@
     } else {
       if (scoreEl) scoreEl.textContent = '0';
       if (starsEl) starsEl.innerHTML = starsHtml(0);
-      if (infoEl) infoEl.textContent = 'Chưa có đánh giá. Hãy chọn số sao để đánh giá đầu tiên!';
+      if (infoEl) infoEl.textContent = 'Chưa có đánh giá. Hãy điền tên và chọn sao để đánh giá đầu tiên!';
     }
 
     if (barsEl) {
@@ -137,7 +166,35 @@
     );
   }
 
-  // Initial load from Cloudflare Worker with local fallback
+  var cmtNameInput = form.querySelector('[name="name"]');
+  var rateNameInput = document.getElementById('rateNameInput');
+  if (cmtNameInput) {
+    cmtNameInput.required = true;
+    cmtNameInput.setAttribute('aria-required', 'true');
+  }
+  if (rateNameInput) {
+    rateNameInput.required = true;
+    rateNameInput.setAttribute('aria-required', 'true');
+  }
+  try {
+    var savedName = (localStorage.getItem(NAME_KEY) || '').trim();
+    if (savedName) {
+      if (cmtNameInput && !cmtNameInput.value) cmtNameInput.value = savedName;
+      if (rateNameInput && !rateNameInput.value) rateNameInput.value = savedName;
+    }
+  } catch(e){}
+
+  if (cmtNameInput) {
+    cmtNameInput.addEventListener('input', function(){
+      syncReviewerName(cmtNameInput.value, cmtNameInput);
+    });
+  }
+  if (rateNameInput) {
+    rateNameInput.addEventListener('input', function(){
+      syncReviewerName(rateNameInput.value, rateNameInput);
+    });
+  }
+
   fetch(API + '/api/data?page=' + encodeURIComponent(PAGE), { cache: 'no-store' })
     .then(function(r){
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -160,20 +217,31 @@
       renderRating(loadLocalRate());
     });
 
-  // Submit comment
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var nameInput = form.querySelector('[name="name"]');
     var textInput = form.querySelector('[name="text"]');
     var submitBtn = form.querySelector('button[type="submit"]');
-    var name = nameInput ? nameInput.value.trim() : '';
+    var rawName = getReviewerName();
+    var name = rawName.replace(/\s+/g, ' ').trim();
     var text = textInput ? textInput.value.trim() : '';
 
-    if (!name || !text) {
-      setMsg(msg, 'Vui lòng nhập đầy đủ tên và nội dung bình luận.', false);
+    if (!name) {
+      setMsg(msg, 'Bắt buộc phải nhập tên trước khi gửi bình luận.', false);
+      focusNameField(false);
+      return;
+    }
+    if (name.length < 2) {
+      setMsg(msg, 'Vui lòng nhập tên hợp lệ (ít nhất 2 ký tự).', false);
+      focusNameField(false);
+      return;
+    }
+    if (!text) {
+      setMsg(msg, 'Vui lòng nhập nội dung bình luận.', false);
+      if (textInput) textInput.focus();
       return;
     }
 
+    syncReviewerName(name, null);
     if (submitBtn) submitBtn.disabled = true;
     setMsg(msg, 'Đang gửi...', true);
 
@@ -194,8 +262,8 @@
     .then(function(x){
       if (submitBtn) submitBtn.disabled = false;
       if (x.ok && x.d && x.d.item) {
-        form.reset();
-        setMsg(msg, 'Cảm ơn bạn! Bình luận đã được hiển thị.', true);
+        if (textInput) textInput.value = '';
+        setMsg(msg, 'Cảm ơn ' + name + '! Bình luận đã được hiển thị.', true);
         appendCommentToList(x.d.item);
         return;
       }
@@ -205,7 +273,7 @@
       }
       saveLocalComment(fallbackItem);
       appendCommentToList(fallbackItem);
-      form.reset();
+      if (textInput) textInput.value = '';
       setMsg(
         msg,
         'Đã lưu tạm trên trình duyệt (máy chủ Cloudflare phản hồi mã ' + x.status + (x.d && x.d.error ? ': ' + x.d.error : '') + '). Vui lòng kiểm tra route /api/comment & KV binding trên Worker.',
@@ -216,7 +284,7 @@
       if (submitBtn) submitBtn.disabled = false;
       saveLocalComment(fallbackItem);
       appendCommentToList(fallbackItem);
-      form.reset();
+      if (textInput) textInput.value = '';
       setMsg(
         msg,
         'Đã lưu tạm trên trình duyệt (không kết nối được tới Cloudflare Worker — kiểm tra lại URL Worker, CORS hoặc mạng).',
@@ -225,33 +293,46 @@
     });
   });
 
-  // Rating stars
   var stars = document.querySelectorAll('.rate-star');
   var rateMsg = document.getElementById('rateMsg');
   stars.forEach(function(btn){
     btn.addEventListener('click', function(){
+      var rawName = getReviewerName();
+      var name = rawName.replace(/\s+/g, ' ').trim();
+      if (!name || name.length < 2) {
+        setMsg(rateMsg, 'Bắt buộc phải nhập tên (ít nhất 2 ký tự) trước khi đánh giá sao.', false);
+        focusNameField(true);
+        return;
+      }
+
+      syncReviewerName(name, null);
       var v = Number(btn.getAttribute('data-v'));
       stars.forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-v')) <= v); });
+      setMsg(rateMsg, 'Đang gửi đánh giá của ' + name + '...', true);
+
       fetch(API + '/api/rate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ page: PAGE, stars: v })
+        body: JSON.stringify({ page: PAGE, name: name, stars: v })
       })
       .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
       .then(function(x){
         if (x.ok && x.d && x.d.rating) {
           renderRating(x.d.rating);
-          setMsg(rateMsg, 'Cảm ơn bạn đã đánh giá ' + v + ' sao!', true);
+          setMsg(rateMsg, 'Cảm ơn ' + name + ' đã đánh giá ' + v + ' sao!', true);
+        } else if (x.status === 400 || x.status === 422) {
+          setMsg(rateMsg, (x.d && x.d.error) ? x.d.error : 'Vui lòng nhập tên trước khi đánh giá.', false);
+          focusNameField(true);
         } else {
           var lr = saveLocalRate(v);
           renderRating(lr);
-          setMsg(rateMsg, 'Đã ghi nhận đánh giá ' + v + ' sao cục bộ.', true);
+          setMsg(rateMsg, 'Cảm ơn ' + name + '! Đã ghi nhận đánh giá ' + v + ' sao cục bộ.', true);
         }
       })
       .catch(function(){
         var lr = saveLocalRate(v);
         renderRating(lr);
-        setMsg(rateMsg, 'Đã ghi nhận đánh giá ' + v + ' sao cục bộ trên trình duyệt.', true);
+        setMsg(rateMsg, 'Cảm ơn ' + name + '! Đã ghi nhận đánh giá ' + v + ' sao cục bộ trên trình duyệt.', true);
       });
     });
   });
