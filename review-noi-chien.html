@@ -684,6 +684,84 @@ a.buy-btn .dot {
   background: var(--navy-2);
 }
 
+
+/* v69: clean review-noi-chien layout */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.pcard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.pcard > img {
+  width: 100%;
+  height: 205px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.pbody {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 16px 18px 18px;
+}
+.pbody .tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: #fdeee8;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.pbody h3 {
+  font-size: 1.04rem;
+  line-height: 1.35;
+  margin: 0 0 8px;
+  color: var(--navy);
+}
+.pbody p.short {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.filters .fbtn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filters .fbtn.on,
+.filters .fbtn:hover {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+
+.model-links, .buy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
+.model-links .buy-btn, .buy-row .buy-btn { width: auto !important; min-width: 210px; justify-content: center; gap: 8px; }
+.model-links .btn-detail, .buy-row .btn-detail { width: auto !important; display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; background: #162438; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
+
 </style>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
@@ -776,8 +854,54 @@ a.buy-btn .dot {
       <button class="fbtn" data-f="loc-nuoc">Lọc nước</button>
       <button class="fbtn" data-f="lanh">Làm lạnh</button>
       <button class="fbtn" data-f="an-ninh">An ninh</button>
+      <button class="fbtn" data-f="cong-nghe">Công nghệ</button>
     </div>
     <div class="pgrid">
+      <div class="pcard" data-cat="cong-nghe">
+        <img src="camera-zitek-motioncam-x3-pro.jpg" alt="Camera Cầm Tay ZITEK MotionCam X3 Pro 4K">
+        <div class="pbody">
+          <div class="tag">Camera cầm tay 4K</div>
+          <h3>Camera Cầm Tay ZITEK MotionCam X3 Pro 4K Tặng Thẻ 128GB</h3>
+          <p class="short">Quay 4K Ultra HD, tự động lấy nét &amp; theo dõi chuyển động, pin 2000mAh, 3 màu Đen/Cam/Trắng, bảo hành 12 tháng.</p>
+          <div class="pfoot"><a class="btn-detail" href="san-pham-camera-zitek-motioncam-x3-pro.html">Xem chi tiết</a><a class="buy-btn" href="https://s.shopee.vn/5AuZ5JqxQT" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Shopee</a></div>
+        </div>
+      </div>
+      <div class="pcard" data-cat="cong-nghe">
+        <img src="camera-hanh-trinh-yyluut-l9.jpg" alt="Camera Hành Trình Xe Máy YYLUUT L9">
+        <div class="pbody">
+          <div class="tag">Camera hành trình</div>
+          <h3>Camera Hành Trình Xe Máy YYLUUT L9 Full HD 1080P 60FPS</h3>
+          <p class="short">Quay 1080P 60FPS, pin dùng 5–6 giờ, kháng nước IP67/IP68, hỗ trợ quay đêm &amp; chống rung, bảo hành 12 tháng.</p>
+          <div class="pfoot"><a class="btn-detail" href="san-pham-camera-hanh-trinh-yyluut-l9.html">Xem chi tiết</a><a class="buy-btn" href="https://s.shopee.vn/7AfdScjhJE" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Shopee</a></div>
+        </div>
+      </div>
+      <div class="pcard" data-cat="nau">
+        <img src="noi-hap-dien-3-tang-geiyei.jpg" alt="Nồi Hấp Điện 3 Tầng Đa Năng GEIYEI">
+        <div class="pbody">
+          <div class="tag">Nồi hấp điện 3 tầng</div>
+          <h3>Nồi Hấp Điện 3 Tầng Đa Năng GEIYEI (Khay Inox 32L / Nhựa 28L)</h3>
+          <p class="short">3 tầng hấp rộng rãi, công suất lớn, hẹn giờ giữ ấm tự động, hấp gà cá hải sản bánh bao tiện lợi.</p>
+          <div class="pfoot"><a class="btn-detail" href="san-pham-noi-hap-dien-3-tang-geiyei.html">Xem chi tiết</a><a class="buy-btn" href="https://s.shopee.vn/30q4ThYuPV" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Shopee</a></div>
+        </div>
+      </div>
+      <div class="pcard" data-cat="cong-nghe">
+        <img src="camera-vlog-5k-ai-gimbal.jpg" alt="Camera Vlog 5K AI Theo Dõi Khuôn Mặt">
+        <div class="pbody">
+          <div class="tag">Camera Vlog AI</div>
+          <h3>Camera Vlog 5K AI Theo Dõi Khuôn Mặt Gimbal Xoay 330°</h3>
+          <p class="short">Quay video 5K Ultra HD, chụp 75MP, AI bám khuôn mặt, màn hình cảm ứng 1.72 inch, WiFi, bảo hành 3 năm.</p>
+          <div class="pfoot"><a class="btn-detail" href="san-pham-camera-vlog-5k-ai-gimbal.html">Xem chi tiết</a><a class="buy-btn" href="https://s.shopee.vn/2gDE4dPcx9" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Shopee</a></div>
+        </div>
+      </div>
+      <div class="pcard" data-cat="bep">
+        <img src="bep-ga-rinnai-noi-dia-nhat.jpg" alt="Bếp Ga Rinnai Hàng Nội Địa Nhật">
+        <div class="pbody">
+          <div class="tag">Bếp ga nội địa Nhật</div>
+          <h3>Bếp Ga Rinnai Hàng Nội Địa Nhật Chống Cháy Nồi Tiết Kiệm Ga 30%</h3>
+          <p class="short">Cảm biến chống cháy nồi khi nước cạn, tự khóa ga an toàn, kèm khay nướng và quà tặng pin đại + dây ga 1m.</p>
+          <div class="pfoot"><a class="btn-detail" href="san-pham-bep-ga-rinnai-noi-dia-nhat.html">Xem chi tiết</a><a class="buy-btn" href="https://s.shopee.vn/40ibeZU6q6" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Shopee</a></div>
+        </div>
+      </div>
       <div class="pcard" data-cat="bep">
         <img src="bep-tu-doi-elmich-ice-8852.jpg" alt="Bếp Từ Đôi Elmich ICE-8852 Inverter">
         <div class="pbody">
