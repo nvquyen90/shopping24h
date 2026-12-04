@@ -772,11 +772,11 @@ a.buy-btn .dot {
 }
 
 </style>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="comments.css">
 <style id="s24h-buy-btn-center">
   .product-actions a.buy-btn,
@@ -795,6 +795,107 @@ a.buy-btn .dot {
     text-align: center !important;
   }
 </style>
+
+<style id="s24h-engage-style">
+  .s24h-engage-box {
+    margin: 26px 0 18px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #f8fafc;
+  }
+  .s24h-engage-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 12px;
+  }
+  .s24h-engage-q {
+    margin: 0;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1rem;
+  }
+  .s24h-read-progress {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .s24h-poll-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .s24h-poll-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .s24h-poll-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+  .s24h-poll-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .s24h-poll-status {
+    margin: 6px 0 14px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .s24h-next-picks {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .s24h-next-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .s24h-next-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .s24h-next-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: #fff;
+    color: var(--accent-dark);
+    border: 1px solid var(--border);
+  }
+  .s24h-next-link:hover {
+    border-color: var(--accent);
+    background: #fff5f0;
+  }
+</style>
+
 </head>
 <body>
 <header>
@@ -931,7 +1032,29 @@ a.buy-btn .dot {
 
       <p style="margin-top:18px;"><a href="review-noi-chien.html">← Quay lại Review mẫu</a></p>
     
-    <section class="comments" id="binh-luan">
+    <div class="s24h-engage-box" id="s24hEngageBox" aria-label="Phản hồi hữu ích và gợi ý đọc tiếp">
+        <div class="s24h-engage-top">
+          <p class="s24h-engage-q">Bài đánh giá này có giúp bạn dễ chọn mua hơn không?</p>
+          <span class="s24h-read-progress" id="s24hReadStatus">Đang đọc</span>
+        </div>
+        <div class="s24h-poll-btns" role="group" aria-label="Đánh giá mức độ hữu ích">
+          <button type="button" class="s24h-poll-btn" data-vote="helpful">Rất hữu ích</button>
+          <button type="button" class="s24h-poll-btn" data-vote="compare">Cần thêm so sánh giá/mẫu</button>
+          <button type="button" class="s24h-poll-btn" data-vote="ask">Tôi muốn đặt câu hỏi bên dưới</button>
+        </div>
+        <p class="s24h-poll-status" id="s24hPollStatus">Chọn một phản hồi hoặc kéo xuống phần bình luận để chia sẻ nhu cầu thực tế của gia đình bạn.</p>
+        <div class="s24h-next-picks">
+          <span class="s24h-next-label">Đọc tiếp để chốt lựa chọn:</span>
+          <div class="s24h-next-links">
+            <a class="s24h-next-link" href="bai-60-so-sanh-bep-tu-doi-hafele-junger-feuer-nanoco.html">So sánh bếp từ đôi</a>
+            <a class="s24h-next-link" href="bai-61-so-sanh-robot-hut-bui-lau-nha-hitachi-lydsto-kuchen.html">So sánh robot hút bụi</a>
+            <a class="s24h-next-link" href="bai-62-so-sanh-may-loc-nuoc-truliva-hydroelite-kangaroo-spring.html">So sánh máy lọc nước</a>
+            <a class="s24h-next-link" href="baiviet.html">Tất cả bài viết</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="comments" id="binh-luan">
         <h2>Bình luận</h2>
         <div class="rate-box">
           <div class="rate-head-row">
@@ -1372,5 +1495,50 @@ a.buy-btn .dot {
   });
 })();
 </script>
+
+<script id="s24h-engage-script">
+(function(){
+  var box = document.getElementById('s24hEngageBox');
+  if (!box) return;
+  var pageKey = 's24h_poll_' + (location.pathname.split('/').pop() || 'page');
+  var statusEl = document.getElementById('s24hPollStatus');
+  var readEl = document.getElementById('s24hReadStatus');
+  var btns = box.querySelectorAll('.s24h-poll-btn');
+  var labels = {
+    helpful: 'Cảm ơn bạn đã phản hồi! Nếu cần tư vấn thêm theo diện tích/ngân sách, hãy để lại bình luận ngay bên dưới.',
+    compare: 'Đã ghi nhận! Bạn có thể xem thêm các bảng so sánh nhanh bên dưới hoặc gửi bình luận mẫu bạn đang phân vân.',
+    ask: 'Hãy nhập câu hỏi của bạn vào ô Bình luận phía dưới — shopping24h luôn hoan nghênh trao đổi thực tế.'
+  };
+  function applyVote(v){
+    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-vote') === v); });
+    if (statusEl && labels[v]) statusEl.textContent = labels[v];
+    if (v === 'ask') {
+      var cmtInput = document.querySelector('#cmtForm textarea[name="text"], #cmtForm input[name="name"]');
+      if (cmtInput) cmtInput.focus();
+    }
+  }
+  try {
+    var saved = localStorage.getItem(pageKey);
+    if (saved) applyVote(saved);
+  } catch (e) {}
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-vote');
+      try { localStorage.setItem(pageKey, v); } catch (e) {}
+      applyVote(v);
+    });
+  });
+  function updateReadProgress(){
+    if (!readEl) return;
+    var doc = document.documentElement;
+    var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    var pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+    readEl.textContent = 'Đã đọc ~' + pct + '%';
+  }
+  window.addEventListener('scroll', updateReadProgress, { passive: true });
+  updateReadProgress();
+})();
+</script>
+
 </body>
 </html>
