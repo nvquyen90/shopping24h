@@ -1,5 +1,3 @@
-<!DOCTYPE html>
-<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,9 +6,9 @@
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="Y663HHubpBALoHAo2p_J7u2JU9kw-XXKRV3QHqISox8" />
 <link rel="canonical" href="https://shopping24h.ggff.net/meo-nau-an.html">
-<meta property="og:title" content="Mẹo Nấu Ăn Ngon Mỗi Ngày — shopping24h">
+<meta property="og:title" content="Bài viết - shopping24h">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://shopping24h.ggff.net/meo-nau-an.html">
+<meta property="og:url" content="https://shopping24h.ggff.net/baiviet.html">
 <style>
   :root {
     --navy: #0f1b2d;
@@ -34,12 +32,10 @@
     color: var(--text);
     line-height: 1.65;
     font-size: 16px;
-    overflow-x: clip;
   }
-  img { max-width: 100%; height: auto; display: block; }
-  img[alt]:not([src]) { display: none; }
+  img { max-width: 100%; display: block; }
   a { color: var(--accent-dark); }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
   /* HEADER */
   header {
@@ -77,14 +73,7 @@
     border-radius: 8px;
     font-size: 0.95rem;
     font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 10px;
     transition: background 0.2s, color 0.2s;
-  }
-  .menu a svg {
-    width: 18px; height: 18px; flex: none; fill: none;
-    stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9;
   }
   .menu a:hover, .menu a.active { background: var(--navy-2); color: #fff; }
   .menu-toggle {
@@ -97,12 +86,244 @@
     font-size: 1.1rem;
     cursor: pointer;
   }
-  .menu-group {
-    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
-    color: #7f8ca3; padding: 16px 14px 6px;
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 64px 0 76px;
+  }
+  .hero .eyebrow {
+    display: inline-block;
+    background: rgba(242,107,58,0.15);
+    color: #ffb199;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    line-height: 1.2;
+    margin: 0 0 16px;
+    max-width: 680px;
+  }
+  .hero p {
+    color: #c4cdda;
+    font-size: 1.05rem;
+    max-width: 620px;
+    margin: 0 0 28px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+
+  /* SECTIONS */
+  section.page { display: none; padding: 56px 0; }
+  section.page.show { display: block; }
+  .page-head { margin-bottom: 32px; }
+  .page-head h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin: 0 0 8px;
+    color: var(--navy);
+  }
+  .page-head p { color: var(--muted); margin: 0; }
+
+  /* GRID + CARDS */
+  .grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,27,45,0.12); }
+  .card .icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #fdeee8;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+  .card .tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent-dark);
+    margin-bottom: 6px;
+  }
+  .card h3 { font-size: 1.12rem; margin: 0 0 10px; color: var(--navy); line-height: 1.35; }
+  .card p { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
+  .card a.more {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--accent-dark);
   }
 
-  /* SEARCH BAR */
+  /* ARTICLE */
+  .article {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 40px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .article h1 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); line-height: 1.25; margin: 0 0 10px; color: var(--navy); }
+  .article .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+  .article h2 { font-size: 1.3rem; margin: 36px 0 12px; color: var(--navy); }
+  .article p { margin: 0 0 16px; }
+  .disclosure {
+    background: #fff7e8;
+    border-left: 4px solid #f0b429;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: #5c4a1f;
+    margin: 20px 0 28px;
+  }
+  .product {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 20px 0;
+    background: #fbfcfd;
+  }
+  .product h3 { margin: 0 0 10px; color: var(--navy); font-size: 1.15rem; }
+  .product .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .product .pros-cons div { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.93rem; }
+  .product .pros-cons strong { display: block; margin-bottom: 4px; }
+  .product .pros-cons .pro strong { color: #1e8e5a; }
+  .product .pros-cons .con strong { color: #c0392b; }
+  .product ul { margin: 0; padding-left: 20px; }
+
+  .buy-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .buy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .buy-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .buy-btn .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot.shopee { background: #ee4d2d; }
+  .dot.lazada { background: #0f146d; }
+  .dot.tiktok { background: #111; }
+  .dot.tiki { background: #1a94ff; }
+
+  .tips { background: #f0f5ff; border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
+  .tips ul { margin: 8px 0 0; padding-left: 20px; }
+  .faq h3 { font-size: 1.02rem; margin: 18px 0 6px; color: var(--navy); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: #aab4c4;
+    padding: 40px 0 28px;
+    font-size: 0.92rem;
+  }
+  .foot-grid { display: grid; gap: 24px; grid-template-columns: 2fr 1fr 1fr; }
+  footer h4 { color: #fff; margin: 0 0 10px; font-size: 1rem; }
+  footer a { color: #d7dee9; text-decoration: none; display: block; margin-bottom: 6px; }
+  footer a:hover { color: var(--accent); }
+  .copy { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 28px; padding-top: 18px; text-align: center; font-size: 0.85rem; }
+
+  /* MOBILE */
+  @media (max-width: 820px) {
+    .menu-toggle { display: block; }
+    .menu {
+      display: none;
+      position: absolute;
+      top: 66px;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      flex-direction: column;
+      padding: 10px 20px 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .menu.open { display: flex; }
+    .menu a { display: block; padding: 12px 10px; }
+    .hero { padding: 44px 0 56px; }
+    section.page { padding: 40px 0; }
+    .article { padding: 24px 20px; }
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .product .pros-cons { grid-template-columns: 1fr; }
+    .buy-btn { flex: 1 1 calc(50% - 10px); justify-content: center; }
+  }
+
+  .search-bar { background: var(--navy-2); padding: 14px 0; }
+  .search-bar .wrap { position: relative; max-width: 680px; }
+  .search-bar input {
+    width: 100%; padding: 13px 18px; border-radius: 12px; border: none;
+    font-size: 1rem; font-family: inherit; outline: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .results {
+    position: absolute; left: 20px; right: 20px; top: 100%; margin-top: 6px;
+    background: #fff; border-radius: 12px; box-shadow: var(--shadow);
+    display: none; max-height: 380px; overflow-y: auto; z-index: 60;
+  }
+  .results.show { display: block; }
+  .results a {
+    display: block; padding: 12px 16px; text-decoration: none; color: var(--text);
+    border-bottom: 1px solid var(--border); font-weight: 600;
+  }
+  .results a:last-child { border-bottom: none; }
+  .results a:hover { background: #fdf1ec; }
+  .results a small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .totop {
+    position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px;
+    border-radius: 50%; background: var(--accent); color: #fff; text-decoration: none;
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    box-shadow: var(--shadow); z-index: 40;
+  }
+  .totop:hover { background: var(--accent-dark); }
+  .meta-line { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+  .share { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; }
+  .share a {
+    font-size: 0.85rem; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+    text-decoration: none; color: var(--text); background: #fff;
+  }
+  .share a:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+  /* v2: giao diện rộng hơn, ô tìm kiếm đẹp hơn */
+  .wrap { max-width: 1200px; }
   .search-bar { background: linear-gradient(180deg, var(--navy-2), var(--navy)); padding: 20px 0 26px; }
   .search-bar .wrap { position: relative; max-width: 760px; }
   .search-box {
@@ -119,276 +340,46 @@
   }
   .search-box input::placeholder { color: #9aa4b2; }
   .search-box input::-webkit-search-cancel-button { cursor: pointer; }
-  .results {
-    position: absolute; left: 0; right: 0; top: calc(100% + 10px);
-    background: #fff; border-radius: 14px; box-shadow: var(--shadow);
-    display: none; max-height: 380px; overflow-y: auto; z-index: 60;
-  }
-  .results.show { display: block; }
-  .results a {
-    display: block; padding: 12px 16px; text-decoration: none; color: var(--text);
-    border-bottom: 1px solid var(--border); font-weight: 600;
-  }
-  .results a:last-child { border-bottom: none; }
-  .results a:hover { background: #fdf1ec; }
-  .results a small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
-  .rlabel { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--accent-dark); margin-bottom: 2px; }
-
-  /* MAIN LAYOUT */
-  main { min-width: 0; }
-
-  /* GRID + CARDS (Tự động co giãn cân đối, không chồng chéo) */
-  .grid,
-  .pgrid {
-    display: grid;
-    gap: 22px;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    align-items: stretch;
-  }
-  .pgrid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 20px;
-  }
-  .card,
-  .pcard {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .card {
-    padding: 20px;
-  }
-  .card:hover,
-  .pcard:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(15,27,45,0.12);
-  }
-  .card img,
-  .pcard img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    height: auto;
-    object-fit: cover;
-    background: #f1f3f6;
-    display: block;
-  }
-  .card img {
-    border-radius: 10px;
-    margin-bottom: 12px;
-  }
-  .pcard img {
-    aspect-ratio: 4 / 3;
-  }
-  .card .tag {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--accent-dark);
-    margin-bottom: 6px;
-  }
-  .card h3,
-  .pbody h3 {
-    font-size: 1.06rem;
-    margin: 0 0 10px;
-    color: var(--navy);
-    line-height: 1.38;
-    overflow-wrap: anywhere;
-  }
-  .card p,
-  .pbody p {
-    margin: 0 0 12px;
-    color: var(--muted);
-    font-size: 0.93rem;
-    overflow-wrap: anywhere;
-  }
-  .cook-card-body {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .cook-hashtags {
-    margin-top: auto;
-    padding-bottom: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .cook-hashtags span {
-    font-size: 0.8rem;
-    color: #c2410c;
-    font-weight: 600;
-  }
-  .cook-card-foot {
-    padding-top: 10px;
-    border-top: 1px solid #f1f5f9;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .card a.more {
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 0.94rem;
-    color: var(--accent-dark);
-  }
-  .cook-suggest-link {
-    font-size: 0.84rem;
-    color: #0f4c81;
-    font-weight: 600;
-    text-decoration: underline;
-    overflow-wrap: anywhere;
+  .results { top: calc(100% + 10px); left: 0; right: 0; border-radius: 14px; }
+  .hero { padding: 72px 0 84px; }
+  .hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); }
+  .hero p { font-size: 1.12rem; }
+  .card { border-radius: 16px; }
+  .article { max-width: 860px; }
+  @media (max-width: 560px) {
+    .search-box { padding: 0 14px; }
+    .search-box input { padding: 13px 0; font-size: 0.95rem; }
+    .hero { padding: 48px 0 60px; }
   }
 
-  /* PRODUCT CARDS (.pbody & .pfoot) */
-  .pbody {
-    padding: 16px 18px 18px;
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+  /* v3: bố cục menu bên trái cho máy tính */
+  .menu-group {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+    color: #7f8ca3; padding: 16px 14px 6px;
   }
-  .pbody p.short {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    line-height: 1.45;
+  @media (min-width: 961px) {
+    header {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 250px; height: 100vh;
+      overflow-y: auto; box-shadow: 2px 0 14px rgba(0,0,0,0.12);
+    }
+    header .nav-bar { flex-direction: column; align-items: stretch; height: auto; max-width: none; padding: 22px 14px 28px; }
+    header .logo { padding: 0 8px 12px; font-size: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 6px; }
+    .menu-toggle { display: none; }
+    .menu { display: flex; flex-direction: column; gap: 2px; position: static; background: none; padding: 0; border: none; }
+    .menu a { display: block; padding: 10px 14px; border-radius: 8px; white-space: nowrap; }
+    .search-bar, main, footer { margin-left: 250px; }
+    .search-bar .wrap { max-width: 760px; }
+    footer .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; }
   }
-  .pfoot {
-    margin-top: auto;
-    padding-top: 12px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    align-items: stretch;
-  }
-  .pfoot > a:only-child { grid-column: 1 / -1; }
-  .pfoot .btn-detail,
-  .pfoot .buy-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-    min-height: 40px;
-    padding: 9px 10px;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 0.86rem;
-    line-height: 1.25;
-    text-align: center;
-    text-decoration: none;
-    box-sizing: border-box;
-  }
-  .pfoot .btn-detail {
-    background: var(--navy);
-    color: #fff;
-    border: 1px solid var(--navy);
-  }
-  .pfoot .btn-detail:hover { background: var(--navy-2); }
-  .pfoot .buy-btn,
-  a.buy-btn {
-    background: linear-gradient(135deg, #ff5722, #e64a19) !important;
-    color: #ffffff !important;
-    border: 1px solid #d84315 !important;
-    box-shadow: 0 4px 12px rgba(230, 74, 25, 0.25);
-    font-weight: 700;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-  }
-  .pfoot .buy-btn:hover,
-  a.buy-btn:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(230, 74, 25, 0.35);
-    color: #ffffff !important;
-  }
-  .pfoot .buy-btn .dot,
-  a.buy-btn .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #fff !important;
-    box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
-    flex-shrink: 0;
+  @media (max-width: 960px) {
+    .menu a { white-space: nowrap; }
   }
 
-  /* COOK SEARCH & TAG BAR */
-  .cook-filter-box {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 18px 20px;
-    margin-bottom: 24px;
-  }
-  .cook-filter-head {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-  #cookSearchInput {
-    padding: 9px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    min-width: 0;
-    width: 100%;
-    max-width: 420px;
-    flex: 1 1 260px;
-    font-size: 0.93rem;
-    font-family: inherit;
-  }
+  /* v6: icon menu */
+  .menu a { display: flex; align-items: center; gap: 10px; }
+  .menu a svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
 
-  /* FOOTER */
-  footer {
-    background: var(--navy);
-    color: #aab4c4;
-    padding: 40px 0 28px;
-    font-size: 0.92rem;
-  }
-  .foot-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-  footer h4 { color: #fff; margin: 0 0 10px; font-size: 1rem; }
-  footer a { color: #d7dee9; text-decoration: none; display: block; margin-bottom: 6px; }
-  footer a:hover { color: var(--accent); }
-  .copy { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 28px; padding-top: 18px; text-align: center; font-size: 0.85rem; }
-
-  .newsletter-box {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    padding: 16px;
-    margin-top: 8px;
-  }
-  .newsletter-box p { margin: 0 0 10px; color: #c4cdda; font-size: 0.9rem; }
-  .newsletter-form { display: flex; flex-wrap: wrap; gap: 8px; }
-  .newsletter-form input[type="email"] {
-    flex: 1 1 180px; min-width: 0; padding: 10px 12px; border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.2); background: #fff; color: var(--text);
-    font-size: 0.92rem; font-family: inherit;
-  }
-  .newsletter-form button {
-    padding: 10px 16px; border-radius: 8px; border: none; background: var(--accent);
-    color: #fff; font-weight: 600; font-size: 0.92rem; cursor: pointer; font-family: inherit;
-  }
-  .newsletter-form button:hover { background: var(--accent-dark); }
-  .newsletter-note { margin-top: 8px; font-size: 0.8rem; color: #9aa7b8; }
-  .newsletter-note a { display: inline; color: #ffb199; text-decoration: underline; }
-
-  /* FLOATING BUTTONS & COOKIE */
-  .totop {
-    position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px;
-    border-radius: 50%; background: var(--accent); color: #fff; text-decoration: none;
-    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
-    box-shadow: var(--shadow); z-index: 40;
-  }
-  .totop:hover { background: var(--accent-dark); }
+  /* v7: nút liên hệ nổi */
   .chat-fab {
     position: fixed; right: 18px; bottom: 76px; width: 52px; height: 52px; border-radius: 50%;
     background: var(--navy); color: #fff; border: none; cursor: pointer; z-index: 45;
@@ -413,62 +404,902 @@
   .chat-panel a.chat-item svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .chat-panel .chat-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 4px 0 0; }
 
-  .cookie-bar {
-    position: fixed; left: 18px; right: 90px; bottom: 18px; z-index: 60;
-    background: #0f1b2d; color: #e6ecf5; border-radius: 14px; padding: 14px 18px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.3); display: flex; align-items: center;
-    gap: 14px; flex-wrap: wrap; font-size: 0.9rem; line-height: 1.5;
+  /* v11: newsletter, cookie consent & faq accordion */
+  .newsletter-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
   }
-  .cookie-bar a { color: #ffb199; }
-  .cookie-text { flex: 1 1 280px; }
-  .cookie-actions { display: flex; gap: 8px; flex: none; }
-  .cookie-btn { border: none; border-radius: 10px; padding: 9px 16px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
-  .cookie-btn.accept { background: var(--accent); color: #fff; }
-  .cookie-btn.accept:hover { background: var(--accent-dark); }
-  .cookie-btn.decline { background: transparent; color: #e6ecf5; border: 1px solid rgba(255,255,255,0.35); }
+  .newsletter-box p { margin: 0 0 10px; color: #c4cdda; font-size: 0.9rem; }
+  .newsletter-form { display: flex; flex-wrap: wrap; gap: 8px; }
+  .newsletter-form input[type="email"] {
+    flex: 1 1 200px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #fff;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .newsletter-form button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .newsletter-form button:hover { background: var(--accent-dark); }
+  .newsletter-note { margin-top: 8px; font-size: 0.8rem; color: #9aa7b8; }
+  .newsletter-note a { display: inline; color: #ffb199; text-decoration: underline; }
 
-  /* DESKTOP SIDEBAR (tự co giãn ở zoom 100% và mọi độ phân giải >= 961px) */
-  @media (min-width: 961px) {
-    header {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 250px; height: 100vh;
-      overflow-y: auto; box-shadow: 2px 0 14px rgba(0,0,0,0.12);
-    }
-    header .nav-bar { flex-direction: column; align-items: stretch; height: auto; max-width: none; padding: 22px 14px 28px; }
-    header .logo { padding: 0 8px 12px; font-size: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 6px; }
-    .menu-toggle { display: none; }
-    .menu { display: flex; flex-direction: column; gap: 2px; position: static; background: none; padding: 0; border: none; }
-    .menu a { display: flex; padding: 10px 14px; border-radius: 8px; white-space: nowrap; }
-    .search-bar, main, footer { margin-left: 250px; width: calc(100% - 250px); }
-    .search-bar .wrap { max-width: 760px; }
-    .cookie-bar { left: 270px; right: 90px; }
+  .cookie-banner {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
   }
+  .cookie-banner.show { display: flex; }
+  .cookie-banner p { margin: 0; font-size: 0.9rem; color: #dce3ee; flex: 1 1 420px; line-height: 1.5; }
+  .cookie-banner a { color: #ffb199; text-decoration: underline; }
+  .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cookie-btn {
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .cookie-accept { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .cookie-accept:hover { background: var(--accent-dark); }
+  .cookie-decline { background: transparent; color: #e2e8f0; }
+  .cookie-decline:hover { background: rgba(255,255,255,0.08); }
 
-  /* TABLET & MOBILE */
-  @media (max-width: 960px) {
-    .menu-toggle { display: block; }
-    .menu {
-      display: none;
-      position: absolute;
-      top: 66px;
-      left: 0;
-      right: 0;
-      background: var(--navy);
-      flex-direction: column;
-      padding: 10px 20px 18px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      max-height: calc(100vh - 66px);
-      overflow-y: auto;
-    }
-    .menu.open { display: flex; }
-    .menu a { display: flex; padding: 12px 10px; white-space: nowrap; }
-    .foot-grid { grid-template-columns: 1fr; }
+  .faq-group { margin-top: 24px; }
+  .faq-group h2 { margin-top: 28px; margin-bottom: 12px; font-size: 1.25rem; color: var(--navy); }
+  details.faq-acc {
+    background: #f9fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
   }
-  @media (max-width: 560px) {
-    .search-box { padding: 0 14px; }
-    .search-box input { padding: 13px 0; font-size: 0.95rem; }
-    .grid, .pgrid { grid-template-columns: 1fr !important; gap: 14px; }
-    .cookie-bar { left: 10px; right: 10px; bottom: 10px; padding: 12px 14px; }
+  details.faq-acc[open] { background: #fff; border-color: #cbd5e1; }
+  details.faq-acc summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
   }
+  details.faq-acc summary::-webkit-details-marker { display: none; }
+  details.faq-acc summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    flex: none;
+  }
+  details.faq-acc[open] summary::after { content: "−"; }
+  .faq-acc-body {
+    padding: 0 18px 16px;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .faq-acc-body p:last-child { margin-bottom: 0; }
+  .faq-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+
+/* v11 */.rlabel{display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);margin-bottom:2px}/* v12: thông báo cookie */
+.cookie-bar { position:fixed; left:18px; right:90px; bottom:18px; z-index:60; background:#0f1b2d; color:#e6ecf5; border-radius:14px; padding:14px 18px; box-shadow:0 12px 30px rgba(0,0,0,0.3); display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.9rem; line-height:1.5; }
+.cookie-bar a { color:#ffb199; }
+.cookie-text { flex:1 1 280px; }
+.cookie-actions { display:flex; gap:8px; flex:none; }
+.cookie-btn { border:none; border-radius:10px; padding:9px 16px; font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
+.cookie-btn.accept { background:var(--accent); color:#fff; }
+.cookie-btn.accept:hover { background:var(--accent-dark); }
+.cookie-btn.decline { background:transparent; color:#e6ecf5; border:1px solid rgba(255,255,255,0.35); }
+@media (max-width: 560px) {
+  .cookie-bar { left:10px; right:76px; bottom:10px; padding:12px 14px; }
+}
+
+/* v20: balanced detail buttons & prominent affiliate CTAs across cards & articles */
+.pbody p.short {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 4.1em;
+  line-height: 1.4;
+}
+.pfoot {
+  margin-top: auto;
+  padding-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+.pfoot > a:only-child {
+  grid-column: 1 / -1;
+}
+.pfoot .btn-detail,
+.pfoot .buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  flex: none;
+}
+.pfoot .btn-detail {
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--navy);
+}
+.pfoot .btn-detail:hover {
+  background: var(--navy-2);
+}
+.pfoot .buy-btn,
+a.buy-btn,
+a.nh-btn-pri {
+  background: linear-gradient(135deg, #ff5722, #e64a19) !important;
+  color: #ffffff !important;
+  border: 1px solid #d84315 !important;
+  box-shadow: 0 4px 12px rgba(230, 74, 25, 0.25);
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.pfoot .buy-btn:hover,
+a.buy-btn:hover,
+a.nh-btn-pri:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(230, 74, 25, 0.35);
+  color: #ffffff !important;
+}
+.pfoot .buy-btn .dot,
+a.buy-btn .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
+  flex-shrink: 0;
+}
+.nh-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+  align-items: stretch;
+}
+.nh-foot > a:only-child {
+  grid-column: 1 / -1;
+}
+.nh-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  box-sizing: border-box;
+}
+.nh-btn-sec {
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--navy);
+}
+.nh-btn-sec:hover {
+  background: var(--navy-2);
+}
+
+
+.model-links, .buy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
+.model-links .buy-btn, .buy-row .buy-btn { width: auto !important; min-width: 210px; justify-content: center; gap: 8px; }
+.model-links .btn-detail, .buy-row .btn-detail { width: auto !important; display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; background: #162438; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
+
+
+/* === v88: Tự động căn chỉnh ảnh & nút bấm khi thu phóng (Desktop, Tablet, Mobile & Zoom) === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Chống tràn chữ và vỡ nút trên mọi mức zoom trình duyệt */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tách caption khỏi đè ảnh trên hero-collage để thu phóng không che lấp nội dung */
+.hero-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+  width: 100%;
+  max-width: 100%;
+}
+.hero-shot {
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  min-height: 0;
+}
+.hero-shot.main {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+.hero-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #f1f5f9;
+}
+.hero-shot.main img {
+  aspect-ratio: 16 / 9;
+}
+.hero-caption {
+  position: static !important;
+  display: block;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Nút trong Hero & Toolbar tự xuống hàng an toàn khi thu phóng */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.hero-actions a,
+.hero-actions button {
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+}
+.hero-updates-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+.hero-update-pill {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Lưới thẻ tự động co giãn theo chiều rộng & mức zoom */
+.grid,
+.hp-grid,
+.pgrid,
+#cookArticlesGrid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+  width: 100%;
+}
+
+.card,
+.cook-card,
+.hp-card,
+.pcard {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+/* Ảnh đồng nhất tỷ lệ 4:3, không bị cắt méo hay đè nút */
+.card img,
+.card-thumb,
+.cook-card img,
+.hp-card img,
+.pcard img {
+  position: relative !important;
+  z-index: 1;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3 !important;
+  object-fit: contain !important;
+  background: #f8fafc !important;
+  padding: 10px !important;
+  border-bottom: 1px solid #f1f5f9;
+  margin: 0 0 12px 0 !important;
+  display: block;
+}
+.pcard img {
+  margin-bottom: 0 !important;
+}
+
+.pbody {
+  padding: 14px 16px 16px;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-width: 0;
+}
+.pbody h3,
+.card h3,
+.cook-card h3 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Cụm nút luôn neo ở đáy thẻ, tự xếp cột khi màn hình hẹp hoặc zoom lớn */
+.pfoot,
+.nh-foot,
+.buy-row,
+.model-links {
+  position: relative;
+  z-index: 2;
+  margin-top: auto !important;
+  padding-top: 12px;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+  width: 100%;
+}
+.pfoot > a,
+.pfoot > button,
+.nh-foot > a,
+.nh-foot > button,
+.buy-row > a,
+.model-links > a {
+  flex: 1 1 calc(50% - 4px);
+  min-width: 118px;
+  max-width: 100%;
+  min-height: 38px;
+  height: auto !important;
+  white-space: normal !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center;
+  line-height: 1.3;
+}
+@media (max-width: 520px) {
+  .pfoot > a,
+  .pfoot > button,
+  .nh-foot > a,
+  .nh-foot > button {
+    flex: 1 1 100%;
+  }
+}
+
+/* === v89: Chống chồng chéo và co ép thẻ bài viết liên quan (.rel-grid / .rel-card) khi thu phóng === */
+.rel-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+  width: 100%;
+  margin: 14px 0 8px !important;
+}
+.rel-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: #0f172a;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+.rel-card strong,
+.rel-card span {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.article-img {
+  width: 100%;
+  max-width: 560px;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  object-fit: contain !important;
+  background: #f8fafc !important;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  margin: 18px auto 22px;
+  display: block;
+}
+
+
+/* === v90: Khóa chặt bố cục chống chồng chéo ở Zoom 100% Desktop & Mobile === */
+.rel-grid,
+.pgrid,
+#cookArticlesGrid,
+.hp-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  position: relative !important;
+  clear: both !important;
+}
+
+.rel-card,
+.pcard,
+.cook-card,
+.hp-card {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: auto !important;
+  min-height: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-sizing: border-box !important;
+}
+
+.article img,
+.article-img,
+.rel-grid img,
+.pgrid img,
+#cookArticlesGrid img,
+.hp-grid img,
+.card img,
+.card-thumb {
+  position: static !important;
+  float: none !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 4 / 3 !important;
+  object-fit: contain !important;
+  background: #f8fafc !important;
+  padding: 10px !important;
+  border-radius: 12px !important;
+  border: 1px solid #f1f5f9 !important;
+  margin: 0 0 12px 0 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+
+.article-img {
+  max-width: 560px !important;
+  margin: 18px auto 22px !important;
+}
+
+.rel-card strong,
+.rel-card span,
+.pbody h3,
+.pbody p.short,
+.card h3,
+.card p,
+.cook-card h3,
+.cook-card p {
+  position: static !important;
+  display: block !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  -webkit-line-clamp: unset !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+.pfoot,
+.nh-foot,
+.buy-row,
+.model-links {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.pfoot > a,
+.pfoot > button,
+.nh-foot > a,
+.nh-foot > button,
+.buy-row > a,
+.model-links > a {
+  position: relative !important;
+  z-index: 2 !important;
+  flex: 1 1 120px !important;
+  min-height: 38px !important;
+  height: auto !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+
+/* === v91: Gắn link Công cụ bếp & Bảo dưỡng thiết bị + Thu gọn đầu trang & chân trang cân đối === */
+@media (min-width: 900px) {
+  header.sidebar-nav,
+  header:has(.nav-bar) {
+    width: 216px !important;
+  }
+  header .nav-bar {
+    padding: 14px 10px 18px !important;
+  }
+  header .logo {
+    padding: 0 6px 10px !important;
+    font-size: 1.28rem !important;
+    margin-bottom: 4px !important;
+  }
+  .menu-group {
+    padding: 10px 10px 4px !important;
+    font-size: 0.68rem !important;
+  }
+  .menu a {
+    padding: 6px 10px !important;
+    font-size: 0.87rem !important;
+    line-height: 1.25 !important;
+    gap: 8px !important;
+  }
+  .menu a svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  body > .search-bar,
+  body > main,
+  body > footer,
+  .search-bar,
+  main,
+  footer {
+    margin-left: 216px !important;
+  }
+}
+
+footer {
+  padding: 24px 0 16px !important;
+  font-size: 0.86rem !important;
+}
+footer .wrap.foot-grid,
+.foot-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px 20px !important;
+  align-items: start !important;
+}
+@media (max-width: 980px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+footer h4 {
+  margin: 0 0 8px !important;
+  font-size: 0.92rem !important;
+}
+footer p {
+  margin: 0 0 8px !important;
+  line-height: 1.45 !important;
+  font-size: 0.84rem !important;
+}
+footer a {
+  margin-bottom: 4px !important;
+  font-size: 0.85rem !important;
+  line-height: 1.35 !important;
+}
+.newsletter-box {
+  padding: 10px 12px !important;
+  margin-top: 6px !important;
+  border-radius: 10px !important;
+}
+.newsletter-box p {
+  margin: 0 0 8px !important;
+  font-size: 0.82rem !important;
+  line-height: 1.35 !important;
+}
+.newsletter-form input[type="email"] {
+  padding: 7px 10px !important;
+  font-size: 0.84rem !important;
+}
+.newsletter-form button {
+  padding: 7px 12px !important;
+  font-size: 0.84rem !important;
+}
+.newsletter-note {
+  margin-top: 6px !important;
+  font-size: 0.76rem !important;
+  line-height: 1.3 !important;
+}
+.copy {
+  margin-top: 16px !important;
+  padding-top: 12px !important;
+  font-size: 0.8rem !important;
+}
+
+
+/* === v94: Thanh điều hướng ngang gọn gàng trên cùng & Chân trang siêu gọn chuẩn đẹp === */
+@media (min-width: 900px) {
+  header,
+  header.sidebar-nav,
+  header:has(.nav-bar) {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 44px !important;
+    overflow: visible !important;
+    box-shadow: 0 2px 8px rgba(15, 27, 45, 0.14) !important;
+    z-index: 60 !important;
+  }
+  header .nav-bar {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    max-width: 1280px !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 5px 16px !important;
+    gap: 10px !important;
+  }
+  header .logo {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 1.08rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  header .logo svg.logo-icon {
+    width: 20px !important;
+    height: 20px !important;
+    margin-right: 6px !important;
+  }
+  .menu-toggle {
+    display: none !important;
+  }
+  .menu-group {
+    display: none !important;
+  }
+  nav.menu,
+  .menu {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    position: static !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 2px 4px !important;
+    flex: 1 1 auto !important;
+  }
+  .menu a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  .menu a svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  body > .search-bar,
+  body > main,
+  body > footer,
+  .search-bar,
+  main,
+  footer {
+    margin-left: 0 !important;
+  }
+}
+
+.search-bar {
+  padding: 8px 0 !important;
+}
+.search-bar .wrap {
+  max-width: 1280px !important;
+}
+.search-box input {
+  padding: 7px 12px !important;
+  font-size: 0.88rem !important;
+}
+.quick-tags {
+  margin-top: 6px !important;
+  gap: 5px !important;
+}
+.qtag {
+  padding: 3px 9px !important;
+  font-size: 0.76rem !important;
+}
+
+footer {
+  padding: 16px 0 12px !important;
+  font-size: 0.8rem !important;
+}
+footer .wrap {
+  max-width: 1280px !important;
+}
+footer .wrap.foot-grid,
+.foot-grid {
+  display: grid !important;
+  grid-template-columns: 1.2fr 1fr 1fr 1.5fr !important;
+  gap: 12px 18px !important;
+  align-items: start !important;
+}
+@media (max-width: 900px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+footer h4 {
+  margin: 0 0 5px !important;
+  font-size: 0.85rem !important;
+}
+footer p {
+  margin: 0 0 5px !important;
+  line-height: 1.35 !important;
+  font-size: 0.78rem !important;
+}
+footer a {
+  margin-bottom: 2px !important;
+  font-size: 0.79rem !important;
+  line-height: 1.3 !important;
+}
+.newsletter-box {
+  padding: 8px 10px !important;
+  margin-top: 4px !important;
+  border-radius: 8px !important;
+}
+.newsletter-box p {
+  margin: 0 0 6px !important;
+  font-size: 0.76rem !important;
+  line-height: 1.3 !important;
+}
+.newsletter-form {
+  gap: 6px !important;
+}
+.newsletter-form input[type="email"] {
+  padding: 5px 8px !important;
+  font-size: 0.78rem !important;
+}
+.newsletter-form button {
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+}
+.newsletter-note {
+  margin-top: 4px !important;
+  font-size: 0.72rem !important;
+  line-height: 1.25 !important;
+}
+.copy {
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  font-size: 0.75rem !important;
+}
+
+
+/* === v100: Sửa lọc tìm kiếm nhanh trên meo-nau-an.html hoạt động chuẩn với CSS !important === */
+#cookArticlesGrid > .cook-card.cook-hidden,
+.cook-card.cook-hidden {
+  display: none !important;
+}
+
 </style>
 
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -515,7 +1346,6 @@
     </nav>
   </div>
 </header>
-
 <div class="search-bar">
   <div class="wrap">
     <label class="search-box">
@@ -535,362 +1365,272 @@
         <p style="margin:0;color:#cbd5e1;max-width:780px;font-size:0.98rem;">Tổng hợp 20 bài hướng dẫn chi tiết kỹ thuật chiên không dầu giòn rụm, nấu cơm dẻo thơm, hầm xương trong nước, kho cá đậm đà, làm sữa hạt sánh mịn kèm hashtag tìm kiếm nhanh và gợi ý thiết bị bếp phù hợp.</p>
       </div>
 
-      <div class="cook-filter-box">
-        <div class="cook-filter-head">
-          <strong style="color:#0f172a;font-size:1rem;">Tìm nhanh theo hashtag hoặc tên món ăn:</strong>
-          <input type="text" id="cookSearchInput" placeholder="Gõ từ khóa hoặc hashtag (vd: #noichienkhongdau, kho cá, sữa hạt...)">
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;" id="cookTagBar">
-          <button type="button" class="cook-tag-btn active" data-filter="all" style="padding:7px 14px;border-radius:999px;border:1px solid #0f1b2d;background:#0f1b2d;color:#fff;font-weight:700;font-size:0.86rem;cursor:pointer;">Tất cả (20 bài)</button>
-          <button type="button" class="cook-tag-btn" data-filter="#meonauan" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#meonauan</button>
-          <button type="button" class="cook-tag-btn" data-filter="#noichienkhongdau" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#noichienkhongdau</button>
-          <button type="button" class="cook-tag-btn" data-filter="#gachien" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#gachien</button>
-          <button type="button" class="cook-tag-btn" data-filter="#nauanngonmoingay" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#nauanngonmoingay</button>
-          <button type="button" class="cook-tag-btn" data-filter="#monngonmoingay" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#monngonmoingay</button>
-          <button type="button" class="cook-tag-btn" data-filter="#naucomngon" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#naucomngon</button>
-          <button type="button" class="cook-tag-btn" data-filter="#noicomdien" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#noicomdien</button>
-          <button type="button" class="cook-tag-btn" data-filter="#comgiadinh" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#comgiadinh</button>
-          <button type="button" class="cook-tag-btn" data-filter="#bepnha" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#bepnha</button>
-          <button type="button" class="cook-tag-btn" data-filter="#hamxuong" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#hamxuong</button>
-          <button type="button" class="cook-tag-btn" data-filter="#noiapsuat" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#noiapsuat</button>
-          <button type="button" class="cook-tag-btn" data-filter="#monham" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#monham</button>
-          <button type="button" class="cook-tag-btn" data-filter="#khoca" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#khoca</button>
-          <button type="button" class="cook-tag-btn" data-filter="#thitkhotau" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#thitkhotau</button>
-          <button type="button" class="cook-tag-btn" data-filter="#noikhocham" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#noikhocham</button>
-          <button type="button" class="cook-tag-btn" data-filter="#comnha" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#comnha</button>
-          <button type="button" class="cook-tag-btn" data-filter="#xaorau" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#xaorau</button>
-          <button type="button" class="cook-tag-btn" data-filter="#beptu" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#beptu</button>
-          <button type="button" class="cook-tag-btn" data-filter="#bepga" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#bepga</button>
-          <button type="button" class="cook-tag-btn" data-filter="#ranca" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#ranca</button>
-          <button type="button" class="cook-tag-btn" data-filter="#chaochongdinh" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#chaochongdinh</button>
-          <button type="button" class="cook-tag-btn" data-filter="#apchao" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#apchao</button>
-          <button type="button" class="cook-tag-btn" data-filter="#meonhabep" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#meonhabep</button>
-          <button type="button" class="cook-tag-btn" data-filter="#monhap" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#monhap</button>
-          <button type="button" class="cook-tag-btn" data-filter="#noihapdien" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#noihapdien</button>
-          <button type="button" class="cook-tag-btn" data-filter="#eatclean" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#eatclean</button>
-          <button type="button" class="cook-tag-btn" data-filter="#suahat" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#suahat</button>
-          <button type="button" class="cook-tag-btn" data-filter="#mayxaynausuahat" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#mayxaynausuahat</button>
-          <button type="button" class="cook-tag-btn" data-filter="#healthy" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#healthy</button>
-          <button type="button" class="cook-tag-btn" data-filter="#nuocep" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#nuocep</button>
-          <button type="button" class="cook-tag-btn" data-filter="#mayephoaqua" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#mayephoaqua</button>
-          <button type="button" class="cook-tag-btn" data-filter="#detox" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#detox</button>
-          <button type="button" class="cook-tag-btn" data-filter="#songkhoe" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#songkhoe</button>
-          <button type="button" class="cook-tag-btn" data-filter="#monnuong" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#monnuong</button>
-          <button type="button" class="cook-tag-btn" data-filter="#lonuong" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#lonuong</button>
-          <button type="button" class="cook-tag-btn" data-filter="#bepnuongdien" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#bepnuongdien</button>
-          <button type="button" class="cook-tag-btn" data-filter="#tiecnuongtainha" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#tiecnuongtainha</button>
-          <button type="button" class="cook-tag-btn" data-filter="#sochonguyenlieu" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#sochonguyenlieu</button>
-          <button type="button" class="cook-tag-btn" data-filter="#daobep" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#daobep</button>
-          <button type="button" class="cook-tag-btn" data-filter="#kynangnhabep" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#kynangnhabep</button>
-          <button type="button" class="cook-tag-btn" data-filter="#phacaphe" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#phacaphe</button>
-          <button type="button" class="cook-tag-btn" data-filter="#mayxaycaphe" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#mayxaycaphe</button>
-          <button type="button" class="cook-tag-btn" data-filter="#caphetainha" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#caphetainha</button>
-          <button type="button" class="cook-tag-btn" data-filter="#morningcoffee" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#morningcoffee</button>
-          <button type="button" class="cook-tag-btn" data-filter="#baoquanthucpham" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#baoquanthucpham</button>
-          <button type="button" class="cook-tag-btn" data-filter="#tulanh" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#tulanh</button>
-          <button type="button" class="cook-tag-btn" data-filter="#mealprep" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#mealprep</button>
-          <button type="button" class="cook-tag-btn" data-filter="#bepgiadinh" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#bepgiadinh</button>
-          <button type="button" class="cook-tag-btn" data-filter="#laumini" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#laumini</button>
-          <button type="button" class="cook-tag-btn" data-filter="#noicomdienmini" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#noicomdienmini</button>
-          <button type="button" class="cook-tag-btn" data-filter="#nauanngon" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#nauanngon</button>
-          <button type="button" class="cook-tag-btn" data-filter="#nuocsachnauan" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#nuocsachnauan</button>
-          <button type="button" class="cook-tag-btn" data-filter="#maylocnuoc" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#maylocnuoc</button>
-          <button type="button" class="cook-tag-btn" data-filter="#phatra" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#phatra</button>
-          <button type="button" class="cook-tag-btn" data-filter="#bbqtainha" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#bbqtainha</button>
-          <button type="button" class="cook-tag-btn" data-filter="#thitnuong" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#thitnuong</button>
-          <button type="button" class="cook-tag-btn" data-filter="#cuoituananngon" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#cuoituananngon</button>
-          <button type="button" class="cook-tag-btn" data-filter="#naunhanh" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#naunhanh</button>
-          <button type="button" class="cook-tag-btn" data-filter="#beptudoi" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#beptudoi</button>
-          <button type="button" class="cook-tag-btn" data-filter="#tietkiemthoigian" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#tietkiemthoigian</button>
-          <button type="button" class="cook-tag-btn" data-filter="#comvanphong" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#comvanphong</button>
-          <button type="button" class="cook-tag-btn" data-filter="#binhgiunhiet" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#binhgiunhiet</button>
-          <button type="button" class="cook-tag-btn" data-filter="#dangoai" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#dangoai</button>
-          <button type="button" class="cook-tag-btn" data-filter="#meohaymoingay" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#meohaymoingay</button>
-          <button type="button" class="cook-tag-btn" data-filter="#vesinhnhabep" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#vesinhnhabep</button>
-          <button type="button" class="cook-tag-btn" data-filter="#khumuibep" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#khumuibep</button>
-          <button type="button" class="cook-tag-btn" data-filter="#nhabepgon" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#nhabepgon</button>
-          <button type="button" class="cook-tag-btn" data-filter="#thucdon7ngay" style="padding:7px 13px;border-radius:999px;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;font-weight:600;font-size:0.86rem;cursor:pointer;">#thucdon7ngay</button>
+      <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;margin-bottom:24px;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <strong style="color:#0f172a;font-size:1rem;">Tìm nhanh theo tên món ăn hoặc từ khóa:</strong>
+          <input type="text" id="cookSearchInput" placeholder="Gõ tên món ăn hoặc từ khóa (vd: kho cá, sữa hạt, gà chiên...)" style="padding:9px 14px;border:1px solid #cbd5e1;border-radius:10px;min-width:270px;flex:1;max-width:420px;font-size:0.93rem;">
         </div>
       </div>
 
       <div class="grid" id="cookArticlesGrid">
-        <div class="card cook-card" data-tags="#meonauan #noichienkhongdau #gachien #nauanngonmoingay #monngonmoingay">
-          <div class="cook-card-body">
-            <img src="noi-chien-khong-dau-aux-nhiet-kep.jpg" alt="Bí Quyết Chiên Gà Giòn Rụm Bên Ngoài, Mềm Mọng Bên Trong Bằng Nồi Chiên Không Dầu" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="noi-chien-khong-dau-aux-nhiet-kep.jpg" alt="Bí Quyết Chiên Gà Giòn Rụm Bên Ngoài, Mềm Mọng Bên Trong Bằng Nồi Chiên Không Dầu">
             <div class="tag">Mẹo chiên nướng</div>
-            <h3><a href="bai-73-bi-quyet-chien-ga-gion-rum-ben-ngoai-mem-mong-ben-trong-bang-noi-chien-khong-dau.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Chiên Gà Giòn Rụm Bên Ngoài, Mềm Mọng Bên Trong Bằng Nồi Chiên Không Dầu</a></h3>
-            <p>Hướng dẫn chi tiết cách ướp, canh nhiệt độ 2 lần và chọn dung tích nồi chiên không dầu để da gà giòn tan mà thịt bên trong không bị khô.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#noichienkhongdau</span> <span>#gachien</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-73-bi-quyet-chien-ga-gion-rum-ben-ngoai-mem-mong-ben-trong-bang-noi-chien-khong-dau.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Chiên Gà Giòn Rụm Bên Ngoài, Mềm Mọng Bên Trong Bằng Nồi Chiên Không Dầu</a></h3>
+            <p style="margin:0 0 10px;">Hướng dẫn chi tiết cách ướp, canh nhiệt độ 2 lần và chọn dung tích nồi chiên không dầu để da gà giòn tan mà thịt bên trong không bị khô.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#noichienkhongdau</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#gachien</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-73-bi-quyet-chien-ga-gion-rum-ben-ngoai-mem-mong-ben-trong-bang-noi-chien-khong-dau.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.shopee.vn/1Lhpgbx4up" rel="nofollow sponsored" target="_blank">Gợi ý: Review Nồi Chiên Không Dầu AUX Nhiệt Kép (Shopee) →</a>
+            <a href="https://s.shopee.vn/1Lhpgbx4up" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Nồi Chiên Không Dầu AUX Nhi... (Shopee) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #naucomngon #noicomdien #comgiadinh #bepnha">
-          <div class="cook-card-body">
-            <img src="noi-com-dien-supor-titanium-ih-4l.jpg" alt="Cách Nấu Cơm Dẻo Thơm, Hạt Căng Bóng Không Bị Nhão Hay Khê Đáy Nồi" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="noi-com-dien-supor-titanium-ih-4l.jpg" alt="Cách Nấu Cơm Dẻo Thơm, Hạt Căng Bóng Không Bị Nhão Hay Khê Đáy Nồi">
             <div class="tag">Mẹo nấu cơm</div>
-            <h3><a href="bai-74-cach-nau-com-deo-thom-khong-bi-nhao-hay-khe-noi.html" style="color:#0f172a;text-decoration:none;">Cách Nấu Cơm Dẻo Thơm, Hạt Căng Bóng Không Bị Nhão Hay Khê Đáy Nồi</a></h3>
-            <p>Chia sẻ tỷ lệ đong nước chuẩn theo từng loại gạo, mẹo ngâm gạo 15 phút và cách tận dụng công nghệ nấu cao tần IH để hạt cơm chín đều từ lõi.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#naucomngon</span> <span>#noicomdien</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-74-cach-nau-com-deo-thom-khong-bi-nhao-hay-khe-noi.html" style="color:#0f172a;text-decoration:none;">Cách Nấu Cơm Dẻo Thơm, Hạt Căng Bóng Không Bị Nhão Hay Khê Đáy Nồi</a></h3>
+            <p style="margin:0 0 10px;">Chia sẻ tỷ lệ đong nước chuẩn theo từng loại gạo, mẹo ngâm gạo 15 phút và cách tận dụng công nghệ nấu cao tần IH để hạt cơm chín đều từ lõi.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#naucomngon</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#noicomdien</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-74-cach-nau-com-deo-thom-khong-bi-nhao-hay-khe-noi.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.Z1EMTw?t=p-iEktTJv-s24O3YSY" rel="nofollow sponsored" target="_blank">Gợi ý: Review Nồi Cơm Điện Titanium IH (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.Z1EMTw?t=p-iEktTJv-s24O3YSY" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Nồi Cơm Điện Titanium Nguyê... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #hamxuong #noiapsuat #nauanngonmoingay #monham">
-          <div class="cook-card-body">
-            <img src="noi-ap-suat-elmich-pce-8792.jpg" alt="Mẹo Hầm Xương, Nấu Cháo Nhanh Nhừ Mà Nước Dùng Vẫn Trong Veo Bằng Nồi Áp Suất" loading="lazy">
-            <div class="tag">Mẹo hầm &amp; kho</div>
-            <h3><a href="bai-75-meo-ham-xuong-nau-chao-nhanh-nhu-giu-tron-vi-ngot-bang-noi-ap-suat.html" style="color:#0f172a;text-decoration:none;">Mẹo Hầm Xương, Nấu Cháo Nhanh Nhừ Mà Nước Dùng Vẫn Trong Veo Bằng Nồi Áp Suất</a></h3>
-            <p>Cách chần xương sơ bộ, kiểm soát áp suất và xả van an toàn để ninh xương, nấu cháo hoặc hầm đậu chỉ trong 15–20 phút mà tiết kiệm gas điện.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#hamxuong</span> <span>#noiapsuat</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="noi-ap-suat-elmich-pce-8792.jpg" alt="Mẹo Hầm Xương, Nấu Cháo Nhanh Nhừ Mà Nước Dùng Vẫn Trong Veo Bằng Nồi Áp Suất">
+            <div class="tag">Mẹo hầm & kho</div>
+            <h3 style="margin:8px 0;"><a href="bai-75-meo-ham-xuong-nau-chao-nhanh-nhu-giu-tron-vi-ngot-bang-noi-ap-suat.html" style="color:#0f172a;text-decoration:none;">Mẹo Hầm Xương, Nấu Cháo Nhanh Nhừ Mà Nước Dùng Vẫn Trong Veo Bằng Nồi Áp Suất</a></h3>
+            <p style="margin:0 0 10px;">Cách chần xương sơ bộ, kiểm soát áp suất và xả van an toàn để ninh xương, nấu cháo hoặc hầm đậu chỉ trong 15–20 phút mà tiết kiệm gas điện.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#hamxuong</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#noiapsuat</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-75-meo-ham-xuong-nau-chao-nhanh-nhu-giu-tron-vi-ngot-bang-noi-ap-suat.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.shopee.vn/5fqmKpzaJU" rel="nofollow sponsored" target="_blank">Gợi ý: Nồi áp suất cơ Elmich 5L PCE-8792 (Shopee) →</a>
+            <a href="https://s.shopee.vn/5fqmKpzaJU" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Nồi áp suất cơ Elmich 5L PCE-8792... (Shopee) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #khoca #thitkhotau #noikhocham #comnha">
-          <div class="cook-card-body">
-            <img src="noi-kho-ham-duong-sinh-unie-usc888.jpg" alt="Bí Quyết Kho Cá, Kho Thịt Đậm Đà, Lên Màu Cánh Gián Đẹp Mắt Mà Không Bị Tanh" loading="lazy">
-            <div class="tag">Mẹo hầm &amp; kho</div>
-            <h3><a href="bai-76-bi-quyet-kho-ca-kho-thit-dam-da-len-mau-canh-gian-khong-tanh.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Kho Cá, Kho Thịt Đậm Đà, Lên Màu Cánh Gián Đẹp Mắt Mà Không Bị Tanh</a></h3>
-            <p>Hướng dẫn thắng nước màu không đắng, khử tanh cá bằng nước vo gạo và canh lửa liu riu hoặc dùng nồi kho chậm dưỡng sinh giúp món kho chắc thịt, thấm vị.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#khoca</span> <span>#thitkhotau</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="noi-kho-ham-duong-sinh-unie-usc888.jpg" alt="Bí Quyết Kho Cá, Kho Thịt Đậm Đà, Lên Màu Cánh Gián Đẹp Mắt Mà Không Bị Tanh">
+            <div class="tag">Mẹo hầm & kho</div>
+            <h3 style="margin:8px 0;"><a href="bai-76-bi-quyet-kho-ca-kho-thit-dam-da-len-mau-canh-gian-khong-tanh.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Kho Cá, Kho Thịt Đậm Đà, Lên Màu Cánh Gián Đẹp Mắt Mà Không Bị Tanh</a></h3>
+            <p style="margin:0 0 10px;">Hướng dẫn thắng nước màu không đắng, khử tanh cá bằng nước vo gạo và canh lửa liu riu hoặc dùng nồi kho chậm dưỡng sinh giúp món kho chắc thịt, thấm vị.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#khoca</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#thitkhotau</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-76-bi-quyet-kho-ca-kho-thit-dam-da-len-mau-canh-gian-khong-tanh.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.shopee.vn/5qAF57" rel="nofollow sponsored" target="_blank">Gợi ý: Review Nồi Kho Hầm Dưỡng Sinh 5in1 (Shopee) →</a>
+            <a href="https://s.shopee.vn/5qAF57" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Nồi Kho Hầm Dưỡng Sinh 5in1... (Shopee) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #xaorau #beptu #bepga #nauanngonmoingay">
-          <div class="cook-card-body">
-            <img src="bep-tu-doi-elmich-ice-8852.jpg" alt="Cách Xào Rau Xanh Mướt, Giòn Ngọt Như Nhà Hàng Trên Bếp Từ Và Bếp Ga" loading="lazy">
-            <div class="tag">Mẹo xào &amp; áp chảo</div>
-            <h3><a href="bai-77-cach-xao-rau-xanh-muot-gion-ngot-nhu-nha-hang-tren-bep-tu-va-bep-ga.html" style="color:#0f172a;text-decoration:none;">Cách Xào Rau Xanh Mướt, Giòn Ngọt Như Nhà Hàng Trên Bếp Từ Và Bếp Ga</a></h3>
-            <p>Mẹo chần rau nước sôi pha muối dầu, làm nóng chảo đúng độ và xào lửa lớn nhanh tay để rau giữ trọn màu xanh diệp lục và độ giòn tự nhiên.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#xaorau</span> <span>#beptu</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="bep-tu-doi-elmich-ice-8852.jpg" alt="Cách Xào Rau Xanh Mướt, Giòn Ngọt Như Nhà Hàng Trên Bếp Từ Và Bếp Ga">
+            <div class="tag">Mẹo xào & áp chảo</div>
+            <h3 style="margin:8px 0;"><a href="bai-77-cach-xao-rau-xanh-muot-gion-ngot-nhu-nha-hang-tren-bep-tu-va-bep-ga.html" style="color:#0f172a;text-decoration:none;">Cách Xào Rau Xanh Mướt, Giòn Ngọt Như Nhà Hàng Trên Bếp Từ Và Bếp Ga</a></h3>
+            <p style="margin:0 0 10px;">Mẹo chần rau nước sôi pha muối dầu, làm nóng chảo đúng độ và xào lửa lớn nhanh tay để rau giữ trọn màu xanh diệp lục và độ giòn tự nhiên.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#xaorau</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#beptu</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-77-cach-xao-rau-xanh-muot-gion-ngot-nhu-nha-hang-tren-bep-tu-va-bep-ga.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.shopee.vn/9AQh4AkjvI" rel="nofollow sponsored" target="_blank">Gợi ý: Review Bếp Từ Đôi Elmich ICE-8852 (Shopee) →</a>
+            <a href="https://s.shopee.vn/9AQh4AkjvI" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Bếp Từ Đôi Elmich ICE-8852:... (Shopee) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #ranca #chaochongdinh #apchao #meonhabep">
-          <div class="cook-card-body">
-            <img src="bo-chao-redchef-9-mon.jpg" alt="Mẹo Rán Cá, Áp Chảo Không Dính, Không Bắn Dầu Và Giữ Nguyên Lớp Da Vàng Giòn" loading="lazy">
-            <div class="tag">Mẹo xào &amp; áp chảo</div>
-            <h3><a href="bai-78-meo-ran-ca-ap-chao-khong-dinh-khong-ban-dau-giu-nguyen-da.html" style="color:#0f172a;text-decoration:none;">Mẹo Rán Cá, Áp Chảo Không Dính, Không Bắn Dầu Và Giữ Nguyên Lớp Da Vàng Giòn</a></h3>
-            <p>Hướng dẫn làm khô bề mặt thực phẩm, chọn chảo chống dính đáy từ phẳng và căn mức nhiệt vừa phải để rán cá, đậu hũ hay ốp la không bị sát chảo.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#ranca</span> <span>#chaochongdinh</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="bo-chao-redchef-9-mon.jpg" alt="Mẹo Rán Cá, Áp Chảo Không Dính, Không Bắn Dầu Và Giữ Nguyên Lớp Da Vàng Giòn">
+            <div class="tag">Mẹo xào & áp chảo</div>
+            <h3 style="margin:8px 0;"><a href="bai-78-meo-ran-ca-ap-chao-khong-dinh-khong-ban-dau-giu-nguyen-da.html" style="color:#0f172a;text-decoration:none;">Mẹo Rán Cá, Áp Chảo Không Dính, Không Bắn Dầu Và Giữ Nguyên Lớp Da Vàng Giòn</a></h3>
+            <p style="margin:0 0 10px;">Hướng dẫn làm khô bề mặt thực phẩm, chọn chảo chống dính đáy từ phẳng và căn mức nhiệt vừa phải để rán cá, đậu hũ hay ốp la không bị sát chảo.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#ranca</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#chaochongdinh</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-78-meo-ran-ca-ap-chao-khong-dinh-khong-ban-dau-giu-nguyen-da.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.ZY9Hcj?t=p-i3ZYNO6-sHGElco" rel="nofollow sponsored" target="_blank">Gợi ý: Bộ 9 nồi chảo chống dính Redchef (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.ZY9Hcj?t=p-i3ZYNO6-sHGElco" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Bộ 9 nồi chảo chống dính Redchef t... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #monhap #noihapdien #eatclean #nauanngonmoingay">
-          <div class="cook-card-body">
-            <img src="noi-hap-3-tang-unie-ue560.jpg" alt="Cách Hấp Hải Sản, Bánh Bao, Rau Củ Giữ Trọn Vị Ngọt Tự Nhiên Bằng Nồi Hấp 3 Tầng" loading="lazy">
-            <div class="tag">Mẹo hấp &amp; ăn lành mạnh</div>
-            <h3><a href="bai-79-cach-hap-hai-san-banh-bao-rau-cu-giu-tron-vi-ngot-bang-noi-hap-3-tang.html" style="color:#0f172a;text-decoration:none;">Cách Hấp Hải Sản, Bánh Bao, Rau Củ Giữ Trọn Vị Ngọt Tự Nhiên Bằng Nồi Hấp 3 Tầng</a></h3>
-            <p>Bí quyết sắp xếp thực phẩm theo tầng hấp, căn thời gian chuẩn cho từng loại nguyên liệu và cách ngăn nước ngưng tụ nhỏ ngược làm nhão bánh.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#monhap</span> <span>#noihapdien</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="noi-hap-3-tang-unie-ue560.jpg" alt="Cách Hấp Hải Sản, Bánh Bao, Rau Củ Giữ Trọn Vị Ngọt Tự Nhiên Bằng Nồi Hấp 3 Tầng">
+            <div class="tag">Mẹo hấp & ăn lành mạnh</div>
+            <h3 style="margin:8px 0;"><a href="bai-79-cach-hap-hai-san-banh-bao-rau-cu-giu-tron-vi-ngot-bang-noi-hap-3-tang.html" style="color:#0f172a;text-decoration:none;">Cách Hấp Hải Sản, Bánh Bao, Rau Củ Giữ Trọn Vị Ngọt Tự Nhiên Bằng Nồi Hấp 3 Tầng</a></h3>
+            <p style="margin:0 0 10px;">Bí quyết sắp xếp thực phẩm theo tầng hấp, căn thời gian chuẩn cho từng loại nguyên liệu và cách ngăn nước ngưng tụ nhỏ ngược làm nhão bánh.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#monhap</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#noihapdien</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-79-cach-hap-hai-san-banh-bao-rau-cu-giu-tron-vi-ngot-bang-noi-hap-3-tang.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.shopee.vn/907GpcJvd0" rel="nofollow sponsored" target="_blank">Gợi ý: Review Nồi Hấp 3 Tầng UNIE UE560 (Shopee) →</a>
+            <a href="https://s.shopee.vn/907GpcJvd0" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Nồi Hấp 3 Tầng UNIE UE560: ... (Shopee) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #suahat #mayxaynausuahat #healthy #nauanngonmoingay">
-          <div class="cook-card-body">
-            <img src="may-xay-nau-kangaroo-kgnm135b01.jpg" alt="Mẹo Làm Sữa Hạt Sánh Mịn, Thơm Béo Không Tách Nước, Không Khê Đáy Tại Nhà" loading="lazy">
-            <div class="tag">Đồ uống &amp; sữa hạt</div>
-            <h3><a href="bai-80-meo-lam-sua-hat-sanh-min-khong-tach-nuoc-khong-khe-day-tai-nha.html" style="color:#0f172a;text-decoration:none;">Mẹo Làm Sữa Hạt Sánh Mịn, Thơm Béo Không Tách Nước, Không Khê Đáy Tại Nhà</a></h3>
-            <p>Hướng dẫn tỷ lệ hạt và nước chuẩn, cách phân loại hạt cần ngâm và hạt nấu trực tiếp cùng bí quyết vệ sinh cối máy xay nấu đa năng siêu nhanh.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#suahat</span> <span>#mayxaynausuahat</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="may-xay-nau-kangaroo-kgnm135b01.jpg" alt="Mẹo Làm Sữa Hạt Sánh Mịn, Thơm Béo Không Tách Nước, Không Khê Đáy Tại Nhà">
+            <div class="tag">Đồ uống & sữa hạt</div>
+            <h3 style="margin:8px 0;"><a href="bai-80-meo-lam-sua-hat-sanh-min-khong-tach-nuoc-khong-khe-day-tai-nha.html" style="color:#0f172a;text-decoration:none;">Mẹo Làm Sữa Hạt Sánh Mịn, Thơm Béo Không Tách Nước, Không Khê Đáy Tại Nhà</a></h3>
+            <p style="margin:0 0 10px;">Hướng dẫn tỷ lệ hạt và nước chuẩn, cách phân loại hạt cần ngâm và hạt nấu trực tiếp cùng bí quyết vệ sinh cối máy xay nấu đa năng siêu nhanh.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#suahat</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#mayxaynausuahat</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-80-meo-lam-sua-hat-sanh-min-khong-tach-nuoc-khong-khe-day-tai-nha.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.ZYarvB?t=p-i3AuxFm-sFLSzkF" rel="nofollow sponsored" target="_blank">Gợi ý: Máy xay nấu đa năng Kangaroo 1.35L (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.ZYarvB?t=p-i3AuxFm-sFLSzkF" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Máy xay nấu đa năng Kangaroo 1.35 ... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #nuocep #mayephoaqua #detox #songkhoe">
-          <div class="cook-card-body">
-            <img src="may-ep-bosch-mes25a0.jpg" alt="Cách Ép Nước Trái Cây, Rau Củ Nhiều Nước, Ít Bọt Và Không Bị Thâm Đen" loading="lazy">
-            <div class="tag">Đồ uống &amp; sữa hạt</div>
-            <h3><a href="bai-81-cach-ep-nuoc-trai-cay-rau-cu-nhieu-nuoc-it-bot-khong-bi-tham-den.html" style="color:#0f172a;text-decoration:none;">Cách Ép Nước Trái Cây, Rau Củ Nhiều Nước, Ít Bọt Và Không Bị Thâm Đen</a></h3>
-            <p>Bí quyết sơ chế nguyên liệu nhiều xơ như cần tây, dứa, táo và cách kết hợp chanh tươi để ly nước ép giữ màu tươi sáng suốt cả buổi.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#nuocep</span> <span>#mayephoaqua</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="may-ep-bosch-mes25a0.jpg" alt="Cách Ép Nước Trái Cây, Rau Củ Nhiều Nước, Ít Bọt Và Không Bị Thâm Đen">
+            <div class="tag">Đồ uống & sữa hạt</div>
+            <h3 style="margin:8px 0;"><a href="bai-81-cach-ep-nuoc-trai-cay-rau-cu-nhieu-nuoc-it-bot-khong-bi-tham-den.html" style="color:#0f172a;text-decoration:none;">Cách Ép Nước Trái Cây, Rau Củ Nhiều Nước, Ít Bọt Và Không Bị Thâm Đen</a></h3>
+            <p style="margin:0 0 10px;">Bí quyết sơ chế nguyên liệu nhiều xơ như cần tây, dứa, táo và cách kết hợp chanh tươi để ly nước ép giữ màu tươi sáng suốt cả buổi.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#nuocep</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#mayephoaqua</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-81-cach-ep-nuoc-trai-cay-rau-cu-nhieu-nuoc-it-bot-khong-bi-tham-den.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.Z14DFc?t=p-i3VqecO-sGpswq2" rel="nofollow sponsored" target="_blank">Gợi ý: Máy Ép Trái Cây Bosch VitaJuice 2 (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.Z14DFc?t=p-i3VqecO-sGpswq2" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Máy Ép Trái Cây Ly Tâm VitaJuice 2... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #monnuong #lonuong #bepnuongdien #tiecnuongtainha">
-          <div class="cook-card-body">
-            <img src="lo-nuong-dien-da-nang-aux.jpg" alt="Bí Quyết Nướng Thịt, Hải Sản Bằng Lò Nướng Và Bếp Nướng Điện Thơm Mềm Không Bị Khô" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="lo-nuong-dien-da-nang-aux.jpg" alt="Bí Quyết Nướng Thịt, Hải Sản Bằng Lò Nướng Và Bếp Nướng Điện Thơm Mềm Không Bị Khô">
             <div class="tag">Mẹo chiên nướng</div>
-            <h3><a href="bai-82-bi-quyet-nuong-thit-hai-san-bang-lo-nuong-va-bep-nuong-dien-khong-kho.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Nướng Thịt, Hải Sản Bằng Lò Nướng Và Bếp Nướng Điện Thơm Mềm Không Bị Khô</a></h3>
-            <p>Cách pha sốt ướp có mật ong và dầu hào đúng tỷ lệ, làm nóng lò trước 10 phút và kiểm soát khay hứng mỡ để tiệc nướng tại nhà ít khói, đậm vị.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#monnuong</span> <span>#lonuong</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-82-bi-quyet-nuong-thit-hai-san-bang-lo-nuong-va-bep-nuong-dien-khong-kho.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Nướng Thịt, Hải Sản Bằng Lò Nướng Và Bếp Nướng Điện Thơm Mềm Không Bị Khô</a></h3>
+            <p style="margin:0 0 10px;">Cách pha sốt ướp có mật ong và dầu hào đúng tỷ lệ, làm nóng lò trước 10 phút và kiểm soát khay hứng mỡ để tiệc nướng tại nhà ít khói, đậm vị.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#monnuong</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#lonuong</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-82-bi-quyet-nuong-thit-hai-san-bang-lo-nuong-va-bep-nuong-dien-khong-kho.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.shopee.vn/3VmKGKGnlQ" rel="nofollow sponsored" target="_blank">Gợi ý: Review Lò Nướng Điện Đa Năng AUX (Shopee) →</a>
+            <a href="https://s.shopee.vn/3VmKGKGnlQ" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Lò Nướng Điện Đa Năng AUX 3... (Shopee) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #sochonguyenlieu #daobep #kynangnhabep #bepnha">
-          <div class="cook-card-body">
-            <img src="bo-dao-redchef-6-mon.jpg" alt="Cách Thái Thịt, Cá, Rau Củ Đều Đẹp Không Nát Và Giữ Dao Bếp Luôn Sắc Bén" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="bo-dao-redchef-6-mon.jpg" alt="Cách Thái Thịt, Cá, Rau Củ Đều Đẹp Không Nát Và Giữ Dao Bếp Luôn Sắc Bén">
             <div class="tag">Kỹ năng sơ chế</div>
-            <h3><a href="bai-83-cach-thai-thit-ca-rau-cu-deu-dep-khong-nat-va-giu-dao-bep-luon-sac-ben.html" style="color:#0f172a;text-decoration:none;">Cách Thái Thịt, Cá, Rau Củ Đều Đẹp Không Nát Và Giữ Dao Bếp Luôn Sắc Bén</a></h3>
-            <p>Hướng dẫn chọn đúng từng loại dao theo chức năng (dao thái, dao gọt, kéo cắt gà), mẹo làm se thịt trong ngăn đông 20 phút và cách mài bảo quản dao.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#sochonguyenlieu</span> <span>#daobep</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-83-cach-thai-thit-ca-rau-cu-deu-dep-khong-nat-va-giu-dao-bep-luon-sac-ben.html" style="color:#0f172a;text-decoration:none;">Cách Thái Thịt, Cá, Rau Củ Đều Đẹp Không Nát Và Giữ Dao Bếp Luôn Sắc Bén</a></h3>
+            <p style="margin:0 0 10px;">Hướng dẫn chọn đúng từng loại dao theo chức năng (dao thái, dao gọt, kéo cắt gà), mẹo làm se thịt trong ngăn đông 20 phút và cách mài bảo quản dao.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#sochonguyenlieu</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#daobep</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-83-cach-thai-thit-ca-rau-cu-deu-dep-khong-nat-va-giu-dao-bep-luon-sac-ben.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.Z14xo1?t=p-i3ZZ4Eu-sHeuuCf" rel="nofollow sponsored" target="_blank">Gợi ý: Bộ dao kháng khuẩn Redchef 6 món (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.Z14xo1?t=p-i3ZZ4Eu-sHeuuCf" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Redchef Bộ dao kháng khuẩn gia đìn... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #phacaphe #mayxaycaphe #caphetainha #morningcoffee">
-          <div class="cook-card-body">
-            <img src="may-xay-ca-phe-wancle.jpg" alt="Mẹo Pha Cà Phê Tại Nhà Thơm Đậm Chuẩn Gu Quán Với Máy Xay Cà Phê Chỉnh Độ Mịn" loading="lazy">
-            <div class="tag">Đồ uống &amp; sữa hạt</div>
-            <h3><a href="bai-84-meo-pha-ca-phe-tai-nha-thom-dam-chuan-gu-quan-voi-may-xay-ca-phe.html" style="color:#0f172a;text-decoration:none;">Mẹo Pha Cà Phê Tại Nhà Thơm Đậm Chuẩn Gu Quán Với Máy Xay Cà Phê Chỉnh Độ Mịn</a></h3>
-            <p>Cách chọn độ mịn bột cà phê phù hợp cho pha phin, pour-over hay espresso và kiểm soát nhiệt độ nước 92–95°C để chiết xuất trọn hương thơm.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#phacaphe</span> <span>#mayxaycaphe</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="may-xay-ca-phe-wancle.jpg" alt="Mẹo Pha Cà Phê Tại Nhà Thơm Đậm Chuẩn Gu Quán Với Máy Xay Cà Phê Chỉnh Độ Mịn">
+            <div class="tag">Đồ uống & sữa hạt</div>
+            <h3 style="margin:8px 0;"><a href="bai-84-meo-pha-ca-phe-tai-nha-thom-dam-chuan-gu-quan-voi-may-xay-ca-phe.html" style="color:#0f172a;text-decoration:none;">Mẹo Pha Cà Phê Tại Nhà Thơm Đậm Chuẩn Gu Quán Với Máy Xay Cà Phê Chỉnh Độ Mịn</a></h3>
+            <p style="margin:0 0 10px;">Cách chọn độ mịn bột cà phê phù hợp cho pha phin, pour-over hay espresso và kiểm soát nhiệt độ nước 92–95°C để chiết xuất trọn hương thơm.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#phacaphe</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#mayxaycaphe</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-84-meo-pha-ca-phe-tai-nha-thom-dam-chuan-gu-quan-voi-may-xay-ca-phe.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.ZYkozT?t=p-iEgCwdr-s24060tN" rel="nofollow sponsored" target="_blank">Gợi ý: Máy xay cà phê điện Wancle 28 mức (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.ZYkozT?t=p-iEgCwdr-s24060tN" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Máy xay cà phê điện Wancle 28 mức ... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #baoquanthucpham #tulanh #mealprep #bepgiadinh">
-          <div class="cook-card-body">
-            <img src="tu-lanh-toshiba-194l.jpg" alt="Bí Quyết Sơ Chế Và Bảo Quản Thực Phẩm Cả Tuần Trong Tủ Lạnh Vẫn Tươi Ngon Như Mới" loading="lazy">
-            <div class="tag">Bảo quản &amp; chuẩn bị</div>
-            <h3><a href="bai-85-bi-quyet-so-che-bao-quan-thuc-pham-tuan-trong-tu-lanh-luon-tuoi-ngon.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Sơ Chế Và Bảo Quản Thực Phẩm Cả Tuần Trong Tủ Lạnh Vẫn Tươi Ngon Như Mới</a></h3>
-            <p>Cách phân chia khẩu phần thịt cá theo từng bữa, bọc rau xanh bằng khăn giấy hút ẩm và cài đặt nhiệt độ ngăn mát, ngăn đông mềm hợp lý.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#baoquanthucpham</span> <span>#tulanh</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="tu-lanh-toshiba-194l.jpg" alt="Bí Quyết Sơ Chế Và Bảo Quản Thực Phẩm Cả Tuần Trong Tủ Lạnh Vẫn Tươi Ngon Như Mới">
+            <div class="tag">Bảo quản & chuẩn bị</div>
+            <h3 style="margin:8px 0;"><a href="bai-85-bi-quyet-so-che-bao-quan-thuc-pham-tuan-trong-tu-lanh-luon-tuoi-ngon.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Sơ Chế Và Bảo Quản Thực Phẩm Cả Tuần Trong Tủ Lạnh Vẫn Tươi Ngon Như Mới</a></h3>
+            <p style="margin:0 0 10px;">Cách phân chia khẩu phần thịt cá theo từng bữa, bọc rau xanh bằng khăn giấy hút ẩm và cài đặt nhiệt độ ngăn mát, ngăn đông mềm hợp lý.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#baoquanthucpham</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#tulanh</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-85-bi-quyet-so-che-bao-quan-thuc-pham-tuan-trong-tu-lanh-luon-tuoi-ngon.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.Z1ERQc?t=p-iEYrlya-s23HQCPF" rel="nofollow sponsored" target="_blank">Gợi ý: Tủ lạnh Toshiba Inverter 194L (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.Z1ERQc?t=p-iEYrlya-s23HQCPF" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Tủ lạnh Toshiba Inverter 194 lít G... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #laumini #noicomdienmini #monngonmoingay #nauanngon">
-          <div class="cook-card-body">
-            <img src="noi-com-dien-mini-da-nang-hap-lau.jpg" alt="Cách Nấu Lẩu Mini Nhanh Gọn Cho 2–3 Người Tại Nhà Hoặc Văn Phòng Với Nồi Đa Năng" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="noi-com-dien-mini-da-nang-hap-lau.jpg" alt="Cách Nấu Lẩu Mini Nhanh Gọn Cho 2–3 Người Tại Nhà Hoặc Văn Phòng Với Nồi Đa Năng">
             <div class="tag">Món ngon nhanh gọn</div>
-            <h3><a href="bai-86-cach-nau-lau-mini-nhanh-gon-cho-2-3-nguoi-tai-nha-hoac-van-phong.html" style="color:#0f172a;text-decoration:none;">Cách Nấu Lẩu Mini Nhanh Gọn Cho 2–3 Người Tại Nhà Hoặc Văn Phòng Với Nồi Đa Năng</a></h3>
-            <p>Gợi ý 3 công thức nước dùng lẩu nhanh trong 15 phút (lẩu Thái chua cay, lẩu nấm thanh ngọt, lẩu kim chi) với nồi điện mini tiện lợi.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#laumini</span> <span>#noicomdienmini</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-86-cach-nau-lau-mini-nhanh-gon-cho-2-3-nguoi-tai-nha-hoac-van-phong.html" style="color:#0f172a;text-decoration:none;">Cách Nấu Lẩu Mini Nhanh Gọn Cho 2–3 Người Tại Nhà Hoặc Văn Phòng Với Nồi Đa Năng</a></h3>
+            <p style="margin:0 0 10px;">Gợi ý 3 công thức nước dùng lẩu nhanh trong 15 phút (lẩu Thái chua cay, lẩu nấm thanh ngọt, lẩu kim chi) với nồi điện mini tiện lợi.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#laumini</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#noicomdienmini</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-86-cach-nau-lau-mini-nhanh-gon-cho-2-3-nguoi-tai-nha-hoac-van-phong.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.Z1EMQp?t=p-iEh5nDj-s243X74D" rel="nofollow sponsored" target="_blank">Gợi ý: Nồi cơm điện mini đa năng nấu lẩu (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.Z1EMQp?t=p-iEh5nDj-s243X74D" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Nồi cơm điện mini đa năng n... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #nuocsachnauan #maylocnuoc #phatra #songkhoe">
-          <div class="cook-card-body">
-            <img src="may-loc-nuoc-ro-truliva-eco-600g.jpg" alt="Mẹo Nấu Nước Dùng, Pha Trà Ngon Hơn Nhờ Nguồn Nước Lọc Sạch Chuẩn Khoáng" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="may-loc-nuoc-ro-truliva-eco-600g.jpg" alt="Mẹo Nấu Nước Dùng, Pha Trà Ngon Hơn Nhờ Nguồn Nước Lọc Sạch Chuẩn Khoáng">
             <div class="tag">Bí quyết nền tảng</div>
-            <h3><a href="bai-87-meo-nau-nuoc-dung-pha-tra-ngon-hon-nho-nguon-nuoc-loc-sach-chuan-khoang.html" style="color:#0f172a;text-decoration:none;">Mẹo Nấu Nước Dùng, Pha Trà Ngon Hơn Nhờ Nguồn Nước Lọc Sạch Chuẩn Khoáng</a></h3>
-            <p>Vì sao nguồn nước quyết định độ trong của nước dùng phở, bún và hương vị trà? Cách sử dụng nước lọc RO tinh khiết và nước Hydrogen trong nấu nướng.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#nuocsachnauan</span> <span>#maylocnuoc</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-87-meo-nau-nuoc-dung-pha-tra-ngon-hon-nho-nguon-nuoc-loc-sach-chuan-khoang.html" style="color:#0f172a;text-decoration:none;">Mẹo Nấu Nước Dùng, Pha Trà Ngon Hơn Nhờ Nguồn Nước Lọc Sạch Chuẩn Khoáng</a></h3>
+            <p style="margin:0 0 10px;">Vì sao nguồn nước quyết định độ trong của nước dùng phở, bún và hương vị trà? Cách sử dụng nước lọc RO tinh khiết và nước Hydrogen trong nấu nướng.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#nuocsachnauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#maylocnuoc</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-87-meo-nau-nuoc-dung-pha-tra-ngon-hon-nho-nguon-nuoc-loc-sach-chuan-khoang.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.Z1wb32?t=p-iEezBzG-s23w3oMJ" rel="nofollow sponsored" target="_blank">Gợi ý: Máy lọc nước RO Truliva Eco 600G (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.Z1wb32?t=p-iEezBzG-s23w3oMJ" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Máy lọc nước RO uống trực t... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #bbqtainha #bepnuongdien #thitnuong #cuoituananngon">
-          <div class="cook-card-body">
-            <img src="bep-nuong-dien-bbq-1500w.jpg" alt="Cách Làm Đồ Nướng BBQ Chuẩn Vị Quán Cho Bữa Tiệc Cuối Tuần Tại Nhà" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="bep-nuong-dien-bbq-1500w.jpg" alt="Cách Làm Đồ Nướng BBQ Chuẩn Vị Quán Cho Bữa Tiệc Cuối Tuần Tại Nhà">
             <div class="tag">Mẹo chiên nướng</div>
-            <h3><a href="bai-88-cach-lam-do-nuong-bbq-chuan-vi-quan-cho-bua-tiec-cuoi-tuan-tai-nha.html" style="color:#0f172a;text-decoration:none;">Cách Làm Đồ Nướng BBQ Chuẩn Vị Quán Cho Bữa Tiệc Cuối Tuần Tại Nhà</a></h3>
-            <p>Công thức sốt ướp thịt nướng kiểu Hàn Quốc và BBQ truyền thống, cách thái độ dày miếng thịt 0,7cm và mẹo nướng trên bếp điện chống dính không khói.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#bbqtainha</span> <span>#bepnuongdien</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-88-cach-lam-do-nuong-bbq-chuan-vi-quan-cho-bua-tiec-cuoi-tuan-tai-nha.html" style="color:#0f172a;text-decoration:none;">Cách Làm Đồ Nướng BBQ Chuẩn Vị Quán Cho Bữa Tiệc Cuối Tuần Tại Nhà</a></h3>
+            <p style="margin:0 0 10px;">Công thức sốt ướp thịt nướng kiểu Hàn Quốc và BBQ truyền thống, cách thái độ dày miếng thịt 0,7cm và mẹo nướng trên bếp điện chống dính không khói.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#bbqtainha</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#bepnuongdien</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-88-cach-lam-do-nuong-bbq-chuan-vi-quan-cho-bua-tiec-cuoi-tuan-tai-nha.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.shopee.vn/70MCTbOhxQ" rel="nofollow sponsored" target="_blank">Gợi ý: Review Bếp Nướng Điện BBQ 1500W (Shopee) →</a>
+            <a href="https://s.shopee.vn/70MCTbOhxQ" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Bếp Nướng Điện BBQ 1500W: N... (Shopee) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #naunhanh #beptudoi #bepgiadinh #tietkiemthoigian">
-          <div class="cook-card-body">
-            <img src="bep-am-tu-doi-inverter-feuer-f688.jpg" alt="Mẹo Nấu Ăn Tiết Kiệm Một Nửa Thời Gian Cho Người Bận Rộn Với Bếp Từ Đôi Inverter" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="bep-am-tu-doi-inverter-feuer-f688.jpg" alt="Mẹo Nấu Ăn Tiết Kiệm Một Nửa Thời Gian Cho Người Bận Rộn Với Bếp Từ Đôi Inverter">
             <div class="tag">Mẹo nấu nhanh</div>
-            <h3><a href="bai-89-meo-nau-an-tiet-kiem-thoi-gian-cho-nguoi-ban-ron-voi-bep-tu-doi-inverter.html" style="color:#0f172a;text-decoration:none;">Mẹo Nấu Ăn Tiết Kiệm Một Nửa Thời Gian Cho Người Bận Rộn Với Bếp Từ Đôi Inverter</a></h3>
-            <p>Cách sắp xếp trình tự nấu 3 món trong 25 phút trên bếp từ hai vùng nấu, tận dụng tính năng hẹn giờ và giữ ấm để bữa tối luôn nóng sốt.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#naunhanh</span> <span>#beptudoi</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-89-meo-nau-an-tiet-kiem-thoi-gian-cho-nguoi-ban-ron-voi-bep-tu-doi-inverter.html" style="color:#0f172a;text-decoration:none;">Mẹo Nấu Ăn Tiết Kiệm Một Nửa Thời Gian Cho Người Bận Rộn Với Bếp Từ Đôi Inverter</a></h3>
+            <p style="margin:0 0 10px;">Cách sắp xếp trình tự nấu 3 món trong 25 phút trên bếp từ hai vùng nấu, tận dụng tính năng hẹn giờ và giữ ấm để bữa tối luôn nóng sốt.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#naunhanh</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#beptudoi</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-89-meo-nau-an-tiet-kiem-thoi-gian-cho-nguoi-ban-ron-voi-bep-tu-doi-inverter.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.Z1EMWL?t=p-i3Uj11G-sGgahS6" rel="nofollow sponsored" target="_blank">Gợi ý: Bếp âm từ đôi inverter FEUER F688 (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.Z1EMWL?t=p-i3Uj11G-sGgahS6" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Bếp âm từ đôi inverter FEUE... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #comvanphong #binhgiunhiet #dangoai #meohaymoingay">
-          <div class="cook-card-body">
-            <img src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bí Quyết Giữ Đồ Ăn Nóng Sốt Cả Ngày Khi Mang Cơm Văn Phòng Hoặc Đi Dã Ngoại" loading="lazy">
-            <div class="tag">Bảo quản &amp; chuẩn bị</div>
-            <h3><a href="bai-90-bi-quyet-giu-do-an-nong-sot-ca-ngay-khi-mang-com-van-phong-hoac-di-da-ngoai.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Giữ Đồ Ăn Nóng Sốt Cả Ngày Khi Mang Cơm Văn Phòng Hoặc Đi Dã Ngoại</a></h3>
-            <p>Mẹo tráng nước sôi làm nóng ruột bình trước khi cho canh, cháo hoặc cơm nóng vào bình giữ nhiệt inox 304 để giữ nhiệt tốt suốt 6–8 tiếng.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#comvanphong</span> <span>#binhgiunhiet</span></div>
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bí Quyết Giữ Đồ Ăn Nóng Sốt Cả Ngày Khi Mang Cơm Văn Phòng Hoặc Đi Dã Ngoại">
+            <div class="tag">Bảo quản & chuẩn bị</div>
+            <h3 style="margin:8px 0;"><a href="bai-90-bi-quyet-giu-do-an-nong-sot-ca-ngay-khi-mang-com-van-phong-hoac-di-da-ngoai.html" style="color:#0f172a;text-decoration:none;">Bí Quyết Giữ Đồ Ăn Nóng Sốt Cả Ngày Khi Mang Cơm Văn Phòng Hoặc Đi Dã Ngoại</a></h3>
+            <p style="margin:0 0 10px;">Mẹo tráng nước sôi làm nóng ruột bình trước khi cho canh, cháo hoặc cơm nóng vào bình giữ nhiệt inox 304 để giữ nhiệt tốt suốt 6–8 tiếng.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#comvanphong</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#binhgiunhiet</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-90-bi-quyet-giu-do-an-nong-sot-ca-ngay-khi-mang-com-van-phong-hoac-di-da-ngoai.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.Z14xDF?t=p-i2tx3Cl-sEBSEsI" rel="nofollow sponsored" target="_blank">Gợi ý: Bình giữ nhiệt inox 304 Elmich 1.9L (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.Z14xDF?t=p-i2tx3Cl-sEBSEsI" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Bình giữ nhiệt gia đình inox 304 E... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #vesinhnhabep #khumuibep #beptu #nhabepgon">
-          <div class="cook-card-body">
-            <img src="bep-tu-hong-ngoai-junger-sis-66.jpg" alt="Cách Khử Mùi Dầu Mỡ, Vệ Sinh Bếp Và Nồi Chảo Sạch Bóng Sau Khi Nấu Nướng" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="bep-tu-hong-ngoai-junger-sis-66.jpg" alt="Cách Khử Mùi Dầu Mỡ, Vệ Sinh Bếp Và Nồi Chảo Sạch Bóng Sau Khi Nấu Nướng">
             <div class="tag">Vệ sinh nhà bếp</div>
-            <h3><a href="bai-91-cach-khu-mui-dau-mo-ve-sinh-bep-va-noi-chao-sach-bong-sau-khi-nau.html" style="color:#0f172a;text-decoration:none;">Cách Khử Mùi Dầu Mỡ, Vệ Sinh Bếp Và Nồi Chảo Sạch Bóng Sau Khi Nấu Nướng</a></h3>
-            <p>Mẹo dùng baking soda, chanh tươi và giấm trắng làm sạch mặt kính bếp từ, khử mùi giỏ nồi chiên không dầu và giữ mặt bếp luôn khô thoáng.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#vesinhnhabep</span> <span>#khumuibep</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-91-cach-khu-mui-dau-mo-ve-sinh-bep-va-noi-chao-sach-bong-sau-khi-nau.html" style="color:#0f172a;text-decoration:none;">Cách Khử Mùi Dầu Mỡ, Vệ Sinh Bếp Và Nồi Chảo Sạch Bóng Sau Khi Nấu Nướng</a></h3>
+            <p style="margin:0 0 10px;">Mẹo dùng baking soda, chanh tươi và giấm trắng làm sạch mặt kính bếp từ, khử mùi giỏ nồi chiên không dầu và giữ mặt bếp luôn khô thoáng.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#vesinhnhabep</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#khumuibep</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-91-cach-khu-mui-dau-mo-ve-sinh-bep-va-noi-chao-sach-bong-sau-khi-nau.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.Z1wXlA?t=p-iEjhlbJ-s24JW7AF" rel="nofollow sponsored" target="_blank">Gợi ý: Bếp từ đôi hồng ngoại Junger SIS-66 (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.Z1wXlA?t=p-iEjhlbJ-s24JW7AF" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Review Bếp từ đôi hồng ngoại Junge... (Lazada) →</a>
           </div>
         </div>
-
-        <div class="card cook-card" data-tags="#meonauan #thucdon7ngay #comgiadinh #monngonmoingay #nauanngonmoingay">
-          <div class="cook-card-body">
-            <img src="noi-com-philips-hd3170.jpg" alt="Gợi Ý Thực Đơn 7 Ngày Cơm Gia Đình Đủ Chất, Dễ Nấu Với Bộ Thiết Bị Bếp Cơ Bản" loading="lazy">
+        <div class="card cook-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <img src="noi-com-philips-hd3170.jpg" alt="Gợi Ý Thực Đơn 7 Ngày Cơm Gia Đình Đủ Chất, Dễ Nấu Với Bộ Thiết Bị Bếp Cơ Bản">
             <div class="tag">Thực đơn mỗi ngày</div>
-            <h3><a href="bai-92-thuc-don-7-ngay-com-gia-dinh-du-chat-de-nau-voi-bo-thiet-bi-bep-co-ban.html" style="color:#0f172a;text-decoration:none;">Gợi Ý Thực Đơn 7 Ngày Cơm Gia Đình Đủ Chất, Dễ Nấu Với Bộ Thiết Bị Bếp Cơ Bản</a></h3>
-            <p>Lên thực đơn cân bằng đạm – xơ – tinh bột cho cả tuần kèm cách phân bổ món chiên, hấp, kho, canh hợp lý để nấu nhanh mà cả nhà đều thích.</p>
-            <div class="cook-hashtags"><span>#meonauan</span> <span>#thucdon7ngay</span> <span>#comgiadinh</span></div>
+            <h3 style="margin:8px 0;"><a href="bai-92-thuc-don-7-ngay-com-gia-dinh-du-chat-de-nau-voi-bo-thiet-bi-bep-co-ban.html" style="color:#0f172a;text-decoration:none;">Gợi Ý Thực Đơn 7 Ngày Cơm Gia Đình Đủ Chất, Dễ Nấu Với Bộ Thiết Bị Bếp Cơ Bản</a></h3>
+            <p style="margin:0 0 10px;">Lên thực đơn cân bằng đạm – xơ – tinh bột cho cả tuần kèm cách phân bổ món chiên, hấp, kho, canh hợp lý để nấu nhanh mà cả nhà đều thích.</p>
+            <div style="margin-bottom:10px;"><span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#meonauan</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#thucdon7ngay</span> <span style="font-size:0.8rem;color:#c2410c;font-weight:600;">#comgiadinh</span></div>
           </div>
-          <div class="cook-card-foot">
+          <div style="padding-top:8px;border-top:1px solid #f1f5f9;">
             <a class="more" href="bai-92-thuc-don-7-ngay-com-gia-dinh-du-chat-de-nau-voi-bo-thiet-bi-bep-co-ban.html">Đọc bí quyết →</a>
-            <a class="cook-suggest-link" href="https://s.lazada.vn/s.ZYarHf?t=p-i2eEz4h-sD4WgSg" rel="nofollow sponsored" target="_blank">Gợi ý: Nồi cơm điện tử mini Philips HD3170 (Lazada) →</a>
+            <a href="https://s.lazada.vn/s.ZYarHf?t=p-i2eEz4h-sD4WgSg" rel="nofollow sponsored" target="_blank" style="display:inline-block;margin-left:10px;font-size:0.84rem;color:#0f4c81;font-weight:600;text-decoration:underline;">Gợi ý: Nồi cơm điện tử mini Philips HD317... (Lazada) →</a>
           </div>
         </div>
       </div>
@@ -898,135 +1638,150 @@
       <div style="margin-top:34px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;">
         <h2 style="margin-top:0;color:#0f172a;">Thiết Bị Bếp Được Gợi Ý Nhiều Nhất Trong Các Công Thức</h2>
         <p style="color:#475569;margin-top:0;">Danh sách thiết bị bếp chính hãng giúp tối ưu nhiệt độ và rút ngắn thời gian đứng bếp mỗi ngày (liên kết tiếp thị liên kết):</p>
-        <div class="pgrid">
-          <div class="pcard">
-            <img src="noi-chien-khong-dau-aux-nhiet-kep.jpg" alt="Review Nồi Chiên Không Dầu AUX Nhiệt Kép &amp; Đối Lưu 3D: Nấu Đều, Cửa Kính Quan Sát &amp; Lưu Ý Dung Tích" loading="lazy">
-            <div class="pbody">
-              <h3>Review Nồi Chiên Không Dầu AUX Nhiệt Kép &amp; Đối Lưu 3D: Nấu Đều, Cửa Kính Quan Sát &amp; Lưu Ý Dung Tích</h3>
-              <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
-              <div class="pfoot">
-                <a class="btn-detail" href="san-pham-noi-chien-khong-dau-aux-nhiet-kep.html">Xem review</a>
-                <a class="buy-btn" href="https://s.shopee.vn/1Lhpgbx4up" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Mua tại Shopee</a>
-              </div>
+        <div class="pgrid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+        <div class="pcard">
+          <img src="noi-chien-khong-dau-aux-nhiet-kep.jpg" alt="Review Nồi Chiên Không Dầu AUX Nhiệt Kép &amp; Đối Lưu 3D: Nấu Đều, Cửa Kính Quan Sát &amp; Lưu Ý Dung Tích">
+          <div class="pbody">
+            <h3>Review Nồi Chiên Không Dầu AUX Nhiệt Kép &amp; Đối Lưu 3D: Nấu Đều, Cửa Kính Quan Sát &amp; Lưu Ý Dung Tích</h3>
+            <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
+            <div class="pfoot">
+              <a class="btn-detail" href="san-pham-noi-chien-khong-dau-aux-nhiet-kep.html">Xem review</a>
+              <a class="buy-btn" href="https://s.shopee.vn/1Lhpgbx4up" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Mua tại Shopee</a>
             </div>
           </div>
-
-          <div class="pcard">
-            <img src="noi-com-dien-supor-titanium-ih-4l.jpg" alt="Review Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ Supor (4L)" loading="lazy">
-            <div class="pbody">
-              <h3>Review Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ Supor (4L)</h3>
-              <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
-              <div class="pfoot">
-                <a class="btn-detail" href="san-pham-noi-com-dien-supor-titanium-ih-khong-lop-phu.html">Xem review</a>
-                <a class="buy-btn" href="https://s.lazada.vn/s.Z1EMTw?t=p-iEktTJv-s24O3YSY" rel="nofollow sponsored" target="_blank"><span class="dot lazada"></span>Mua tại Lazada</a>
-              </div>
+        </div>
+        <div class="pcard">
+          <img src="noi-com-dien-supor-titanium-ih-4l.jpg" alt="Review Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ Supor (4L)">
+          <div class="pbody">
+            <h3>Review Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ Supor (4L)</h3>
+            <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
+            <div class="pfoot">
+              <a class="btn-detail" href="san-pham-noi-com-dien-supor-titanium-ih-khong-lop-phu.html">Xem review</a>
+              <a class="buy-btn" href="https://s.lazada.vn/s.Z1EMTw?t=p-iEktTJv-s24O3YSY" rel="nofollow sponsored" target="_blank"><span class="dot lazada"></span>Mua tại Lazada</a>
             </div>
           </div>
-
-          <div class="pcard">
-            <img src="bep-tu-doi-elmich-ice-8852.jpg" alt="Review Bếp Từ Đôi Elmich ICE-8852: 2 Vùng Nấu Inverter, Sôi Đều &amp; Vòng Nhiệt 220mm" loading="lazy">
-            <div class="pbody">
-              <h3>Review Bếp Từ Đôi Elmich ICE-8852: 2 Vùng Nấu Inverter, Sôi Đều &amp; Vòng Nhiệt 220mm</h3>
-              <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
-              <div class="pfoot">
-                <a class="btn-detail" href="san-pham-bep-tu-doi-elmich-ice-8852.html">Xem review</a>
-                <a class="buy-btn" href="https://s.shopee.vn/9AQh4AkjvI" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Mua tại Shopee</a>
-              </div>
+        </div>
+        <div class="pcard">
+          <img src="bep-tu-doi-elmich-ice-8852.jpg" alt="Review Bếp Từ Đôi Elmich ICE-8852: 2 Vùng Nấu Inverter, Sôi Đều &amp; Vòng Nhiệt 220mm">
+          <div class="pbody">
+            <h3>Review Bếp Từ Đôi Elmich ICE-8852: 2 Vùng Nấu Inverter, Sôi Đều &amp; Vòng Nhiệt 220mm</h3>
+            <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
+            <div class="pfoot">
+              <a class="btn-detail" href="san-pham-bep-tu-doi-elmich-ice-8852.html">Xem review</a>
+              <a class="buy-btn" href="https://s.shopee.vn/9AQh4AkjvI" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Mua tại Shopee</a>
             </div>
           </div>
-
-          <div class="pcard">
-            <img src="bo-chao-redchef-9-mon.jpg" alt="Bộ 9 nồi chảo chống dính Redchef tay cầm tháo rời" loading="lazy">
-            <div class="pbody">
-              <h3>Bộ 9 nồi chảo chống dính Redchef tay cầm tháo rời</h3>
-              <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
-              <div class="pfoot">
-                <a class="btn-detail" href="san-pham-bo-chao-redchef-9-mon.html">Xem review</a>
-                <a class="buy-btn" href="https://s.lazada.vn/s.ZY9Hcj?t=p-i3ZYNO6-sHGElco" rel="nofollow sponsored" target="_blank"><span class="dot lazada"></span>Mua tại Lazada</a>
-              </div>
+        </div>
+        <div class="pcard">
+          <img src="bo-chao-redchef-9-mon.jpg" alt="Bộ 9 nồi chảo chống dính Redchef tay cầm tháo rời">
+          <div class="pbody">
+            <h3>Bộ 9 nồi chảo chống dính Redchef tay cầm tháo rời</h3>
+            <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
+            <div class="pfoot">
+              <a class="btn-detail" href="san-pham-bo-chao-redchef-9-mon.html">Xem review</a>
+              <a class="buy-btn" href="https://s.lazada.vn/s.ZY9Hcj?t=p-i3ZYNO6-sHGElco" rel="nofollow sponsored" target="_blank"><span class="dot lazada"></span>Mua tại Lazada</a>
             </div>
           </div>
-
-          <div class="pcard">
-            <img src="noi-hap-3-tang-unie-ue560.jpg" alt="Review Nồi Hấp 3 Tầng UNIE UE560: Dung Tích 18L, Công Suất 850W &amp; Gợi Ý Dùng Cho Gia Đình" loading="lazy">
-            <div class="pbody">
-              <h3>Review Nồi Hấp 3 Tầng UNIE UE560: Dung Tích 18L, Công Suất 850W &amp; Gợi Ý Dùng Cho Gia Đình</h3>
-              <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
-              <div class="pfoot">
-                <a class="btn-detail" href="san-pham-noi-hap-3-tang-unie-ue560.html">Xem review</a>
-                <a class="buy-btn" href="https://s.shopee.vn/907GpcJvd0" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Mua tại Shopee</a>
-              </div>
+        </div>
+        <div class="pcard">
+          <img src="noi-hap-3-tang-unie-ue560.jpg" alt="Review Nồi Hấp 3 Tầng UNIE UE560: Dung Tích 18L, Công Suất 850W &amp; Gợi Ý Dùng Cho Gia Đình">
+          <div class="pbody">
+            <h3>Review Nồi Hấp 3 Tầng UNIE UE560: Dung Tích 18L, Công Suất 850W &amp; Gợi Ý Dùng Cho Gia Đình</h3>
+            <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
+            <div class="pfoot">
+              <a class="btn-detail" href="san-pham-noi-hap-3-tang-unie-ue560.html">Xem review</a>
+              <a class="buy-btn" href="https://s.shopee.vn/907GpcJvd0" rel="nofollow sponsored" target="_blank"><span class="dot shopee"></span>Mua tại Shopee</a>
             </div>
           </div>
-
-          <div class="pcard">
-            <img src="may-xay-nau-kangaroo-kgnm135b01.jpg" alt="Máy xay nấu đa năng Kangaroo 1.35 lít KGNM135B01" loading="lazy">
-            <div class="pbody">
-              <h3>Máy xay nấu đa năng Kangaroo 1.35 lít KGNM135B01</h3>
-              <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
-              <div class="pfoot">
-                <a class="btn-detail" href="san-pham-may-xay-nau-kangaroo-kgnm135b01.html">Xem review</a>
-                <a class="buy-btn" href="https://s.lazada.vn/s.ZYarvB?t=p-i3AuxFm-sFLSzkF" rel="nofollow sponsored" target="_blank"><span class="dot lazada"></span>Mua tại Lazada</a>
-              </div>
+        </div>
+        <div class="pcard">
+          <img src="may-xay-nau-kangaroo-kgnm135b01.jpg" alt="Máy xay nấu đa năng Kangaroo 1.35 lít KGNM135B01">
+          <div class="pbody">
+            <h3>Máy xay nấu đa năng Kangaroo 1.35 lít KGNM135B01</h3>
+            <p class="short">Trợ thủ đắc lực giúp nấu ăn nhanh gọn, chuẩn nhiệt và giữ trọn dinh dưỡng.</p>
+            <div class="pfoot">
+              <a class="btn-detail" href="san-pham-may-xay-nau-kangaroo-kgnm135b01.html">Xem review</a>
+              <a class="buy-btn" href="https://s.lazada.vn/s.ZYarvB?t=p-i3AuxFm-sFLSzkF" rel="nofollow sponsored" target="_blank"><span class="dot lazada"></span>Mua tại Lazada</a>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
   </section>
-
 <script>
 (function() {
-  const cards = Array.from(document.querySelectorAll(".cook-card"));
-  const btns = Array.from(document.querySelectorAll(".cook-tag-btn"));
-  const searchInput = document.getElementById("cookSearchInput");
-
-  function applyFilter(tag, text) {
-    const q = (text || "").toLowerCase().trim();
-    cards.forEach((card) => {
-      const tags = (card.getAttribute("data-tags") || "").toLowerCase();
-      const bodyText = card.textContent.toLowerCase();
-      const matchTag = !tag || tag === "all" || tags.includes(tag.toLowerCase());
-      const matchText = !q || tags.includes(q) || bodyText.includes(q);
-      card.style.display = (matchTag && matchText) ? "flex" : "none";
-    });
+  function normVi(str) {
+    return (str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
-  btns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      btns.forEach((b) => {
-        b.style.background = "#fff7ed";
-        b.style.color = "#c2410c";
-        b.style.borderColor = "#fed7aa";
+  function initCookSearch() {
+    var grid = document.getElementById("cookArticlesGrid");
+    var cards = Array.prototype.slice.call(
+      grid ? grid.querySelectorAll(".cook-card") : document.querySelectorAll(".cook-card")
+    );
+    var searchInput = document.getElementById("cookSearchInput");
+    if (!cards.length || !searchInput) return;
+
+    var emptyNotice = document.getElementById("cookSearchEmpty");
+    if (!emptyNotice && grid && grid.parentNode) {
+      emptyNotice = document.createElement("div");
+      emptyNotice.id = "cookSearchEmpty";
+      emptyNotice.style.cssText =
+        "display:none;padding:18px 20px;margin-top:14px;background:#ffffff;border:1px dashed #cbd5e1;border-radius:12px;color:#475569;text-align:center;font-size:0.95rem;";
+      emptyNotice.textContent = "Không tìm thấy bài mẹo nấu ăn nào khớp với từ khóa bạn nhập.";
+      grid.parentNode.insertBefore(emptyNotice, grid.nextSibling);
+    }
+
+    function applyFilter() {
+      var rawQ = (searchInput.value || "").toLowerCase().trim();
+      var normQ = normVi(searchInput.value || "");
+      var visibleCount = 0;
+
+      cards.forEach(function(card) {
+        var rawText = (card.textContent || "").toLowerCase();
+        var cleanText = normVi(card.textContent || "");
+        var matched = !rawQ || rawText.indexOf(rawQ) !== -1 || cleanText.indexOf(normQ) !== -1;
+
+        if (matched) {
+          card.classList.remove("cook-hidden");
+          card.removeAttribute("hidden");
+          visibleCount += 1;
+        } else {
+          card.classList.add("cook-hidden");
+          card.setAttribute("hidden", "");
+        }
       });
-      btn.style.background = "#0f1b2d";
-      btn.style.color = "#ffffff";
-      btn.style.borderColor = "#0f1b2d";
-      const f = btn.getAttribute("data-filter");
-      if (f && f !== "all" && searchInput) searchInput.value = f;
-      else if (searchInput) searchInput.value = "";
-      applyFilter(f, "");
-    });
-  });
 
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      applyFilter("all", searchInput.value);
-    });
+      if (emptyNotice) {
+        emptyNotice.style.display = visibleCount === 0 ? "block" : "none";
+      }
+    }
+
+    searchInput.addEventListener("input", applyFilter);
+    searchInput.addEventListener("keyup", applyFilter);
+    searchInput.addEventListener("change", applyFilter);
+    applyFilter();
   }
 
-  const params = new URLSearchParams(window.location.search);
-  const urlTag = params.get("tag");
-  if (urlTag) {
-    if (searchInput) searchInput.value = urlTag;
-    applyFilter("all", urlTag);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCookSearch);
+  } else {
+    initCookSearch();
   }
 })();
 </script>
 </main>
 
 <footer>
-  <div class="wrap foot-grid">
+  <div class="wrap foot-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
     <div>
       <h4>shopping24h</h4>
       <p>Review và so sánh đồ gia dụng, nhà bếp nhỏ. Một số liên kết là liên kết tiếp thị liên kết.</p>
@@ -1037,6 +1792,7 @@
       <a href="danhmuc.html">Danh mục</a>
       <a href="review-noi-chien.html">Review mẫu</a>
       <a href="baiviet.html">Bài viết</a>
+      <a href="cong-cu-bep.html">Công cụ bếp</a>
     </div>
     <div>
       <h4>Thông tin</h4>
@@ -1044,6 +1800,7 @@
       <a href="faq.html">Hỏi đáp (FAQ)</a>
       <a href="mailto:trailuongtai01@gmail.com">trailuongtai01@gmail.com</a>
     </div>
+  </div>
     <div>
       <h4>Nhận bài mới</h4>
       <div class="newsletter-box">
@@ -1056,9 +1813,9 @@
       </div>
     </div>
   </div>
+
   <div class="wrap copy">© 2026 shopping24h. Đã đăng ký bản quyền.</div>
 </footer>
-
 <a class="totop" href="#top" aria-label="Lên đầu trang">↑</a>
 
 <script>
@@ -1117,6 +1874,7 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
 })();
 </script>
+
 
 <div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Thông báo cookie" style="display:none;">
   <div class="cookie-text">Website dùng cookie để đo lượt truy cập bằng Google Analytics và cải thiện nội dung. Bạn có thể xem thêm tại <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</div>
