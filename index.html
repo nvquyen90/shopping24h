@@ -1,3 +1,6 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -255,14 +258,14 @@
     padding: 40px 0 28px;
     font-size: 0.92rem;
   }
-  .foot-grid { display: grid; gap: 24px; grid-template-columns: 2fr 1fr 1fr; }
+  .foot-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
   footer h4 { color: #fff; margin: 0 0 10px; font-size: 1rem; }
   footer a { color: #d7dee9; text-decoration: none; display: block; margin-bottom: 6px; }
   footer a:hover { color: var(--accent); }
   .copy { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 28px; padding-top: 18px; text-align: center; font-size: 0.85rem; }
 
   /* MOBILE */
-  @media (max-width: 820px) {
+  @media (max-width: 960px) {
     .menu-toggle { display: block; }
     .menu {
       display: none;
@@ -274,9 +277,11 @@
       flex-direction: column;
       padding: 10px 20px 18px;
       border-top: 1px solid rgba(255,255,255,0.08);
+      max-height: calc(100vh - 66px);
+      overflow-y: auto;
     }
     .menu.open { display: flex; }
-    .menu a { display: block; padding: 12px 10px; }
+    .menu a { display: flex; padding: 12px 10px; white-space: nowrap; }
     .hero { padding: 44px 0 56px; }
     section.page { padding: 40px 0; }
     .article { padding: 24px 20px; }
@@ -366,13 +371,10 @@
     header .logo { padding: 0 8px 12px; font-size: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 6px; }
     .menu-toggle { display: none; }
     .menu { display: flex; flex-direction: column; gap: 2px; position: static; background: none; padding: 0; border: none; }
-    .menu a { display: block; padding: 10px 14px; border-radius: 8px; white-space: nowrap; }
+    .menu a { display: flex; padding: 10px 14px; border-radius: 8px; white-space: nowrap; }
     .search-bar, main, footer { margin-left: 250px; }
     .search-bar .wrap { max-width: 760px; }
-    footer .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; }
-  }
-  @media (max-width: 960px) {
-    .menu a { white-space: nowrap; }
+    .cookie-bar { left: 268px; }
   }
 
   /* v6: icon menu */
@@ -404,13 +406,13 @@
   .chat-panel a.chat-item svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .chat-panel .chat-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 4px 0 0; }
 
-  /* v11: newsletter, cookie consent & faq accordion */
+  /* v11: newsletter */
   .newsletter-box {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
     padding: 16px;
-    margin-top: 12px;
+    margin-top: 8px;
   }
   .newsletter-box p { margin: 0 0 10px; color: #c4cdda; font-size: 0.9rem; }
   .newsletter-form { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -438,84 +440,6 @@
   .newsletter-form button:hover { background: var(--accent-dark); }
   .newsletter-note { margin-top: 8px; font-size: 0.8rem; color: #9aa7b8; }
   .newsletter-note a { display: inline; color: #ffb199; text-decoration: underline; }
-
-  .cookie-banner {
-    position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    max-width: 960px;
-    margin: 0 auto;
-    background: var(--navy);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px;
-    padding: 16px 20px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-    z-index: 90;
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .cookie-banner.show { display: flex; }
-  .cookie-banner p { margin: 0; font-size: 0.9rem; color: #dce3ee; flex: 1 1 420px; line-height: 1.5; }
-  .cookie-banner a { color: #ffb199; text-decoration: underline; }
-  .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .cookie-btn {
-    padding: 9px 16px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    border: 1px solid rgba(255,255,255,0.22);
-  }
-  .cookie-accept { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .cookie-accept:hover { background: var(--accent-dark); }
-  .cookie-decline { background: transparent; color: #e2e8f0; }
-  .cookie-decline:hover { background: rgba(255,255,255,0.08); }
-
-  .faq-group { margin-top: 24px; }
-  .faq-group h2 { margin-top: 28px; margin-bottom: 12px; font-size: 1.25rem; color: var(--navy); }
-  details.faq-acc {
-    background: #f9fafc;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 10px;
-    overflow: hidden;
-  }
-  details.faq-acc[open] { background: #fff; border-color: #cbd5e1; }
-  details.faq-acc summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 14px 18px;
-    font-weight: 600;
-    color: var(--navy);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  details.faq-acc summary::-webkit-details-marker { display: none; }
-  details.faq-acc summary::after {
-    content: "+";
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--accent-dark);
-    flex: none;
-  }
-  details.faq-acc[open] summary::after { content: "−"; }
-  .faq-acc-body {
-    padding: 0 18px 16px;
-    color: var(--text);
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-  }
-  .faq-acc-body p:last-child { margin-bottom: 0; }
-  .faq-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
-
 
   /* v12: quick search chips & hero actions/stats */
   .quick-tags {
@@ -615,7 +539,6 @@
     color: #fff;
   }
 
-
   /* v13: Hero right collage, subtle overlay & article card thumbnails */
   .hero {
     position: relative;
@@ -694,212 +617,134 @@
     }
   }
 
-/* v11 */.rlabel{display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);margin-bottom:2px}/* v11: sản phẩm mới trên trang chủ */
-.hp-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.hp-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.hp-card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.hp-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1f3f6}
-.hp-body{padding:16px 18px 18px}
-.hp-body strong{display:block;color:var(--navy);font-size:1rem;margin:4px 0 6px;line-height:1.35}
-.hp-body small{color:var(--muted);font-size:.88rem}
-/* v12: thông báo cookie */
-.cookie-bar { position:fixed; left:18px; right:90px; bottom:18px; z-index:60; background:#0f1b2d; color:#e6ecf5; border-radius:14px; padding:14px 18px; box-shadow:0 12px 30px rgba(0,0,0,0.3); display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.9rem; line-height:1.5; }
-.cookie-bar a { color:#ffb199; }
-.cookie-text { flex:1 1 280px; }
-.cookie-actions { display:flex; gap:8px; flex:none; }
-.cookie-btn { border:none; border-radius:10px; padding:9px 16px; font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
-.cookie-btn.accept { background:var(--accent); color:#fff; }
-.cookie-btn.accept:hover { background:var(--accent-dark); }
-.cookie-btn.decline { background:transparent; color:#e6ecf5; border:1px solid rgba(255,255,255,0.35); }
-@media (max-width: 560px) {
-  .cookie-bar { left:10px; right:76px; bottom:10px; padding:12px 14px; }
-}
+  .rlabel{display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);margin-bottom:2px}
+  .hp-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .hp-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .hp-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .hp-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1f3f6}
+  .hp-body{padding:16px 18px 18px}
+  .hp-body strong{display:block;color:var(--navy);font-size:1rem;margin:4px 0 6px;line-height:1.35}
+  .hp-body small{color:var(--muted);font-size:.88rem}
 
-/* v20: balanced detail buttons & prominent affiliate CTAs across cards & articles */
-.pbody p.short {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 4.1em;
-  line-height: 1.4;
-}
-.pfoot {
-  margin-top: auto;
-  padding-top: 14px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  align-items: stretch;
-}
-.pfoot > a:only-child {
-  grid-column: 1 / -1;
-}
-.pfoot .btn-detail,
-.pfoot .buy-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  min-height: 40px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.88rem;
-  line-height: 1.25;
-  text-align: center;
-  text-decoration: none;
-  box-sizing: border-box;
-  flex: none;
-}
-.pfoot .btn-detail {
-  background: var(--navy);
-  color: #fff;
-  border: 1px solid var(--navy);
-}
-.pfoot .btn-detail:hover {
-  background: var(--navy-2);
-}
-.pfoot .buy-btn,
-a.buy-btn,
-a.nh-btn-pri {
-  background: linear-gradient(135deg, #ff5722, #e64a19) !important;
-  color: #ffffff !important;
-  border: 1px solid #d84315 !important;
-  box-shadow: 0 4px 12px rgba(230, 74, 25, 0.25);
-  font-weight: 700;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
-.pfoot .buy-btn:hover,
-a.buy-btn:hover,
-a.nh-btn-pri:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(230, 74, 25, 0.35);
-  color: #ffffff !important;
-}
-.pfoot .buy-btn .dot,
-a.buy-btn .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff !important;
-  box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
-  flex-shrink: 0;
-}
-.nh-foot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: auto;
-  align-items: stretch;
-}
-.nh-foot > a:only-child {
-  grid-column: 1 / -1;
-}
-.nh-link-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 8px 10px;
-  border-radius: 9px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  text-align: center;
-  box-sizing: border-box;
-}
-.nh-btn-sec {
-  background: var(--navy);
-  color: #fff;
-  border: 1px solid var(--navy);
-}
-.nh-btn-sec:hover {
-  background: var(--navy-2);
-}
+  .cookie-bar { position:fixed; left:18px; right:90px; bottom:18px; z-index:60; background:#0f1b2d; color:#e6ecf5; border-radius:14px; padding:14px 18px; box-shadow:0 12px 30px rgba(0,0,0,0.3); display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.9rem; line-height:1.5; }
+  .cookie-bar a { color:#ffb199; }
+  .cookie-text { flex:1 1 280px; }
+  .cookie-actions { display:flex; gap:8px; flex:none; }
+  .cookie-btn { border:none; border-radius:10px; padding:9px 16px; font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
+  .cookie-btn.accept { background:var(--accent); color:#fff; }
+  .cookie-btn.accept:hover { background:var(--accent-dark); }
+  .cookie-btn.decline { background:transparent; color:#e6ecf5; border:1px solid rgba(255,255,255,0.35); }
+  @media (max-width: 560px) {
+    .cookie-bar { left:10px; right:76px; bottom:10px; padding:12px 14px; }
+  }
 
-
-.model-links, .buy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
-.model-links .buy-btn, .buy-row .buy-btn { width: auto !important; min-width: 210px; justify-content: center; gap: 8px; }
-.model-links .btn-detail, .buy-row .btn-detail { width: auto !important; display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; background: #162438; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
-/* Chuẩn hóa lưới & thẻ sản phẩm (.pgrid / .pcard) chống tràn ảnh và dính nút */
-.pgrid {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-  align-items: stretch;
-  margin-top: 16px;
-}
-.pcard {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.pcard:hover {
-  transform: translateY(-3px);
-  border-color: #ea580c;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-}
-.pcard img,
-.hp-card img,
-.card-thumb,
-.cook-card img {
-  width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 4 / 3 !important;
-  object-fit: contain !important;
-  background: #f8fafc !important;
-  padding: 10px !important;
-  border-bottom: 1px solid #f1f5f9;
-  display: block;
-  margin: 0 !important;
-}
-.pbody {
-  padding: 16px 18px 18px;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-.pbody h3 {
-  margin: 0 0 8px;
-  font-size: 1rem;
-  line-height: 1.38;
-  color: #0f172a;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 2.75em;
-}
-.pbody p.short {
-  margin: 0 0 14px;
-  color: #475569;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 2.55em;
-}
-.pfoot {
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid #f1f5f9;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  align-items: stretch;
-}
+  .pbody p.short {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 4.1em;
+    line-height: 1.4;
+  }
+  .pfoot {
+    margin-top: auto;
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .pfoot > a:only-child {
+    grid-column: 1 / -1;
+  }
+  .pfoot .btn-detail,
+  .pfoot .buy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    flex: none;
+  }
+  .pfoot .btn-detail {
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid var(--navy);
+  }
+  .pfoot .btn-detail:hover {
+    background: var(--navy-2);
+  }
+  .pfoot .buy-btn,
+  a.buy-btn,
+  a.nh-btn-pri {
+    background: linear-gradient(135deg, #ff5722, #e64a19) !important;
+    color: #ffffff !important;
+    border: 1px solid #d84315 !important;
+    box-shadow: 0 4px 12px rgba(230, 74, 25, 0.25);
+    font-weight: 700;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+  .pfoot .buy-btn:hover,
+  a.buy-btn:hover,
+  a.nh-btn-pri:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(230, 74, 25, 0.35);
+    color: #ffffff !important;
+  }
+  .pfoot .buy-btn .dot,
+  a.buy-btn .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff !important;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
+    flex-shrink: 0;
+  }
+  .nh-foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+    align-items: stretch;
+  }
+  .nh-foot > a:only-child {
+    grid-column: 1 / -1;
+  }
+  .nh-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .nh-btn-sec {
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid var(--navy);
+  }
+  .nh-btn-sec:hover {
+    background: var(--navy-2);
+  }
+  .model-links, .buy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
+  .model-links .buy-btn, .buy-row .buy-btn { width: auto !important; min-width: 210px; justify-content: center; gap: 8px; }
+  .model-links .btn-detail, .buy-row .btn-detail { width: auto !important; display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; background: #162438; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
 </style>
 
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -950,6 +795,7 @@ a.buy-btn .dot {
     </nav>
   </div>
 </header>
+
 <div class="search-bar">
   <div class="wrap">
     <label class="search-box">
@@ -969,8 +815,8 @@ a.buy-btn .dot {
 </div>
 
 <main>
-<section>
-  <div class="hero">
+  <section>
+    <div class="hero">
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">Đồ gia dụng & nhà bếp nhỏ</span>
@@ -1012,58 +858,143 @@ a.buy-btn .dot {
         </div>
       </div>
     </div>
-  <div class="wrap" style="margin-top:0;padding-top:12px;">
-    <div class="home-products" style="margin-bottom:36px;">
-      <h2 style="color:var(--navy);">Sản phẩm mới</h2>
-      <p style="color:var(--muted);">Các sản phẩm vừa được thêm vào, kèm thông số và hướng dẫn chi tiết.</p>
-      <div class="hp-grid">
-        <a class="hp-card" href="san-pham-camera-zitek-motioncam-x3-pro.html"><img src="camera-zitek-motioncam-x3-pro.jpg" alt="Camera Cầm Tay ZITEK MotionCam X3 Pro 4K Tặng Thẻ 128GB"><div class="hp-body"><span class="rlabel">Deal Shopee · ZITEK</span><strong>Camera Cầm Tay ZITEK MotionCam X3 Pro 4K Tặng Thẻ 128GB</strong><small>Quay 4K Ultra HD, tự động lấy nét &amp; theo dõi chuyển động, pin 2000mAh, bảo hành 12 tháng.</small></div></a>
-        <a class="hp-card" href="san-pham-camera-hanh-trinh-yyluut-l9.html"><img src="camera-hanh-trinh-yyluut-l9.jpg" alt="Camera Hành Trình Xe Máy YYLUUT L9 Full HD 1080P 60FPS"><div class="hp-body"><span class="rlabel">Deal Shopee · YYLUUT</span><strong>Camera Hành Trình Xe Máy YYLUUT L9 Full HD 1080P 60FPS</strong><small>Quay 1080P 60FPS, pin dùng 5–6 giờ, kháng nước IP67/IP68, bảo hành 12 tháng.</small></div></a>
-        <a class="hp-card" href="san-pham-noi-hap-dien-3-tang-geiyei.html"><img src="noi-hap-dien-3-tang-geiyei.jpg" alt="Nồi Hấp Điện 3 Tầng Đa Năng GEIYEI (Khay Inox 32L / Khay Nhựa 28L)"><div class="hp-body"><span class="rlabel">Deal Shopee · GEIYEI</span><strong>Nồi Hấp Điện 3 Tầng Đa Năng GEIYEI (Khay Inox 32L / Khay Nhựa 28L)</strong><small>3 tầng hấp rộng rãi, công suất lớn, hẹn giờ giữ ấm tự động, tiện hấp gà cá hải sản.</small></div></a>
-        <a class="hp-card" href="san-pham-camera-vlog-5k-ai-gimbal.html"><img src="camera-vlog-5k-ai-gimbal.jpg" alt="Camera Vlog 5K AI Theo Dõi Khuôn Mặt Chống Rung Gimbal Xoay 330°"><div class="hp-body"><span class="rlabel">Deal Shopee · Công nghệ</span><strong>Camera Vlog 5K AI Theo Dõi Khuôn Mặt Chống Rung Gimbal Xoay 330°</strong><small>Quay video 5K Ultra HD, chụp 75MP, AI bám khuôn mặt, màn hình cảm ứng 1.72 inch, WiFi.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-ga-rinnai-noi-dia-nhat.html"><img src="bep-ga-rinnai-noi-dia-nhat.jpg" alt="Bếp Ga Rinnai Hàng Nội Địa Nhật Chống Cháy Nồi Tiết Kiệm Ga 30%"><div class="hp-body"><span class="rlabel">Deal Shopee · Rinnai</span><strong>Bếp Ga Rinnai Hàng Nội Địa Nhật Chống Cháy Nồi Tiết Kiệm Ga 30%</strong><small>Cảm biến chống cháy nồi khi cạn nước, tự khóa ga an toàn, tặng 1 cặp pin đại &amp; dây ga 1m.</small></div></a>
-        <a class="hp-card" href="san-pham-smart-tivi-hikers-65-inch-4k-hk65a500ua.html"><img src="smart-tivi-hikers-65-inch-4k-hk65a500ua.jpg" alt="Smart Tivi Hikers 65 inch 4K HK65A500UA (Điều khiển giọng nói, Android TV)"><div class="hp-body"><span class="rlabel">Deal Shopee · Hikers</span><strong>Smart Tivi Hikers 65 inch 4K HK65A500UA (Điều khiển giọng nói, Android TV)</strong><small>Tivi 65 inch 4K Ultra HD, điều khiển giọng nói, trả góp 0%, bảo hành 2 năm.</small></div></a>
-        <a class="hp-card" href="san-pham-tivi-mini-led-samsung-m77ha-2026.html"><img src="smart-tivi-samsung-vision-ai-mini-led-m77ha-4k-2026.jpg" alt="Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026)"><div class="hp-body"><span class="rlabel">Deal Shopee · Samsung</span><strong>Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026)</strong><small>Smart Tivi Mini LED 4K thế hệ 2026, Samsung Vision AI, bảo hành 2 năm.</small></div></a>
-        <a class="hp-card" href="san-pham-google-tivi-tcl-qd-miniled-55-inch-55t8d.html"><img src="google-tivi-tcl-qd-miniled-55-inch-55t8d.jpg" alt="Google Tivi TCL QD-Mini LED 4K 55 Inch 55T8D (144Hz, HDR10+, Dolby Atmos)"><div class="hp-body"><span class="rlabel">Deal Shopee · TCL</span><strong>Google Tivi TCL QD-Mini LED 4K 55 Inch 55T8D (144Hz, HDR10+, Dolby Atmos)</strong><small>QD-Mini LED 4K 55 inch, tần số quét 144Hz, HDR10+, Dolby Atmos.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-tu-hafele-hc-i2732a-536-61-726.html"><img src="bep-tu-hafele-hc-i2732a.jpg" alt="Bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726"><div class="hp-body"><span class="rlabel">Deal Shopee · Hafele</span><strong>Bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726</strong><small>Kính SCHOTT Ceran, Inverter, công suất tới 4400W, xuất xứ Malaysia, BH 3 năm.</small></div></a>
-        <a class="hp-card" href="san-pham-chuong-cua-man-hinh-tuya-7-inch-1080p.html"><img src="chuong-cua-man-hinh-tuya-7-inch-1080p.jpg" alt="Chuông Cửa Màn Hình Cảm Ứng 7 Inch Tuya WiFi 1080P HD"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫2,914,000</span><strong>Chuông Cửa Màn Hình Cảm Ứng 7 Inch Tuya WiFi 1080P HD</strong><small>Màn hình cảm ứng 7 inch, camera 1080P chống nước, điều khiển qua app Tuya.</small></div></a>
-        <a class="hp-card" href="san-pham-he-thong-bao-dong-fuers-wifi-gsm.html"><img src="he-thong-bao-dong-fuers-wifi-gsm.jpg" alt="Hệ Thống Báo Động An Ninh Gia Đình FUERS WiFi GSM 10 Vùng"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫1,231,000</span><strong>Hệ Thống Báo Động An Ninh Gia Đình FUERS WiFi GSM 10 Vùng</strong><small>Kết nối WiFi + SIM GSM, app Tuya Smart, 10 vùng bảo vệ kèm cảm biến.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-tu-hong-ngoai-junger-sis-66.html"><img src="bep-tu-hong-ngoai-junger-sis-66.jpg" alt="Bếp từ đôi hồng ngoại Junger SIS-66"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫13,290,000</span><strong>Bếp từ đôi hồng ngoại Junger SIS-66</strong><small>Công suất 4200W, Inverter, sản xuất Thái Lan, bảo hành 36 tháng.</small></div></a>
-        <a class="hp-card" href="san-pham-may-loc-nuoc-ro-truliva-eco-600g.html"><img src="may-loc-nuoc-ro-truliva-eco-600g.jpg" alt="Máy lọc nước RO uống trực tiếp Truliva Eco 600G"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫8,990,000</span><strong>Máy lọc nước RO uống trực tiếp Truliva Eco 600G</strong><small>Âm tủ không bình chứa, tốc độ 1,5L/phút, quà tặng 1,5TR &amp; lắp đặt 0đ.</small></div></a>
-        <a class="hp-card" href="san-pham-robot-hut-bui-hitachi-rv-x20p.html"><img src="robot-hut-bui-hitachi-rv-x20p.jpg" alt="Robot Hút Bụi Lau Nhà Hitachi RV-X20P"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫8,790,000</span><strong>Robot Hút Bụi Lau Nhà Hitachi RV-X20P</strong><small>Lực hút 5000Pa, điều hướng LDS lưu 5 bản đồ, bảo hành 24 tháng.</small></div></a>
-        <a class="hp-card" href="san-pham-noi-com-dien-mini-da-nang-hap-lau.html"><img src="noi-com-dien-mini-da-nang-hap-lau.jpg" alt="Nồi cơm điện mini đa năng nấu cơm, hấp, luộc và lẩu"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫658,000</span><strong>Nồi cơm điện mini đa năng nấu cơm, hấp, luộc và lẩu</strong><small>Gọn nhẹ cho gia đình nhỏ, nấu cơm, hấp, luộc và lẩu.</small></div></a>
-        <a class="hp-card" href="san-pham-noi-com-dien-supor-titanium-ih-khong-ma-4l.html"><img src="noi-com-dien-supor-titanium-ih-khong-ma-4l.jpg" alt="Supor | Nồi Cơm Điện Titanium IH Không Mạ 4L"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫13,315,000</span><strong>Supor | Nồi Cơm Điện Titanium IH Không Mạ 4L</strong><small>Lòng niêu Titanium nguyên chất không mạ 4L, kèm xửng hấp tách đường.</small></div></a>
-        <a class="hp-card" href="san-pham-noi-com-dien-supor-titanium-ih-khong-lop-phu.html"><img src="noi-com-dien-supor-titanium-ih-4l.jpg" alt="Supor | Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫11,113,000</span><strong>Supor | Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ</strong><small>Lòng nồi Titanium nguyên chất không lớp phủ 4L, IH + khí nóng + hồng ngoại xa.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-am-tu-doi-inverter-feuer-f688.html"><img src="bep-am-tu-doi-inverter-feuer-f688.jpg" alt="Bếp âm từ đôi inverter FEUER F688 - Mặt kính SuperKeramik từ Đức, Sôi liu riu, NK Malaysia, BH 3 năm"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫9,419,000</span><strong>Bếp âm từ đôi inverter FEUER F688 - Mặt kính SuperKeramik từ Đức, Sôi liu riu, NK Malaysia, BH 3 năm</strong><small>Mặt kính SuperKeramik Đức phủ Atranzit, 4200W, sôi liu riu, BH 3 năm.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-dien-tu-doi-nanoco-nicl481.html"><img src="bep-dien-tu-doi-nanoco-nicl481.jpg" alt="Bếp điện từ đôi Nanoco NICL481 - Công nghệ hiện đại, an toàn tuyệt đối!"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫10,900,000</span><strong>Bếp điện từ đôi Nanoco NICL481 - Công nghệ hiện đại, an toàn tuyệt đối!</strong><small>Booster 5200W, công nghệ Inverter Half-Bridge sôi liu riu, mâm dây đồng 100%.</small></div></a>
-        <a class="hp-card" href="san-pham-may-loc-nuoc-robot-hydroelite-9.html"><img src="may-loc-nuoc-robot-hydroelite-9.jpg" alt="Máy Lọc Nước R.O Hydrogen Kiềm Nóng Thông Minh Lạnh ROBOT HydroElite-9"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫11,270,000</span><strong>Máy Lọc Nước R.O Hydrogen Kiềm Nóng Thông Minh Lạnh ROBOT HydroElite-9</strong><small>5 loại nước pH ~7.0–9.5, nóng tức thì 4 mức nhiệt, làm lạnh Block.</small></div></a>
-        <a class="hp-card" href="san-pham-may-loc-nuoc-robot-spring-pro-9410g-ur.html"><img src="may-loc-nuoc-robot-spring-pro-9410g-ur.jpg" alt="Máy Lọc Nước ROBOT Bán Công Nghiệp Lọc R.O + UF SPRING Pro 9410G-UR"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫10,010,000</span><strong>Máy Lọc Nước ROBOT Bán Công Nghiệp Lọc R.O + UF SPRING Pro 9410G-UR</strong><small>10 cấp lọc bảo vệ 3 tầng UF + R.O + RMC-LCD, công suất lọc 100L/H.</small></div></a>
-        <a class="hp-card" href="san-pham-robot-hut-bui-kuchen-ku-ppr2809.html"><img src="robot-hut-bui-kuchen-ku-ppr2809.jpg" alt="Robot lau nhà, hút bụi KU PPR2809 - KUCHEN Đức nhập khẩu chính hãng"><div class="hp-body"><span class="rlabel">Sản phẩm mới · ₫10,500,000</span><strong>Robot lau nhà, hút bụi KU PPR2809 - KUCHEN Đức nhập khẩu chính hãng</strong><small>Thân mỏng 7,5 cm, lực hút 2700Pa, bình nước điện tử 350ml.</small></div></a>
-        <a class="hp-card" href="san-pham-robot-hut-bui-lydsto-r3.html"><img src="robot-hut-bui-lydsto-r3.jpg" alt="Robot hút bụi lau nhà thông minh Xiaomi LYDSTO R3, tự đổ rác (Bản quốc tế)"><div class="hp-body"><span class="rlabel">Sản phẩm mới · ₫5,586,000</span><strong>Robot hút bụi lau nhà thông minh Xiaomi LYDSTO R3, tự đổ rác (Bản quốc tế)</strong><small>Hút bụi lau nhà kết hợp trạm sạc tự đổ rác, bản quốc tế.</small></div></a>
-        <a class="hp-card" href="san-pham-may-hut-bui-khong-day-yofidra-1-5l.html"><img src="may-hut-bui-khong-day-yofidra-1-5l.jpg" alt="Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V</strong><small>Lực hút 27–30KPa, 2 tốc độ, động cơ BL, hộp chứa bụi 1.5L, tương thích pin Makita 18V–21V.</small></div></a>
-        <a class="hp-card" href="san-pham-tu-lanh-luu-tru-insulin-2-8-do.html"><img src="tu-lanh-mini-insulin-2-8-do.jpg" alt="Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C</strong><small>Màn hình nhiệt độ, 2 chế độ làm lạnh – giữ ấm, dùng gia đình, văn phòng, ký túc xá &amp; ô tô.</small></div></a>
-        <a class="hp-card" href="san-pham-tu-lanh-o-to-mini-cam-tay-sast-12v-24v.html"><img src="tu-lanh-mini-sast.jpg" alt="Tủ lạnh ô tô mini cầm tay SAST 12V/24V 2 cánh nóng lạnh"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Tủ lạnh ô tô mini cầm tay SAST 12V/24V 2 cánh nóng lạnh</strong><small>2 cánh chia ngăn nóng – lạnh 2 chiều, chạy êm ~50W, dùng ô tô 12V/24V và 220V.</small></div></a>
-        <a class="hp-card" href="san-pham-tu-lanh-toshiba-194l-gr-rt252we-pmv52.html"><img src="tu-lanh-toshiba-194l.jpg" alt="Tủ lạnh Toshiba Inverter 194 lít GR-RT252WE-PMV(52)"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Tủ lạnh Toshiba Inverter 194 lít GR-RT252WE-PMV(52)</strong><small>194L gọn đẹp, ngăn Cooling Zone không cần rã đông, PureBio Ag+ Bio, Origin Inverter.</small></div></a>
-        <a class="hp-card" href="san-pham-binh-giu-nhiet-elmich-el8352.html"><img src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bình giữ nhiệt Elmich 1,9 lít"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Bình giữ nhiệt Elmich 1,9 lít</strong><small>Inox 304, giữ lạnh và giữ nóng lâu, miệng bình rộng dễ vệ sinh.</small></div></a>
-        <a class="hp-card" href="san-pham-bo-dao-redchef-6-mon.html"><img src="bo-dao-redchef-6-mon.jpg" alt="Bộ dao Redchef 6 món"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Bộ dao Redchef 6 món</strong><small>Thép không gỉ, đủ dao cho sơ chế hằng ngày, có giá cắm dao.</small></div></a>
-        <a class="hp-card" href="san-pham-may-ep-bosch-mes25a0.html"><img src="may-ep-bosch-mes25a0.jpg" alt="Máy ép trái cây Bosch MES25A0"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Máy ép trái cây Bosch MES25A0</strong><small>Ly tâm 700W, ống nạp lớn, ép nguyên quả và dễ tháo rửa.</small></div></a>
+
+    <div class="wrap" style="padding-top:32px;padding-bottom:24px;">
+      <div class="home-products" style="margin-bottom:44px;">
+        <h2 style="color:var(--navy);margin-top:0;">Sản phẩm mới</h2>
+        <p style="color:var(--muted);">Các sản phẩm vừa được thêm vào, kèm thông số và hướng dẫn chi tiết.</p>
+        <div class="hp-grid">
+          <a class="hp-card" href="san-pham-camera-zitek-motioncam-x3-pro.html"><img src="camera-zitek-motioncam-x3-pro.jpg" alt="Camera Cầm Tay ZITEK MotionCam X3 Pro 4K Tặng Thẻ 128GB"><div class="hp-body"><span class="rlabel">Deal Shopee · ZITEK</span><strong>Camera Cầm Tay ZITEK MotionCam X3 Pro 4K Tặng Thẻ 128GB</strong><small>Quay 4K Ultra HD, tự động lấy nét &amp; theo dõi chuyển động, pin 2000mAh, bảo hành 12 tháng.</small></div></a>
+          <a class="hp-card" href="san-pham-camera-hanh-trinh-yyluut-l9.html"><img src="camera-hanh-trinh-yyluut-l9.jpg" alt="Camera Hành Trình Xe Máy YYLUUT L9 Full HD 1080P 60FPS"><div class="hp-body"><span class="rlabel">Deal Shopee · YYLUUT</span><strong>Camera Hành Trình Xe Máy YYLUUT L9 Full HD 1080P 60FPS</strong><small>Quay 1080P 60FPS, pin dùng 5–6 giờ, kháng nước IP67/IP68, bảo hành 12 tháng.</small></div></a>
+          <a class="hp-card" href="san-pham-noi-hap-dien-3-tang-geiyei.html"><img src="noi-hap-dien-3-tang-geiyei.jpg" alt="Nồi Hấp Điện 3 Tầng Đa Năng GEIYEI (Khay Inox 32L / Khay Nhựa 28L)"><div class="hp-body"><span class="rlabel">Deal Shopee · GEIYEI</span><strong>Nồi Hấp Điện 3 Tầng Đa Năng GEIYEI (Khay Inox 32L / Khay Nhựa 28L)</strong><small>3 tầng hấp rộng rãi, công suất lớn, hẹn giờ giữ ấm tự động, tiện hấp gà cá hải sản.</small></div></a>
+          <a class="hp-card" href="san-pham-camera-vlog-5k-ai-gimbal.html"><img src="camera-vlog-5k-ai-gimbal.jpg" alt="Camera Vlog 5K AI Theo Dõi Khuôn Mặt Chống Rung Gimbal Xoay 330°"><div class="hp-body"><span class="rlabel">Deal Shopee · Công nghệ</span><strong>Camera Vlog 5K AI Theo Dõi Khuôn Mặt Chống Rung Gimbal Xoay 330°</strong><small>Quay video 5K Ultra HD, chụp 75MP, AI bám khuôn mặt, màn hình cảm ứng 1.72 inch, WiFi.</small></div></a>
+          <a class="hp-card" href="san-pham-bep-ga-rinnai-noi-dia-nhat.html"><img src="bep-ga-rinnai-noi-dia-nhat.jpg" alt="Bếp Ga Rinnai Hàng Nội Địa Nhật Chống Cháy Nồi Tiết Kiệm Ga 30%"><div class="hp-body"><span class="rlabel">Deal Shopee · Rinnai</span><strong>Bếp Ga Rinnai Hàng Nội Địa Nhật Chống Cháy Nồi Tiết Kiệm Ga 30%</strong><small>Cảm biến chống cháy nồi khi cạn nước, tự khóa ga an toàn, tặng 1 cặp pin đại &amp; dây ga 1m.</small></div></a>
+          <a class="hp-card" href="san-pham-smart-tivi-hikers-65-inch-4k-hk65a500ua.html"><img src="smart-tivi-hikers-65-inch-4k-hk65a500ua.jpg" alt="Smart Tivi Hikers 65 inch 4K HK65A500UA (Điều khiển giọng nói, Android TV)"><div class="hp-body"><span class="rlabel">Deal Shopee · Hikers</span><strong>Smart Tivi Hikers 65 inch 4K HK65A500UA (Điều khiển giọng nói, Android TV)</strong><small>Tivi 65 inch 4K Ultra HD, điều khiển giọng nói, trả góp 0%, bảo hành 2 năm.</small></div></a>
+          <a class="hp-card" href="san-pham-tivi-mini-led-samsung-m77ha-2026.html"><img src="smart-tivi-samsung-vision-ai-mini-led-m77ha-4k-2026.jpg" alt="Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026)"><div class="hp-body"><span class="rlabel">Deal Shopee · Samsung</span><strong>Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026)</strong><small>Smart Tivi Mini LED 4K thế hệ 2026, Samsung Vision AI, bảo hành 2 năm.</small></div></a>
+          <a class="hp-card" href="san-pham-google-tivi-tcl-qd-miniled-55-inch-55t8d.html"><img src="google-tivi-tcl-qd-miniled-55-inch-55t8d.jpg" alt="Google Tivi TCL QD-Mini LED 4K 55 Inch 55T8D (144Hz, HDR10+, Dolby Atmos)"><div class="hp-body"><span class="rlabel">Deal Shopee · TCL</span><strong>Google Tivi TCL QD-Mini LED 4K 55 Inch 55T8D (144Hz, HDR10+, Dolby Atmos)</strong><small>QD-Mini LED 4K 55 inch, tần số quét 144Hz, HDR10+, Dolby Atmos.</small></div></a>
+          <a class="hp-card" href="san-pham-bep-tu-hafele-hc-i2732a-536-61-726.html"><img src="bep-tu-hafele-hc-i2732a.jpg" alt="Bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726"><div class="hp-body"><span class="rlabel">Deal Shopee · Hafele</span><strong>Bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726</strong><small>Kính SCHOTT Ceran, Inverter, công suất tới 4400W, xuất xứ Malaysia, BH 3 năm.</small></div></a>
+          <a class="hp-card" href="san-pham-chuong-cua-man-hinh-tuya-7-inch-1080p.html"><img src="chuong-cua-man-hinh-tuya-7-inch-1080p.jpg" alt="Chuông Cửa Màn Hình Cảm Ứng 7 Inch Tuya WiFi 1080P HD"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫2,914,000</span><strong>Chuông Cửa Màn Hình Cảm Ứng 7 Inch Tuya WiFi 1080P HD</strong><small>Màn hình cảm ứng 7 inch, camera 1080P chống nước, điều khiển qua app Tuya.</small></div></a>
+          <a class="hp-card" href="san-pham-he-thong-bao-dong-fuers-wifi-gsm.html"><img src="he-thong-bao-dong-fuers-wifi-gsm.jpg" alt="Hệ Thống Báo Động An Ninh Gia Đình FUERS WiFi GSM 10 Vùng"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫1,231,000</span><strong>Hệ Thống Báo Động An Ninh Gia Đình FUERS WiFi GSM 10 Vùng</strong><small>Kết nối WiFi + SIM GSM, app Tuya Smart, 10 vùng bảo vệ kèm cảm biến.</small></div></a>
+          <a class="hp-card" href="san-pham-bep-tu-hong-ngoai-junger-sis-66.html"><img src="bep-tu-hong-ngoai-junger-sis-66.jpg" alt="Bếp từ đôi hồng ngoại Junger SIS-66"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫13,290,000</span><strong>Bếp từ đôi hồng ngoại Junger SIS-66</strong><small>Công suất 4200W, Inverter, sản xuất Thái Lan, bảo hành 36 tháng.</small></div></a>
+          <a class="hp-card" href="san-pham-may-loc-nuoc-ro-truliva-eco-600g.html"><img src="may-loc-nuoc-ro-truliva-eco-600g.jpg" alt="Máy lọc nước RO uống trực tiếp Truliva Eco 600G"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫8,990,000</span><strong>Máy lọc nước RO uống trực tiếp Truliva Eco 600G</strong><small>Âm tủ không bình chứa, tốc độ 1,5L/phút, quà tặng 1,5TR &amp; lắp đặt 0đ.</small></div></a>
+          <a class="hp-card" href="san-pham-robot-hut-bui-hitachi-rv-x20p.html"><img src="robot-hut-bui-hitachi-rv-x20p.jpg" alt="Robot Hút Bụi Lau Nhà Hitachi RV-X20P"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫8,790,000</span><strong>Robot Hút Bụi Lau Nhà Hitachi RV-X20P</strong><small>Lực hút 5000Pa, điều hướng LDS lưu 5 bản đồ, bảo hành 24 tháng.</small></div></a>
+          <a class="hp-card" href="san-pham-noi-com-dien-mini-da-nang-hap-lau.html"><img src="noi-com-dien-mini-da-nang-hap-lau.jpg" alt="Nồi cơm điện mini đa năng nấu cơm, hấp, luộc và lẩu"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫658,000</span><strong>Nồi cơm điện mini đa năng nấu cơm, hấp, luộc và lẩu</strong><small>Gọn nhẹ cho gia đình nhỏ, nấu cơm, hấp, luộc và lẩu.</small></div></a>
+          <a class="hp-card" href="san-pham-noi-com-dien-supor-titanium-ih-khong-ma-4l.html"><img src="noi-com-dien-supor-titanium-ih-khong-ma-4l.jpg" alt="Supor | Nồi Cơm Điện Titanium IH Không Mạ 4L"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫13,315,000</span><strong>Supor | Nồi Cơm Điện Titanium IH Không Mạ 4L</strong><small>Lòng niêu Titanium nguyên chất không mạ 4L, kèm xửng hấp tách đường.</small></div></a>
+          <a class="hp-card" href="san-pham-noi-com-dien-supor-titanium-ih-khong-lop-phu.html"><img src="noi-com-dien-supor-titanium-ih-4l.jpg" alt="Supor | Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫11,113,000</span><strong>Supor | Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ</strong><small>Lòng nồi Titanium nguyên chất không lớp phủ 4L, IH + khí nóng + hồng ngoại xa.</small></div></a>
+          <a class="hp-card" href="san-pham-bep-am-tu-doi-inverter-feuer-f688.html"><img src="bep-am-tu-doi-inverter-feuer-f688.jpg" alt="Bếp âm từ đôi inverter FEUER F688 - Mặt kính SuperKeramik từ Đức, Sôi liu riu, NK Malaysia, BH 3 năm"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫9,419,000</span><strong>Bếp âm từ đôi inverter FEUER F688 - Mặt kính SuperKeramik từ Đức, Sôi liu riu, NK Malaysia, BH 3 năm</strong><small>Mặt kính SuperKeramik Đức phủ Atranzit, 4200W, sôi liu riu, BH 3 năm.</small></div></a>
+          <a class="hp-card" href="san-pham-bep-dien-tu-doi-nanoco-nicl481.html"><img src="bep-dien-tu-doi-nanoco-nicl481.jpg" alt="Bếp điện từ đôi Nanoco NICL481 - Công nghệ hiện đại, an toàn tuyệt đối!"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫10,900,000</span><strong>Bếp điện từ đôi Nanoco NICL481 - Công nghệ hiện đại, an toàn tuyệt đối!</strong><small>Booster 5200W, công nghệ Inverter Half-Bridge sôi liu riu, mâm dây đồng 100%.</small></div></a>
+          <a class="hp-card" href="san-pham-may-loc-nuoc-robot-hydroelite-9.html"><img src="may-loc-nuoc-robot-hydroelite-9.jpg" alt="Máy Lọc Nước R.O Hydrogen Kiềm Nóng Thông Minh Lạnh ROBOT HydroElite-9"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫11,270,000</span><strong>Máy Lọc Nước R.O Hydrogen Kiềm Nóng Thông Minh Lạnh ROBOT HydroElite-9</strong><small>5 loại nước pH ~7.0–9.5, nóng tức thì 4 mức nhiệt, làm lạnh Block.</small></div></a>
+          <a class="hp-card" href="san-pham-may-loc-nuoc-robot-spring-pro-9410g-ur.html"><img src="may-loc-nuoc-robot-spring-pro-9410g-ur.jpg" alt="Máy Lọc Nước ROBOT Bán Công Nghiệp Lọc R.O + UF SPRING Pro 9410G-UR"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫10,010,000</span><strong>Máy Lọc Nước ROBOT Bán Công Nghiệp Lọc R.O + UF SPRING Pro 9410G-UR</strong><small>10 cấp lọc bảo vệ 3 tầng UF + R.O + RMC-LCD, công suất lọc 100L/H.</small></div></a>
+          <a class="hp-card" href="san-pham-robot-hut-bui-kuchen-ku-ppr2809.html"><img src="robot-hut-bui-kuchen-ku-ppr2809.jpg" alt="Robot lau nhà, hút bụi KU PPR2809 - KUCHEN Đức nhập khẩu chính hãng"><div class="hp-body"><span class="rlabel">Sản phẩm mới · ₫10,500,000</span><strong>Robot lau nhà, hút bụi KU PPR2809 - KUCHEN Đức nhập khẩu chính hãng</strong><small>Thân mỏng 7,5 cm, lực hút 2700Pa, bình nước điện tử 350ml.</small></div></a>
+          <a class="hp-card" href="san-pham-robot-hut-bui-lydsto-r3.html"><img src="robot-hut-bui-lydsto-r3.jpg" alt="Robot hút bụi lau nhà thông minh Xiaomi LYDSTO R3, tự đổ rác (Bản quốc tế)"><div class="hp-body"><span class="rlabel">Sản phẩm mới · ₫5,586,000</span><strong>Robot hút bụi lau nhà thông minh Xiaomi LYDSTO R3, tự đổ rác (Bản quốc tế)</strong><small>Hút bụi lau nhà kết hợp trạm sạc tự đổ rác, bản quốc tế.</small></div></a>
+          <a class="hp-card" href="san-pham-may-hut-bui-khong-day-yofidra-1-5l.html"><img src="may-hut-bui-khong-day-yofidra-1-5l.jpg" alt="Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V</strong><small>Lực hút 27–30KPa, 2 tốc độ, động cơ BL, hộp chứa bụi 1.5L, tương thích pin Makita 18V–21V.</small></div></a>
+          <a class="hp-card" href="san-pham-tu-lanh-luu-tru-insulin-2-8-do.html"><img src="tu-lanh-mini-insulin-2-8-do.jpg" alt="Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C</strong><small>Màn hình nhiệt độ, 2 chế độ làm lạnh – giữ ấm, dùng gia đình, văn phòng, ký túc xá &amp; ô tô.</small></div></a>
+          <a class="hp-card" href="san-pham-tu-lanh-o-to-mini-cam-tay-sast-12v-24v.html"><img src="tu-lanh-mini-sast.jpg" alt="Tủ lạnh ô tô mini cầm tay SAST 12V/24V 2 cánh nóng lạnh"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Tủ lạnh ô tô mini cầm tay SAST 12V/24V 2 cánh nóng lạnh</strong><small>2 cánh chia ngăn nóng – lạnh 2 chiều, chạy êm ~50W, dùng ô tô 12V/24V và 220V.</small></div></a>
+          <a class="hp-card" href="san-pham-tu-lanh-toshiba-194l-gr-rt252we-pmv52.html"><img src="tu-lanh-toshiba-194l.jpg" alt="Tủ lạnh Toshiba Inverter 194 lít GR-RT252WE-PMV(52)"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Tủ lạnh Toshiba Inverter 194 lít GR-RT252WE-PMV(52)</strong><small>194L gọn đẹp, ngăn Cooling Zone không cần rã đông, PureBio Ag+ Bio, Origin Inverter.</small></div></a>
+          <a class="hp-card" href="san-pham-binh-giu-nhiet-elmich-el8352.html"><img src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bình giữ nhiệt Elmich 1,9 lít"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Bình giữ nhiệt Elmich 1,9 lít</strong><small>Inox 304, giữ lạnh và giữ nóng lâu, miệng bình rộng dễ vệ sinh.</small></div></a>
+          <a class="hp-card" href="san-pham-bo-dao-redchef-6-mon.html"><img src="bo-dao-redchef-6-mon.jpg" alt="Bộ dao Redchef 6 món"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Bộ dao Redchef 6 món</strong><small>Thép không gỉ, đủ dao cho sơ chế hằng ngày, có giá cắm dao.</small></div></a>
+          <a class="hp-card" href="san-pham-may-ep-bosch-mes25a0.html"><img src="may-ep-bosch-mes25a0.jpg" alt="Máy ép trái cây Bosch MES25A0"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Máy ép trái cây Bosch MES25A0</strong><small>Ly tâm 700W, ống nạp lớn, ép nguyên quả và dễ tháo rửa.</small></div></a>
+        </div>
+      </div>
+
+      <div class="page-head" style="background:transparent;">
+        <h2 style="color:var(--navy);">Cập nhật mới nhất (Tự động hiển thị 5 mục)</h2>
+        <p>Tự động đồng bộ từ danh sách bài viết và review sản phẩm mới nhất — bấm chuyển đổi giữa 5 bài viết mới hoặc 5 review mẫu mới.</p>
+        <div id="latestModeSwitch" style="display:inline-flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <button type="button" data-mode="articles" class="latest-mode-btn active" style="padding:8px 16px;border-radius:999px;border:1px solid #0f1b2d;background:#0f1b2d;color:#fff;font-weight:700;cursor:pointer;font-size:0.9rem;">5 Bài viết mới nhất</button>
+          <button type="button" data-mode="reviews" class="latest-mode-btn" style="padding:8px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;cursor:pointer;font-size:0.9rem;">5 Review mẫu mới nhất</button>
+        </div>
+      </div>
+
+      <div class="grid" id="autoLatestGrid" style="margin-bottom:44px;">
+        <div class="card"><img class="card-thumb" src="noi-com-philips-hd3170.jpg" alt="Gợi Ý Thực Đơn 7 Ngày Cơm Gia Đình Đủ Chất, Dễ Nấu Với Bộ Thiết Bị Bếp Cơ Bản" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Gợi Ý Thực Đơn 7 Ngày Cơm Gia Đình Đủ Chất, Dễ Nấu Với Bộ Thiết Bị Bếp Cơ Bản</h3><p>Lên thực đơn cân bằng đạm – xơ – tinh bột cho cả tuần kèm cách phân bổ món chiên, hấp, kho, canh hợp lý để nấu nhanh mà cả nhà đều thích.</p><a class="more" href="bai-92-thuc-don-7-ngay-com-gia-dinh-du-chat-de-nau-voi-bo-thiet-bi-bep-co-ban.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bep-tu-hong-ngoai-junger-sis-66.jpg" alt="Cách Khử Mùi Dầu Mỡ, Vệ Sinh Bếp Và Nồi Chảo Sạch Bóng Sau Khi Nấu Nướng" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Cách Khử Mùi Dầu Mỡ, Vệ Sinh Bếp Và Nồi Chảo Sạch Bóng Sau Khi Nấu Nướng</h3><p>Mẹo dùng baking soda, chanh tươi và giấm trắng làm sạch mặt kính bếp từ, khử mùi giỏ nồi chiên không dầu và giữ mặt bếp luôn khô thoáng.</p><a class="more" href="bai-91-cach-khu-mui-dau-mo-ve-sinh-bep-va-noi-chao-sach-bong-sau-khi-nau.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bí Quyết Giữ Đồ Ăn Nóng Sốt Cả Ngày Khi Mang Cơm Văn Phòng Hoặc Đi Dã Ngoại" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Bí Quyết Giữ Đồ Ăn Nóng Sốt Cả Ngày Khi Mang Cơm Văn Phòng Hoặc Đi Dã Ngoại</h3><p>Mẹo tráng nước sôi làm nóng ruột bình trước khi cho canh, cháo hoặc cơm nóng vào bình giữ nhiệt inox 304 để giữ nhiệt tốt suốt 6–8 tiếng.</p><a class="more" href="bai-90-bi-quyet-giu-do-an-nong-sot-ca-ngay-khi-mang-com-van-phong-hoac-di-da-ngoai.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bep-am-tu-doi-inverter-feuer-f688.jpg" alt="Mẹo Nấu Ăn Tiết Kiệm Một Nửa Thời Gian Cho Người Bận Rộn Với Bếp Từ Đôi Inverter" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Mẹo Nấu Ăn Tiết Kiệm Một Nửa Thời Gian Cho Người Bận Rộn Với Bếp Từ Đôi Inverter</h3><p>Cách sắp xếp trình tự nấu 3 món trong 25 phút trên bếp từ hai vùng nấu, tận dụng tính năng hẹn giờ và giữ ấm để bữa tối luôn nóng sốt.</p><a class="more" href="bai-89-meo-nau-an-tiet-kiem-thoi-gian-cho-nguoi-ban-ron-voi-bep-tu-doi-inverter.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bep-nuong-dien-bbq-1500w.jpg" alt="Cách Làm Đồ Nướng BBQ Chuẩn Vị Quán Cho Bữa Tiệc Cuối Tuần Tại Nhà" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Cách Làm Đồ Nướng BBQ Chuẩn Vị Quán Cho Bữa Tiệc Cuối Tuần Tại Nhà</h3><p>Công thức sốt ướp thịt nướng kiểu Hàn Quốc và BBQ truyền thống, cách thái độ dày miếng thịt 0,7cm và mẹo nướng trên bếp điện chống dính không khói.</p><a class="more" href="bai-88-cach-lam-do-nuong-bbq-chuan-vi-quan-cho-bua-tiec-cuoi-tuan-tai-nha.html">Đọc bài →</a></div>
+      </div>
+
+      <div class="page-head" style="background:transparent;">
+        <h2 style="color:var(--navy);">Bài viết mới nhất</h2>
+        <p>Các bài hướng dẫn và so sánh mới nhất, cập nhật đều đặn.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card"><img class="card-thumb" src="may-hut-bui-khong-day-yofidra-1-5l.jpg" alt="Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn robot hút bụi lau nhà tự động cho căn hộ và nhà phố</h3><p>Hướng dẫn chọn robot hút bụi lau nhà theo công nghệ điều hướng LiDAR, lực hút Pa, dung lượng pin, khả năng vượt gờ và diện tích mặt sàn.</p><a class="more" href="bai-35-cach-chon-robot-hut-bui-lau-nha-tu-dong-cho-gia-dinh.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="smart-tivi-hikers-65-inch-4k-hk65a500ua.jpg" alt="Smart Tivi Hikers 65 inch 4K HK65A500UA" loading="lazy"><div class="tag">Review</div><h3>Review Smart Tivi Hikers 65 inch 4K HK65A500UA: màn hình lớn giá mềm, điều khiển giọng nói</h3><p>Đánh giá chi tiết Smart Tivi Hikers 65 inch 4K HK65A500UA: màn hình lớn 65 inch 4K Ultra HD tràn viền khung kim loại, Android TV tích hợp điều khiển giọng nói, hỗ trợ trả góp 0% và bảo hành 2 năm.</p><a class="more" href="bai-40-review-smart-tivi-hikers-65-inch-4k-hk65a500ua.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="smart-tivi-samsung-vision-ai-mini-led-m77ha-4k-2026.jpg" alt="Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026)" loading="lazy"><div class="tag">Review</div><h3>Review Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026): có gì mới?</h3><p>Đánh giá chi tiết Tivi Mini LED Samsung M77HA - Mới 2026: công nghệ đèn nền Mini LED 4K độ tương phản cao, Samsung Vision AI 2026, thiết kế MetalStream viền mỏng ba cạnh, bảo hành 2 năm.</p><a class="more" href="bai-39-review-tivi-mini-led-samsung-m77ha-4k-2026.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="google-tivi-tcl-qd-miniled-55-inch-55t8d.jpg" alt="Google Tivi TCL QD-Mini LED 4K 55 Inch 55T8D" loading="lazy"><div class="tag">Review</div><h3>Review Google Tivi TCL QD-Mini LED 4K 55 inch 55T8D: màn hình 144Hz, HDR10+, Dolby Atmos</h3><p>Đánh giá chi tiết Google Tivi TCL QD-Mini LED 4K 55 inch 55T8D: đèn nền QD-Mini LED kết hợp tấm nền HVA, tần số quét gốc 144Hz (hỗ trợ 288 VRR), chuẩn HDR10+ và âm thanh Dolby Atmos.</p><a class="more" href="bai-38-review-google-tivi-tcl-qd-miniled-55-inch-55t8d-144hz.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bep-tu-hafele-hc-i2732a.jpg" alt="Bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726" loading="lazy"><div class="tag">Review</div><h3>Review bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726: kính SCHOTT Ceran, Inverter có đáng mua?</h3><p>Đánh giá chi tiết bếp từ đôi lắp âm Hafele HC-I2732A 536.61.726: mặt kính SCHOTT Ceran, công nghệ Inverter, công suất tối đa 4400W (Booster 2.2 kW), khoét đá 680 × 380 mm, xuất xứ Malaysia.</p><a class="more" href="bai-37-review-bep-tu-doi-hafele-hc-i2732a-536-61-726.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="chuong-cua-man-hinh-tuya-7-inch-1080p.jpg" alt="Chuông Cửa Màn Hình Cảm Ứng 7 Inch Tuya WiFi 1080P HD" loading="lazy"><div class="tag">Review</div><h3>Review chuông cửa màn hình cảm ứng 7 inch Tuya WiFi 1080P HD: có đáng lắp cho nhà phố?</h3><p>Đánh giá chi tiết chuông cửa màn hình cảm ứng 7 inch Tuya WiFi 1080P HD: quan sát góc rộng 140°, đàm thoại 2 chiều qua app Tuya Smart/Smart Life, mở khóa từ xa và lưu thẻ nhớ.</p><a class="more" href="bai-36-review-chuong-cua-man-hinh-tuya-7-inch-1080p-cho-nha-pho.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="tu-lanh-inox-4-canh.jpg" alt="Tủ lạnh công nghiệp inox 4 cánh" loading="lazy"><div class="tag">Bài mới</div><h3>Kinh nghiệm chọn tủ lạnh công nghiệp inox 4 cánh cho quán ăn, nhà hàng</h3><p>Hướng dẫn chọn tủ mát, tủ đông inox 4 cánh cho bếp kinh doanh: dung tích thực, chất liệu inox chống gỉ, chế độ làm lạnh quạt gió và tiêu thụ điện.</p><a class="more" href="bai-34-kinh-nghiem-chon-tu-lanh-cong-nghiep-inox-4-canh-cho-quan-an.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="kerui-bo-bao-dong.jpg" alt="Bộ báo động chống trộm Kerui" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn thiết bị báo động chống trộm cho nhà ở và cửa hàng nhỏ</h3><p>Tiêu chí chọn bộ báo động chống trộm độc lập hoặc kết nối điện thoại: cảm biến cửa từ, hồng ngoại PIR, âm lượng còi hú và pin dự phòng.</p><a class="more" href="bai-33-cach-chon-thiet-bi-bao-dong-chong-trom-cho-nha-o-va-cua-hang.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bo-chao-redchef-9-mon.jpg" alt="Bộ nồi chảo Redchef 9 món" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn bộ nồi chảo chống dính dùng được cho bếp từ</h3><p>Hướng dẫn chọn bộ nồi chảo đồng bộ cho gia đình: chất liệu đáy từ, lớp phủ chống dính an toàn, tay cầm cách nhiệt và kích cỡ đủ dùng.</p><a class="more" href="bai-32-cach-chon-bo-noi-chao-chong-dinh-dung-duoc-cho-bep-tu.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Bếp từ đôi Kangaroo KGIC38D1C" loading="lazy"><div class="tag">Bài mới</div><h3>Kinh nghiệm chọn bếp từ đôi âm cho gia đình nấu ăn hằng ngày</h3><p>Những tiêu chí quan trọng khi chọn bếp từ đôi: mặt kính chịu lực chịu nhiệt, tổng công suất, mâm từ, tính năng an toàn và kích thước khoét đá.</p><a class="more" href="bai-31-kinh-nghiem-chon-bep-tu-doi-am-cho-gia-dinh.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="may-xay-ca-phe-wancle.jpg" alt="Máy xay cà phê mini Wancle" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn máy xay cà phê mini tại nhà giữ trọn hương vị</h3><p>Kinh nghiệm chọn máy xay cà phê mini theo kiểu lưỡi xay, dung tích hộc hạt, độ mịn bột và cách vệ sinh để pha phin hay espresso đều chuẩn vị.</p><a class="more" href="bai-30-cach-chon-may-xay-ca-phe-mini-tai-nha.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="may-xay-nau-kangaroo-kgnm135b01.jpg" alt="Máy xay nấu đa năng Kangaroo KGNM135B01" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn máy xay nấu sữa hạt đa năng cho gia đình</h3><p>Hướng dẫn chọn máy xay nấu đa năng theo công suất gia nhiệt, lưỡi dao inox, dung tích cối và độ ồn để nấu sữa hạt, súp, sinh tố tiện lợi.</p><a class="more" href="bai-29-cach-chon-may-xay-nau-sua-hat-da-nang-cho-gia-dinh.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="may-loc-nuoc-kangaroo-kg11s9-h4.jpg" alt="Máy lọc nước" loading="lazy"><div class="tag">Bài viết</div><h3>RO, UF hay nano: nên chọn công nghệ lọc nước nào?</h3><p>Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình.</p><a class="more" href="bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="noi-com-philips-hd3170.jpg" alt="Nồi cơm điện" loading="lazy"><div class="tag">Bài viết</div><h3>Tiêu chí chọn nồi cơm điện cho gia đình</h3><p>Nồi cơm điện là thiết bị dùng hằng ngày nên chất lượng nấu và độ bền rất quan trọng. Bạn nên chọn theo số người ăn và cách nấu của gia đình.</p><a class="more" href="bai-05-tieu-chi-chon-noi-com-dien-cho-gia-dinh.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Bếp từ đôi" loading="lazy"><div class="tag">Bài viết</div><h3>Bếp từ hay bếp hồng ngoại: nên mua loại nào?</h3><p>Bếp từ và bếp hồng ngoại đều phổ biến trong bếp gia đình, nhưng nguyên lý nấu và yêu cầu về nồi hoàn toàn khác nhau.</p><a class="more" href="bai-06-bep-tu-hay-bep-hong-ngoai-nen-mua-loai-nao.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bo-chao-redchef-9-mon.jpg" alt="Bộ nồi chảo chống dính" loading="lazy"><div class="tag">Bài viết</div><h3>Cách chọn chảo chống dính an toàn</h3><p>Chảo chống dính giúp nấu ít dầu và dễ rửa. Để dùng lâu bền và an toàn, bạn cần chú ý đến lớp phủ, đáy chảo và cách sử dụng.</p><a class="more" href="bai-07-cach-chon-chao-chong-dinh-an-toan.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bo-dao-redchef-6-mon.jpg" alt="Bộ dao bếp" loading="lazy"><div class="tag">Bài viết</div><h3>Nên chọn loại dao bếp nào cho gia đình?</h3><p>Một bộ dao bếp tốt giúp nấu nướng nhanh và an toàn hơn. Bạn không cần nhiều dao, chỉ cần vài loại thực sự cần thiết.</p><a class="more" href="bai-08-nen-chon-loai-dao-bep-nao-cho-gia-dinh.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="may-hut-bui-khong-day-yofidra-1-5l.jpg" alt="Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V" loading="lazy"><div class="tag">Bài viết</div><h3>Máy hút bụi cầm tay: chọn theo nhu cầu</h3><p>Máy hút bụi cầm tay tiện cho việc dọn dẹp nhanh, nhưng mỗi loại phù hợp với không gian và thói quen khác nhau.</p><a class="more" href="bai-09-may-hut-bui-cam-tay-chon-theo-nhu-cau.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="noi-com-philips-hd3170.jpg" alt="Nồi điện gia đình" loading="lazy"><div class="tag">Bài viết</div><h3>Nồi áp suất điện có nên mua không?</h3><p>Nồi áp suất điện giúp nấu nhanh các món cần hầm lâu. Tuy nhiên, không phải gia đình nào cũng cần một chiếc.</p><a class="more" href="bai-10-noi-ap-suat-dien-co-nen-mua-khong.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Thiết bị bếp" loading="lazy"><div class="tag">Bài viết</div><h3>Chọn lò vi sóng theo kích thước bếp</h3><p>Lò vi sóng chiếm khá nhiều không gian trên bàn bếp. Đo đạc trước khi mua giúp bạn tránh chọn nhầm kích thước.</p><a class="more" href="bai-11-chon-lo-vi-song-theo-kich-thuoc-bep.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bình giữ & đun nước" loading="lazy"><div class="tag">Bài viết</div><h3>Dung tích và chất liệu bình đun siêu tốc</h3><p>Bình đun siêu tốc là thiết bị đun nước nhanh và tiết kiệm thời gian. Dung tích và chất liệu thân bình ảnh hưởng đến cách bạn sử dụng.</p><a class="more" href="bai-12-dung-tich-va-chat-lieu-binh-dun-sieu-toc.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="may-xay-ca-phe-wancle.jpg" alt="Pha chế tại nhà" loading="lazy"><div class="tag">Bài viết</div><h3>Máy pha cà phê mini cho gia đình</h3><p>Máy pha cà phê mini giúp bạn thưởng thức cà phê tại nhà mà không cần ra quán. Nên chọn loại phù hợp với cách bạn uống cà phê.</p><a class="more" href="bai-13-may-pha-ca-phe-mini-cho-gia-dinh.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="noi-chien-15l-2.jpg" alt="Nồi chiên không dầu" loading="lazy"><div class="tag">Bài viết</div><h3>Cách bảo quản nồi chiên không dầu đúng cách</h3><p>Nồi chiên không dầu bền hơn nếu được vệ sinh và cất giữ đúng cách. Một số thói quen nhỏ có thể làm giảm tuổi thọ máy rất nhanh.</p><a class="more" href="bai-14-cach-bao-quan-noi-chien-khong-dau-dung-cach.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="may-ep-bosch-mes25a0.jpg" alt="Máy ép & máy xay" loading="lazy"><div class="tag">Bài viết</div><h3>Cách vệ sinh máy xay và máy ép</h3><p>Máy xay và máy ép tiếp xúc trực tiếp với thực phẩm nên cần vệ sinh kỹ sau mỗi lần dùng. Vệ sinh đúng cách cũng giúp bảo vệ lưỡi dao và gioăng cao su.</p><a class="more" href="bai-15-cach-ve-sinh-may-xay-va-may-ep.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bo-chao-redchef-9-mon.jpg" alt="Mua đồ gia dụng online" loading="lazy"><div class="tag">Bài viết</div><h3>Sai lầm thường gặp khi mua đồ gia dụng online</h3><p>Mua đồ gia dụng trên sàn thương mại điện tử tiện lợi, nhưng dễ mắc một số sai lầm nếu chỉ nhìn giá và hình ảnh.</p><a class="more" href="bai-16-sai-lam-thuong-gap-khi-mua-do-gia-dung-online.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Công suất W" loading="lazy"><div class="tag">Bài viết</div><h3>Cách đọc công suất (W) trên nhãn sản phẩm</h3><p>Công suất là thông số xuất hiện trên hầu hết đồ gia dụng. Hiểu ý nghĩa của nó giúp bạn so sánh các sản phẩm chính xác hơn.</p><a class="more" href="bai-17-cach-doc-cong-suat-w-tren-nhan-san-pham.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="may-xay-ca-phe-wancle.jpg" alt="Đánh giá sản phẩm" loading="lazy"><div class="tag">Bài viết</div><h3>Cách kiểm tra đánh giá sản phẩm trên sàn thương mại điện tử</h3><p>Đánh giá của người mua là nguồn thông tin quan trọng, nhưng không phải đánh giá nào cũng đáng tin. Biết cách lọc giúp bạn ra quyết định tốt hơn.</p><a class="more" href="bai-18-cach-kiem-tra-danh-gia-san-pham-tren-san-thuong-mai-die.html">Đọc bài →</a></div>
+        <div class="card"><img class="card-thumb" src="bo-dao-redchef-6-mon.jpg" alt="Dụng cụ nhà bếp cơ bản" loading="lazy"><div class="tag">Bài viết</div><h3>Bộ dụng cụ nhà bếp cơ bản cho người mới ở riêng</h3><p>Khi mới ở riêng, bạn không cần mua đầy đủ mọi thứ ngay. Một bộ dụng cụ cơ bản đủ để nấu phần lớn món ăn hằng ngày.</p><a class="more" href="bai-19-bo-dung-cu-nha-bep-co-ban-cho-nguoi-moi-o-rieng.html">Đọc bài →</a></div>
+      </div>
+
+      <div class="featured-comparisons-bar" style="margin:28px 0 8px;padding:14px 18px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;">
+        <strong style="color:#0f172a;margin-right:10px;">Bài so sánh nổi bật:</strong>
+        <a href="bai-71-so-sanh-camera-vlog-5k-ai-gimbal-zitek-motioncam-x3-pro-va-camera-hanh-trinh-yyluut-l9.html" style="color:#0f4c81;text-decoration:underline;">So sánh Camera Vlog 5K, ZITEK MotionCam X3 Pro &amp; YYLUUT L9</a> ·
+        <a href="bai-72-so-sanh-bep-ga-rinnai-noi-dia-nhat-voi-bep-tu-doi-elmich-ice8852-feuer-f688-nanoco-nicl481.html" style="color:#0f4c81;text-decoration:underline;">So sánh Bếp Ga Rinnai Nội Địa Nhật với Bếp Từ Đôi Elmich, Feuer &amp; Nanoco</a>
       </div>
     </div>
-    <div class="page-head" style="background:transparent;">
-      <h2 style="color:var(--navy);">Cập nhật mới nhất (Tự động hiển thị 5 mục)</h2>
-      <p>Tự động đồng bộ từ danh sách bài viết và review sản phẩm mới nhất — bấm chuyển đổi giữa 5 bài viết mới hoặc 5 review mẫu mới.</p>
-      <div id="latestModeSwitch" style="display:inline-flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-        <button type="button" data-mode="articles" class="latest-mode-btn active" style="padding:8px 16px;border-radius:999px;border:1px solid #0f1b2d;background:#0f1b2d;color:#fff;font-weight:700;cursor:pointer;font-size:0.9rem;">5 Bài viết mới nhất</button>
-        <button type="button" data-mode="reviews" class="latest-mode-btn" style="padding:8px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;cursor:pointer;font-size:0.9rem;">5 Review mẫu mới nhất</button>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h4>shopping24h</h4>
+      <p>Review và so sánh đồ gia dụng, nhà bếp nhỏ. Một số liên kết là liên kết tiếp thị liên kết.</p>
+    </div>
+    <div>
+      <h4>Điều hướng</h4>
+      <a href="index.html">Trang chủ</a>
+      <a href="danhmuc.html">Danh mục</a>
+      <a href="review-noi-chien.html">Review mẫu</a>
+      <a href="baiviet.html">Bài viết</a>
+    </div>
+    <div>
+      <h4>Thông tin</h4>
+      <a href="gioi-thieu.html">Giới thiệu</a>
+      <a href="faq.html">Hỏi đáp (FAQ)</a>
+      <a href="mailto:trailuongtai01@gmail.com">trailuongtai01@gmail.com</a>
+    </div>
+    <div>
+      <h4>Nhận bài mới</h4>
+      <div class="newsletter-box">
+        <p>Đăng ký nhận bài review &amp; hướng dẫn chọn đồ gia dụng mới nhất qua Google Form hoặc Mailchimp.</p>
+        <form class="newsletter-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdw25Kgt6mpYR2ctcSRulPnN6BTyVxJtlpHXf9lqGK-90i5-w/viewform?usp=publish-editor" method="get" target="_blank" rel="noopener">
+          <input type="email" name="email" aria-label="Nhập địa chỉ email nhận bài mới" placeholder="Email của bạn (tùy chọn)">
+          <button type="submit">Đăng ký bài mới</button>
+        </form>
+        <div class="newsletter-note">Mở biểu mẫu đăng ký trên <a href="https://docs.google.com/forms/d/e/1FAIpQLSdw25Kgt6mpYR2ctcSRulPnN6BTyVxJtlpHXf9lqGK-90i5-w/viewform?usp=publish-editor" target="_blank" rel="noopener">Google Form</a> (có thể đổi sang Mailchimp dễ dàng).</div>
       </div>
     </div>
-<div class="grid" id="autoLatestGrid">
-<div class="card"><img class="card-thumb" src="noi-com-philips-hd3170.jpg" alt="Gợi Ý Thực Đơn 7 Ngày Cơm Gia Đình Đủ Chất, Dễ Nấu Với Bộ Thiết Bị Bếp Cơ Bản" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Gợi Ý Thực Đơn 7 Ngày Cơm Gia Đình Đủ Chất, Dễ Nấu Với Bộ Thiết Bị Bếp Cơ Bản</h3><p>Lên thực đơn cân bằng đạm – xơ – tinh bột cho cả tuần kèm cách phân bổ món chiên, hấp, kho, canh hợp lý để nấu nhanh mà cả nhà đều thích.</p><a class="more" href="bai-92-thuc-don-7-ngay-com-gia-dinh-du-chat-de-nau-voi-bo-thiet-bi-bep-co-ban.html">Đọc bài →</a></div>
-<div class="card"><img class="card-thumb" src="bep-tu-hong-ngoai-junger-sis-66.jpg" alt="Cách Khử Mùi Dầu Mỡ, Vệ Sinh Bếp Và Nồi Chảo Sạch Bóng Sau Khi Nấu Nướng" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Cách Khử Mùi Dầu Mỡ, Vệ Sinh Bếp Và Nồi Chảo Sạch Bóng Sau Khi Nấu Nướng</h3><p>Mẹo dùng baking soda, chanh tươi và giấm trắng làm sạch mặt kính bếp từ, khử mùi giỏ nồi chiên không dầu và giữ mặt bếp luôn khô thoáng.</p><a class="more" href="bai-91-cach-khu-mui-dau-mo-ve-sinh-bep-va-noi-chao-sach-bong-sau-khi-nau.html">Đọc bài →</a></div>
-<div class="card"><img class="card-thumb" src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bí Quyết Giữ Đồ Ăn Nóng Sốt Cả Ngày Khi Mang Cơm Văn Phòng Hoặc Đi Dã Ngoại" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Bí Quyết Giữ Đồ Ăn Nóng Sốt Cả Ngày Khi Mang Cơm Văn Phòng Hoặc Đi Dã Ngoại</h3><p>Mẹo tráng nước sôi làm nóng ruột bình trước khi cho canh, cháo hoặc cơm nóng vào bình giữ nhiệt inox 304 để giữ nhiệt tốt suốt 6–8 tiếng.</p><a class="more" href="bai-90-bi-quyet-giu-do-an-nong-sot-ca-ngay-khi-mang-com-van-phong-hoac-di-da-ngoai.html">Đọc bài →</a></div>
-<div class="card"><img class="card-thumb" src="bep-am-tu-doi-inverter-feuer-f688.jpg" alt="Mẹo Nấu Ăn Tiết Kiệm Một Nửa Thời Gian Cho Người Bận Rộn Với Bếp Từ Đôi Inverter" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Mẹo Nấu Ăn Tiết Kiệm Một Nửa Thời Gian Cho Người Bận Rộn Với Bếp Từ Đôi Inverter</h3><p>Cách sắp xếp trình tự nấu 3 món trong 25 phút trên bếp từ hai vùng nấu, tận dụng tính năng hẹn giờ và giữ ấm để bữa tối luôn nóng sốt.</p><a class="more" href="bai-89-meo-nau-an-tiet-kiem-thoi-gian-cho-nguoi-ban-ron-voi-bep-tu-doi-inverter.html">Đọc bài →</a></div>
-<div class="card"><img class="card-thumb" src="bep-nuong-dien-bbq-1500w.jpg" alt="Cách Làm Đồ Nướng BBQ Chuẩn Vị Quán Cho Bữa Tiệc Cuối Tuần Tại Nhà" loading="lazy"><div class="tag">Mẹo nấu ăn</div><h3>Cách Làm Đồ Nướng BBQ Chuẩn Vị Quán Cho Bữa Tiệc Cuối Tuần Tại Nhà</h3><p>Công thức sốt ướp thịt nướng kiểu Hàn Quốc và BBQ truyền thống, cách thái độ dày miếng thịt 0,7cm và mẹo nướng trên bếp điện chống dính không khói.</p><a class="more" href="bai-88-cach-lam-do-nuong-bbq-chuan-vi-quan-cho-bua-tiec-cuoi-tuan-tai-nha.html">Đọc bài →</a></div>
-</div>
+  </div>
+  <div class="wrap copy">© 2026 shopping24h. Đã đăng ký bản quyền.</div>
+</footer>
+
+<a class="totop" href="#top" aria-label="Lên đầu trang">↑</a>
+
 <script>
 (function() {
   const grid = document.getElementById("autoLatestGrid");
@@ -1110,1060 +1041,7 @@ a.buy-btn .dot {
     })
     .catch(() => {});
 })();
-</script>>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Review Đồ Gia Dụng, Nhà Bếp & Thiết Bị Thông Minh — shopping24h</title>
-<meta name="description" content="Tổng hợp review chi tiết, bảng so sánh và kinh nghiệm chọn mua đồ gia dụng, thiết bị nhà bếp, máy lọc nước, robot hút bụi, tivi và camera chính hãng.">
-<meta name="robots" content="index, follow">
-<meta name="google-site-verification" content="Y663HHubpBALoHAo2p_J7u2JU9kw-XXKRV3QHqISox8" />
-<link rel="canonical" href="https://shopping24h.ggff.net/">
-<meta property="og:title" content="shopping24h — Review Đồ Gia Dụng, Nhà Bếp & Thiết Bị Thông Minh">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://shopping24h.ggff.net/">
-<style>
-  :root {
-    --navy: #0f1b2d;
-    --navy-2: #1a2b44;
-    --accent: #f26b3a;
-    --accent-dark: #d9542a;
-    --text: #1f2933;
-    --muted: #5b6776;
-    --bg: #f5f6f8;
-    --card: #ffffff;
-    --border: #e3e7ee;
-    --radius: 14px;
-    --shadow: 0 6px 20px rgba(15, 27, 45, 0.08);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    font-size: 16px;
-  }
-  img { max-width: 100%; display: block; }
-  a { color: var(--accent-dark); }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-  /* HEADER */
-  header {
-    background: var(--navy);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-  }
-  .nav-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 66px;
-  }
-  .logo {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 1.35rem;
-    letter-spacing: -0.2px;
-  }
-  .logo span { color: var(--accent); }
-  .menu {
-    display: flex;
-    gap: 6px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .menu a {
-    color: #d7dee9;
-    text-decoration: none;
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: background 0.2s, color 0.2s;
-  }
-  .menu a:hover, .menu a.active { background: var(--navy-2); color: #fff; }
-  .menu-toggle {
-    display: none;
-    background: none;
-    border: 1px solid rgba(255,255,255,0.25);
-    color: #fff;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 1.1rem;
-    cursor: pointer;
-  }
-
-  /* HERO */
-  .hero {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
-    color: #fff;
-    padding: 64px 0 76px;
-  }
-  .hero .eyebrow {
-    display: inline-block;
-    background: rgba(242,107,58,0.15);
-    color: #ffb199;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 18px;
-  }
-  .hero h1 {
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-    line-height: 1.2;
-    margin: 0 0 16px;
-    max-width: 680px;
-  }
-  .hero p {
-    color: #c4cdda;
-    font-size: 1.05rem;
-    max-width: 620px;
-    margin: 0 0 28px;
-  }
-  .btn-primary {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    padding: 13px 24px;
-    border-radius: 10px;
-    font-weight: 600;
-    transition: background 0.2s;
-  }
-  .btn-primary:hover { background: var(--accent-dark); }
-
-  /* SECTIONS */
-  section.page { display: none; padding: 56px 0; }
-  section.page.show { display: block; }
-  .page-head { margin-bottom: 32px; }
-  .page-head h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    margin: 0 0 8px;
-    color: var(--navy);
-  }
-  .page-head p { color: var(--muted); margin: 0; }
-
-  /* GRID + CARDS */
-  .grid {
-    display: grid;
-    gap: 22px;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,27,45,0.12); }
-  .card .icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: #fdeee8;
-    color: var(--accent-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    margin-bottom: 16px;
-  }
-  .card .tag {
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--accent-dark);
-    margin-bottom: 6px;
-  }
-  .card h3 { font-size: 1.12rem; margin: 0 0 10px; color: var(--navy); line-height: 1.35; }
-  .card p { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
-  .card a.more {
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--accent-dark);
-  }
-
-  /* ARTICLE */
-  .article {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 40px;
-    max-width: 780px;
-    margin: 0 auto;
-  }
-  .article h1 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); line-height: 1.25; margin: 0 0 10px; color: var(--navy); }
-  .article .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
-  .article h2 { font-size: 1.3rem; margin: 36px 0 12px; color: var(--navy); }
-  .article p { margin: 0 0 16px; }
-  .disclosure {
-    background: #fff7e8;
-    border-left: 4px solid #f0b429;
-    padding: 14px 16px;
-    border-radius: 8px;
-    font-size: 0.92rem;
-    color: #5c4a1f;
-    margin: 20px 0 28px;
-  }
-  .product {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    margin: 20px 0;
-    background: #fbfcfd;
-  }
-  .product h3 { margin: 0 0 10px; color: var(--navy); font-size: 1.15rem; }
-  .product .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
-  .product .pros-cons div { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.93rem; }
-  .product .pros-cons strong { display: block; margin-bottom: 4px; }
-  .product .pros-cons .pro strong { color: #1e8e5a; }
-  .product .pros-cons .con strong { color: #c0392b; }
-  .product ul { margin: 0; padding-left: 20px; }
-
-  .buy-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  .buy-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 16px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    border: 1px solid var(--border);
-    color: var(--text);
-    background: #fff;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .buy-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
-  .buy-btn .dot { width: 8px; height: 8px; border-radius: 50%; }
-  .dot.shopee { background: #ee4d2d; }
-  .dot.lazada { background: #0f146d; }
-  .dot.tiktok { background: #111; }
-  .dot.tiki { background: #1a94ff; }
-
-  .tips { background: #f0f5ff; border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
-  .tips ul { margin: 8px 0 0; padding-left: 20px; }
-  .faq h3 { font-size: 1.02rem; margin: 18px 0 6px; color: var(--navy); }
-
-  /* FOOTER */
-  footer {
-    background: var(--navy);
-    color: #aab4c4;
-    padding: 40px 0 28px;
-    font-size: 0.92rem;
-  }
-  .foot-grid { display: grid; gap: 24px; grid-template-columns: 2fr 1fr 1fr; }
-  footer h4 { color: #fff; margin: 0 0 10px; font-size: 1rem; }
-  footer a { color: #d7dee9; text-decoration: none; display: block; margin-bottom: 6px; }
-  footer a:hover { color: var(--accent); }
-  .copy { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 28px; padding-top: 18px; text-align: center; font-size: 0.85rem; }
-
-  /* MOBILE */
-  @media (max-width: 820px) {
-    .menu-toggle { display: block; }
-    .menu {
-      display: none;
-      position: absolute;
-      top: 66px;
-      left: 0;
-      right: 0;
-      background: var(--navy);
-      flex-direction: column;
-      padding: 10px 20px 18px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .menu.open { display: flex; }
-    .menu a { display: block; padding: 12px 10px; }
-    .hero { padding: 44px 0 56px; }
-    section.page { padding: 40px 0; }
-    .article { padding: 24px 20px; }
-    .foot-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    .product .pros-cons { grid-template-columns: 1fr; }
-    .buy-btn { flex: 1 1 calc(50% - 10px); justify-content: center; }
-  }
-
-  .search-bar { background: var(--navy-2); padding: 14px 0; }
-  .search-bar .wrap { position: relative; max-width: 680px; }
-  .search-bar input {
-    width: 100%; padding: 13px 18px; border-radius: 12px; border: none;
-    font-size: 1rem; font-family: inherit; outline: none;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-  }
-  .results {
-    position: absolute; left: 20px; right: 20px; top: 100%; margin-top: 6px;
-    background: #fff; border-radius: 12px; box-shadow: var(--shadow);
-    display: none; max-height: 380px; overflow-y: auto; z-index: 60;
-  }
-  .results.show { display: block; }
-  .results a {
-    display: block; padding: 12px 16px; text-decoration: none; color: var(--text);
-    border-bottom: 1px solid var(--border); font-weight: 600;
-  }
-  .results a:last-child { border-bottom: none; }
-  .results a:hover { background: #fdf1ec; }
-  .results a small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
-  .totop {
-    position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px;
-    border-radius: 50%; background: var(--accent); color: #fff; text-decoration: none;
-    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
-    box-shadow: var(--shadow); z-index: 40;
-  }
-  .totop:hover { background: var(--accent-dark); }
-  .meta-line { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
-  .share { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; }
-  .share a {
-    font-size: 0.85rem; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
-    text-decoration: none; color: var(--text); background: #fff;
-  }
-  .share a:hover { border-color: var(--accent); color: var(--accent-dark); }
-
-  /* v2: giao diện rộng hơn, ô tìm kiếm đẹp hơn */
-  .wrap { max-width: 1200px; }
-  .search-bar { background: linear-gradient(180deg, var(--navy-2), var(--navy)); padding: 20px 0 26px; }
-  .search-bar .wrap { position: relative; max-width: 760px; }
-  .search-box {
-    display: flex; align-items: center; gap: 12px;
-    background: #fff; border-radius: 999px; padding: 0 20px; color: var(--muted);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-    transition: box-shadow 0.2s;
-  }
-  .search-box:focus-within { box-shadow: 0 0 0 3px rgba(242,107,58,0.45), 0 10px 30px rgba(0,0,0,0.25); }
-  .search-box svg { flex: none; }
-  .search-box input {
-    flex: 1; min-width: 0; border: none; outline: none; background: transparent;
-    padding: 15px 0; font-size: 1rem; font-family: inherit; color: var(--text);
-  }
-  .search-box input::placeholder { color: #9aa4b2; }
-  .search-box input::-webkit-search-cancel-button { cursor: pointer; }
-  .results { top: calc(100% + 10px); left: 0; right: 0; border-radius: 14px; }
-  .hero { padding: 72px 0 84px; }
-  .hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); }
-  .hero p { font-size: 1.12rem; }
-  .card { border-radius: 16px; }
-  .article { max-width: 860px; }
-  @media (max-width: 560px) {
-    .search-box { padding: 0 14px; }
-    .search-box input { padding: 13px 0; font-size: 0.95rem; }
-    .hero { padding: 48px 0 60px; }
-  }
-
-  /* v3: bố cục menu bên trái cho máy tính */
-  .menu-group {
-    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
-    color: #7f8ca3; padding: 16px 14px 6px;
-  }
-  @media (min-width: 961px) {
-    header {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 250px; height: 100vh;
-      overflow-y: auto; box-shadow: 2px 0 14px rgba(0,0,0,0.12);
-    }
-    header .nav-bar { flex-direction: column; align-items: stretch; height: auto; max-width: none; padding: 22px 14px 28px; }
-    header .logo { padding: 0 8px 12px; font-size: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 6px; }
-    .menu-toggle { display: none; }
-    .menu { display: flex; flex-direction: column; gap: 2px; position: static; background: none; padding: 0; border: none; }
-    .menu a { display: block; padding: 10px 14px; border-radius: 8px; white-space: nowrap; }
-    .search-bar, main, footer { margin-left: 250px; }
-    .search-bar .wrap { max-width: 760px; }
-    footer .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; }
-  }
-  @media (max-width: 960px) {
-    .menu a { white-space: nowrap; }
-  }
-
-  /* v6: icon menu */
-  .menu a { display: flex; align-items: center; gap: 10px; }
-  .menu a svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
-
-  /* v7: nút liên hệ nổi */
-  .chat-fab {
-    position: fixed; right: 18px; bottom: 76px; width: 52px; height: 52px; border-radius: 50%;
-    background: var(--navy); color: #fff; border: none; cursor: pointer; z-index: 45;
-    display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-    transition: background 0.2s, transform 0.2s;
-  }
-  .chat-fab:hover { background: var(--navy-2); transform: translateY(-2px); }
-  .chat-fab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .chat-panel {
-    position: fixed; right: 18px; bottom: 140px; width: 280px; max-width: calc(100vw - 36px);
-    background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 12px 32px rgba(15,27,45,0.18);
-    padding: 18px; z-index: 46; display: none;
-  }
-  .chat-panel.show { display: block; }
-  .chat-panel h4 { margin: 0 0 4px; color: var(--navy); font-size: 1.05rem; }
-  .chat-panel p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
-  .chat-panel a.chat-item {
-    display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px;
-    border: 1px solid var(--border); text-decoration: none; color: var(--text); font-weight: 600; margin-bottom: 8px; font-size: 0.93rem;
-  }
-  .chat-panel a.chat-item:hover { border-color: var(--accent); color: var(--accent-dark); }
-  .chat-panel a.chat-item svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .chat-panel .chat-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 4px 0 0; }
-
-  /* v11: newsletter, cookie consent & faq accordion */
-  .newsletter-box {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    padding: 16px;
-    margin-top: 12px;
-  }
-  .newsletter-box p { margin: 0 0 10px; color: #c4cdda; font-size: 0.9rem; }
-  .newsletter-form { display: flex; flex-wrap: wrap; gap: 8px; }
-  .newsletter-form input[type="email"] {
-    flex: 1 1 200px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: #fff;
-    color: var(--text);
-    font-size: 0.92rem;
-    font-family: inherit;
-  }
-  .newsletter-form button {
-    padding: 10px 16px;
-    border-radius: 8px;
-    border: none;
-    background: var(--accent);
-    color: #fff;
-    font-weight: 600;
-    font-size: 0.92rem;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .newsletter-form button:hover { background: var(--accent-dark); }
-  .newsletter-note { margin-top: 8px; font-size: 0.8rem; color: #9aa7b8; }
-  .newsletter-note a { display: inline; color: #ffb199; text-decoration: underline; }
-
-  .cookie-banner {
-    position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    max-width: 960px;
-    margin: 0 auto;
-    background: var(--navy);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px;
-    padding: 16px 20px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-    z-index: 90;
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .cookie-banner.show { display: flex; }
-  .cookie-banner p { margin: 0; font-size: 0.9rem; color: #dce3ee; flex: 1 1 420px; line-height: 1.5; }
-  .cookie-banner a { color: #ffb199; text-decoration: underline; }
-  .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .cookie-btn {
-    padding: 9px 16px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    border: 1px solid rgba(255,255,255,0.22);
-  }
-  .cookie-accept { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .cookie-accept:hover { background: var(--accent-dark); }
-  .cookie-decline { background: transparent; color: #e2e8f0; }
-  .cookie-decline:hover { background: rgba(255,255,255,0.08); }
-
-  .faq-group { margin-top: 24px; }
-  .faq-group h2 { margin-top: 28px; margin-bottom: 12px; font-size: 1.25rem; color: var(--navy); }
-  details.faq-acc {
-    background: #f9fafc;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 10px;
-    overflow: hidden;
-  }
-  details.faq-acc[open] { background: #fff; border-color: #cbd5e1; }
-  details.faq-acc summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 14px 18px;
-    font-weight: 600;
-    color: var(--navy);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  details.faq-acc summary::-webkit-details-marker { display: none; }
-  details.faq-acc summary::after {
-    content: "+";
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--accent-dark);
-    flex: none;
-  }
-  details.faq-acc[open] summary::after { content: "−"; }
-  .faq-acc-body {
-    padding: 0 18px 16px;
-    color: var(--text);
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-  }
-  .faq-acc-body p:last-child { margin-bottom: 0; }
-  .faq-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
-
-
-  /* v12: quick search chips & hero actions/stats */
-  .quick-tags {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .quick-label {
-    color: #b7c3d4;
-    font-size: 0.84rem;
-    font-weight: 500;
-  }
-  .qtag {
-    background: rgba(255, 255, 255, 0.1);
-    color: #eef3fa;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-size: 0.84rem;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
-  }
-  .qtag:hover, .qtag.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    margin-bottom: 22px;
-  }
-  .hero-actions .btn-primary { margin: 0; }
-  .btn-secondary {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    text-decoration: none;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-weight: 600;
-    transition: background 0.2s, border-color 0.2s;
-  }
-  .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.45);
-  }
-  .hero-updates {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 2px;
-    max-width: 540px;
-  }
-  .hero-updates-label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #9fb3c8;
-  }
-  .hero-updates-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .hero-update-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #e6eef8;
-    font-size: 0.84rem;
-    text-decoration: none;
-    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-  }
-  .hero-update-pill:hover {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.32);
-    color: #fff;
-  }
-  .hero-update-badge {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: var(--accent, #ea580c);
-    color: #fff;
-  }
-
-
-  /* v13: Hero right collage, subtle overlay & article card thumbnails */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 88% 22%, rgba(242, 107, 58, 0.16), transparent 42%),
-      linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
-    color: #fff;
-    padding: 58px 0 72px;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
-    gap: 32px;
-    align-items: center;
-  }
-  .hero-collage {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px;
-    padding: 12px;
-    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
-  }
-  .hero-collage-stack {
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    gap: 12px;
-  }
-  .hero-shot {
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #132238;
-    min-height: 118px;
-  }
-  .hero-shot.main {
-    min-height: 248px;
-  }
-  .hero-shot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .hero-caption {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    padding: 7px 10px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #fff;
-    background: linear-gradient(to top, rgba(11, 20, 34, 0.86), rgba(11, 20, 34, 0));
-  }
-  .card-thumb {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    display: block;
-    background: #eef2f7;
-  }
-  @media (max-width: 860px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    .hero-collage {
-      max-width: 520px;
-    }
-    .hero-shot.main {
-      min-height: 190px;
-    }
-  }
-
-/* v11 */.rlabel{display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);margin-bottom:2px}/* v11: sản phẩm mới trên trang chủ */
-.hp-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.hp-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:var(--text);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.hp-card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.hp-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1f3f6}
-.hp-body{padding:16px 18px 18px}
-.hp-body strong{display:block;color:var(--navy);font-size:1rem;margin:4px 0 6px;line-height:1.35}
-.hp-body small{color:var(--muted);font-size:.88rem}
-/* v12: thông báo cookie */
-.cookie-bar { position:fixed; left:18px; right:90px; bottom:18px; z-index:60; background:#0f1b2d; color:#e6ecf5; border-radius:14px; padding:14px 18px; box-shadow:0 12px 30px rgba(0,0,0,0.3); display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:0.9rem; line-height:1.5; }
-.cookie-bar a { color:#ffb199; }
-.cookie-text { flex:1 1 280px; }
-.cookie-actions { display:flex; gap:8px; flex:none; }
-.cookie-btn { border:none; border-radius:10px; padding:9px 16px; font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; }
-.cookie-btn.accept { background:var(--accent); color:#fff; }
-.cookie-btn.accept:hover { background:var(--accent-dark); }
-.cookie-btn.decline { background:transparent; color:#e6ecf5; border:1px solid rgba(255,255,255,0.35); }
-@media (max-width: 560px) {
-  .cookie-bar { left:10px; right:76px; bottom:10px; padding:12px 14px; }
-}
-
-/* v20: balanced detail buttons & prominent affiliate CTAs across cards & articles */
-.pbody p.short {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 4.1em;
-  line-height: 1.4;
-}
-.pfoot {
-  margin-top: auto;
-  padding-top: 14px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  align-items: stretch;
-}
-.pfoot > a:only-child {
-  grid-column: 1 / -1;
-}
-.pfoot .btn-detail,
-.pfoot .buy-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  min-height: 40px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.88rem;
-  line-height: 1.25;
-  text-align: center;
-  text-decoration: none;
-  box-sizing: border-box;
-  flex: none;
-}
-.pfoot .btn-detail {
-  background: var(--navy);
-  color: #fff;
-  border: 1px solid var(--navy);
-}
-.pfoot .btn-detail:hover {
-  background: var(--navy-2);
-}
-.pfoot .buy-btn,
-a.buy-btn,
-a.nh-btn-pri {
-  background: linear-gradient(135deg, #ff5722, #e64a19) !important;
-  color: #ffffff !important;
-  border: 1px solid #d84315 !important;
-  box-shadow: 0 4px 12px rgba(230, 74, 25, 0.25);
-  font-weight: 700;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
-.pfoot .buy-btn:hover,
-a.buy-btn:hover,
-a.nh-btn-pri:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(230, 74, 25, 0.35);
-  color: #ffffff !important;
-}
-.pfoot .buy-btn .dot,
-a.buy-btn .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff !important;
-  box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
-  flex-shrink: 0;
-}
-.nh-foot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: auto;
-  align-items: stretch;
-}
-.nh-foot > a:only-child {
-  grid-column: 1 / -1;
-}
-.nh-link-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 8px 10px;
-  border-radius: 9px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  text-align: center;
-  box-sizing: border-box;
-}
-.nh-btn-sec {
-  background: var(--navy);
-  color: #fff;
-  border: 1px solid var(--navy);
-}
-.nh-btn-sec:hover {
-  background: var(--navy-2);
-}
-
-
-.model-links, .buy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
-.model-links .buy-btn, .buy-row .buy-btn { width: auto !important; min-width: 210px; justify-content: center; gap: 8px; }
-.model-links .btn-detail, .buy-row .btn-detail { width: auto !important; display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; background: #162438; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
-
-</style>
-
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta property="og:site_name" content="shopping24h">
-<meta name="application-name" content="shopping24h">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "shopping24h",
-  "alternateName": ["Shopping24h", "shopping24h.ggff.net"],
-  "url": "https://shopping24h.ggff.net/"
-}
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8174775743094511"
-     crossorigin="anonymous"></script>
-</head>
-<body id="top">
-
-<header>
-  <div class="wrap nav-bar">
-    <a class="logo" href="index.html" style="display:flex;align-items:center;"><svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f26b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;vertical-align:middle;margin-right:8px;"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5L22 7H6"/></svg>shopping<span>24h</span></a>
-    <button class="menu-toggle" id="menuBtn" aria-label="Mở menu">☰</button>
-    <nav class="menu" id="menu">
-      <div class="menu-group">Tổng quan</div>
-      <a href="index.html" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Trang chủ</a>
-      <a href="danhmuc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Danh mục</a>
-      <a href="review-noi-chien.html"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Review mẫu</a>
-      <a href="baiviet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>Bài viết</a>
-      <a href="meo-nau-an.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Mẹo nấu ăn</a>
-      <a href="gia-vang-bac-the-gioi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Giá vàng bạc TG</a>
-      <a href="xo-so-hom-nay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>Xổ số hôm nay</a>
-      <a href="tu-lanh-inox-4-canh-nha-hang.html"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>Tủ lạnh nhà hàng</a>
-      <div class="menu-group">Thông tin</div>
-      <a href="gioi-thieu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Giới thiệu</a>
-      <a href="ve-chung-toi.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Về chúng tôi</a>
-      <a href="phuong-phap-danh-gia.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Phương pháp đánh giá</a>
-      <a href="faq.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Hỏi đáp (FAQ)</a>
-      <a href="lien-he.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg>Liên hệ</a>
-      <div class="menu-group">Pháp lý</div>
-      <a href="dich-vu-tai-chinh.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Hướng dẫn vay an toàn</a>
-      <a href="chinh-sach-bao-mat.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Chính sách bảo mật</a>
-      <a href="dieu-khoan-su-dung.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Điều khoản sử dụng</a>
-    </nav>
-  </div>
-</header>
-<div class="search-bar">
-  <div class="wrap">
-    <label class="search-box">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input type="search" id="siteSearch" placeholder="Tìm bài viết, danh mục... (ví dụ: nồi chiên, máy lọc nước)" autocomplete="off">
-    </label>
-    <div class="results" id="results"></div>
-    <div class="quick-tags" id="quickTags" aria-label="Từ khóa gợi ý nhanh">
-      <span class="quick-label">Gợi ý nhanh:</span>
-      <button type="button" class="qtag" data-q="Nồi chiên">Nồi chiên</button>
-      <button type="button" class="qtag" data-q="Máy ép">Máy ép</button>
-      <button type="button" class="qtag" data-q="Dao bếp">Dao bếp</button>
-      <button type="button" class="qtag" data-q="Bình giữ nhiệt">Bình giữ nhiệt</button>
-      <button type="button" class="qtag" data-q="Lọc nước">Lọc nước</button>
-    </div>
-  </div>
-</div>
-
-<main>
-<section>
-  <div class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">Đồ gia dụng & nhà bếp nhỏ</span>
-          <h1>Hiểu đúng về sản phẩm, dùng bền cho gia đình bạn!</h1>
-          <p>So sánh thông số, review thực tế và gợi ý theo nhu cầu gia đình bạn. Mọi thông tin được kiểm tra trước khi đăng.</p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="danhmuc.html">Khám phá danh mục</a>
-            <a class="btn-secondary" href="review-noi-chien.html">Xem review sản phẩm</a>
-          </div>
-          <div class="hero-updates" aria-label="Cập nhật bài viết mới trên trang web">
-            <span class="hero-updates-label">Cập nhật bài mới</span>
-            <div class="hero-updates-list">
-              <a class="hero-update-pill" href="bai-92-thuc-don-7-ngay-com-gia-dinh-du-chat-de-nau-voi-bo-thiet-bi-bep-co-ban.html"><span class="hero-update-badge">Mới</span> Gợi Ý Thực Đơn 7 Ngày Cơm Gia Đình Đủ Chất, </a>
-              <a class="hero-update-pill" href="bai-91-cach-khu-mui-dau-mo-ve-sinh-bep-va-noi-chao-sach-bong-sau-khi-nau.html"><span class="hero-update-badge">Mới</span> Cách Khử Mùi Dầu Mỡ, Vệ Sinh Bếp Và Nồi Chảo</a>
-              <a class="hero-update-pill" href="bai-90-bi-quyet-giu-do-an-nong-sot-ca-ngay-khi-mang-com-van-phong-hoac-di-da-ngoai.html"><span class="hero-update-badge">Mới</span> Bí Quyết Giữ Đồ Ăn Nóng Sốt Cả Ngày Khi Mang</a>
-              <a class="hero-update-pill" href="bai-89-meo-nau-an-tiet-kiem-thoi-gian-cho-nguoi-ban-ron-voi-bep-tu-doi-inverter.html"><span class="hero-update-badge">Mới</span> Mẹo Nấu Ăn Tiết Kiệm Một Nửa Thời Gian Cho N</a>
-              <a class="hero-update-pill" href="bai-88-cach-lam-do-nuong-bbq-chuan-vi-quan-cho-bua-tiec-cuoi-tuan-tai-nha.html"><span class="hero-update-badge">Mới</span> Cách Làm Đồ Nướng BBQ Chuẩn Vị Quán Cho Bữa </a>
-              <a class="hero-update-pill" href="gia-vang-bac-the-gioi.html"><span class="hero-update-badge">Live</span> Giá vàng &amp; bạc thế giới</a>
-              <a class="hero-update-pill" href="xo-so-hom-nay.html"><span class="hero-update-badge">Live</span> Xổ số hôm nay (#xsmb)</a>
-              <a class="hero-update-pill" href="meo-nau-an.html"><span class="hero-update-badge">Mới</span> 20 Mẹo nấu ăn ngon mỗi ngày</a>
-            </div>
-          </div>
-        </div>
-        <div class="hero-collage" aria-label="Hình ảnh nổi bật đồ gia dụng và nhà bếp">
-          <a class="hero-shot main" href="san-pham-noi-chien-15l.html" title="Nồi chiên không dầu 15L">
-            <img src="noi-chien-15l-2.jpg" alt="Nồi chiên không dầu 15 lít">
-            <span class="hero-caption">Nồi chiên 15L</span>
-          </a>
-          <div class="hero-collage-stack">
-            <a class="hero-shot" href="san-pham-may-ep-bosch-mes25a0.html" title="Máy ép trái cây Bosch">
-              <img src="may-ep-bosch-mes25a0.jpg" alt="Máy ép trái cây Bosch MES25A0">
-              <span class="hero-caption">Máy ép trái cây</span>
-            </a>
-            <a class="hero-shot" href="san-pham-binh-giu-nhiet-elmich-el8352.html" title="Bình giữ nhiệt Elmich 1.9L">
-              <img src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bình giữ nhiệt Elmich EL8352 1.9L">
-              <span class="hero-caption">Bình giữ nhiệt 1.9L</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  <div class="wrap" style="margin-top:0;padding-top:12px;">
-    <div class="home-products" style="margin-bottom:36px;">
-      <h2 style="color:var(--navy);">Sản phẩm mới</h2>
-      <p style="color:var(--muted);">Các sản phẩm vừa được thêm vào, kèm thông số và hướng dẫn chi tiết.</p>
-      <div class="hp-grid">
-        <a class="hp-card" href="san-pham-camera-zitek-motioncam-x3-pro.html"><img src="camera-zitek-motioncam-x3-pro.jpg" alt="Camera Cầm Tay ZITEK MotionCam X3 Pro 4K Tặng Thẻ 128GB"><div class="hp-body"><span class="rlabel">Deal Shopee · ZITEK</span><strong>Camera Cầm Tay ZITEK MotionCam X3 Pro 4K Tặng Thẻ 128GB</strong><small>Quay 4K Ultra HD, tự động lấy nét &amp; theo dõi chuyển động, pin 2000mAh, bảo hành 12 tháng.</small></div></a>
-        <a class="hp-card" href="san-pham-camera-hanh-trinh-yyluut-l9.html"><img src="camera-hanh-trinh-yyluut-l9.jpg" alt="Camera Hành Trình Xe Máy YYLUUT L9 Full HD 1080P 60FPS"><div class="hp-body"><span class="rlabel">Deal Shopee · YYLUUT</span><strong>Camera Hành Trình Xe Máy YYLUUT L9 Full HD 1080P 60FPS</strong><small>Quay 1080P 60FPS, pin dùng 5–6 giờ, kháng nước IP67/IP68, bảo hành 12 tháng.</small></div></a>
-        <a class="hp-card" href="san-pham-noi-hap-dien-3-tang-geiyei.html"><img src="noi-hap-dien-3-tang-geiyei.jpg" alt="Nồi Hấp Điện 3 Tầng Đa Năng GEIYEI (Khay Inox 32L / Khay Nhựa 28L)"><div class="hp-body"><span class="rlabel">Deal Shopee · GEIYEI</span><strong>Nồi Hấp Điện 3 Tầng Đa Năng GEIYEI (Khay Inox 32L / Khay Nhựa 28L)</strong><small>3 tầng hấp rộng rãi, công suất lớn, hẹn giờ giữ ấm tự động, tiện hấp gà cá hải sản.</small></div></a>
-        <a class="hp-card" href="san-pham-camera-vlog-5k-ai-gimbal.html"><img src="camera-vlog-5k-ai-gimbal.jpg" alt="Camera Vlog 5K AI Theo Dõi Khuôn Mặt Chống Rung Gimbal Xoay 330°"><div class="hp-body"><span class="rlabel">Deal Shopee · Công nghệ</span><strong>Camera Vlog 5K AI Theo Dõi Khuôn Mặt Chống Rung Gimbal Xoay 330°</strong><small>Quay video 5K Ultra HD, chụp 75MP, AI bám khuôn mặt, màn hình cảm ứng 1.72 inch, WiFi.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-ga-rinnai-noi-dia-nhat.html"><img src="bep-ga-rinnai-noi-dia-nhat.jpg" alt="Bếp Ga Rinnai Hàng Nội Địa Nhật Chống Cháy Nồi Tiết Kiệm Ga 30%"><div class="hp-body"><span class="rlabel">Deal Shopee · Rinnai</span><strong>Bếp Ga Rinnai Hàng Nội Địa Nhật Chống Cháy Nồi Tiết Kiệm Ga 30%</strong><small>Cảm biến chống cháy nồi khi cạn nước, tự khóa ga an toàn, tặng 1 cặp pin đại &amp; dây ga 1m.</small></div></a>
-        <a class="hp-card" href="san-pham-smart-tivi-hikers-65-inch-4k-hk65a500ua.html"><img src="smart-tivi-hikers-65-inch-4k-hk65a500ua.jpg" alt="Smart Tivi Hikers 65 inch 4K HK65A500UA (Điều khiển giọng nói, Android TV)"><div class="hp-body"><span class="rlabel">Deal Shopee · Hikers</span><strong>Smart Tivi Hikers 65 inch 4K HK65A500UA (Điều khiển giọng nói, Android TV)</strong><small>Tivi 65 inch 4K Ultra HD, điều khiển giọng nói, trả góp 0%, bảo hành 2 năm.</small></div></a>
-        <a class="hp-card" href="san-pham-tivi-mini-led-samsung-m77ha-2026.html"><img src="smart-tivi-samsung-vision-ai-mini-led-m77ha-4k-2026.jpg" alt="Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026)"><div class="hp-body"><span class="rlabel">Deal Shopee · Samsung</span><strong>Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026)</strong><small>Smart Tivi Mini LED 4K thế hệ 2026, Samsung Vision AI, bảo hành 2 năm.</small></div></a>
-        <a class="hp-card" href="san-pham-google-tivi-tcl-qd-miniled-55-inch-55t8d.html"><img src="google-tivi-tcl-qd-miniled-55-inch-55t8d.jpg" alt="Google Tivi TCL QD-Mini LED 4K 55 Inch 55T8D (144Hz, HDR10+, Dolby Atmos)"><div class="hp-body"><span class="rlabel">Deal Shopee · TCL</span><strong>Google Tivi TCL QD-Mini LED 4K 55 Inch 55T8D (144Hz, HDR10+, Dolby Atmos)</strong><small>QD-Mini LED 4K 55 inch, tần số quét 144Hz, HDR10+, Dolby Atmos.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-tu-hafele-hc-i2732a-536-61-726.html"><img src="bep-tu-hafele-hc-i2732a.jpg" alt="Bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726"><div class="hp-body"><span class="rlabel">Deal Shopee · Hafele</span><strong>Bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726</strong><small>Kính SCHOTT Ceran, Inverter, công suất tới 4400W, xuất xứ Malaysia, BH 3 năm.</small></div></a>
-        <a class="hp-card" href="san-pham-chuong-cua-man-hinh-tuya-7-inch-1080p.html"><img src="chuong-cua-man-hinh-tuya-7-inch-1080p.jpg" alt="Chuông Cửa Màn Hình Cảm Ứng 7 Inch Tuya WiFi 1080P HD"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫2,914,000</span><strong>Chuông Cửa Màn Hình Cảm Ứng 7 Inch Tuya WiFi 1080P HD</strong><small>Màn hình cảm ứng 7 inch, camera 1080P chống nước, điều khiển qua app Tuya.</small></div></a>
-        <a class="hp-card" href="san-pham-he-thong-bao-dong-fuers-wifi-gsm.html"><img src="he-thong-bao-dong-fuers-wifi-gsm.jpg" alt="Hệ Thống Báo Động An Ninh Gia Đình FUERS WiFi GSM 10 Vùng"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫1,231,000</span><strong>Hệ Thống Báo Động An Ninh Gia Đình FUERS WiFi GSM 10 Vùng</strong><small>Kết nối WiFi + SIM GSM, app Tuya Smart, 10 vùng bảo vệ kèm cảm biến.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-tu-hong-ngoai-junger-sis-66.html"><img src="bep-tu-hong-ngoai-junger-sis-66.jpg" alt="Bếp từ đôi hồng ngoại Junger SIS-66"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫13,290,000</span><strong>Bếp từ đôi hồng ngoại Junger SIS-66</strong><small>Công suất 4200W, Inverter, sản xuất Thái Lan, bảo hành 36 tháng.</small></div></a>
-        <a class="hp-card" href="san-pham-may-loc-nuoc-ro-truliva-eco-600g.html"><img src="may-loc-nuoc-ro-truliva-eco-600g.jpg" alt="Máy lọc nước RO uống trực tiếp Truliva Eco 600G"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫8,990,000</span><strong>Máy lọc nước RO uống trực tiếp Truliva Eco 600G</strong><small>Âm tủ không bình chứa, tốc độ 1,5L/phút, quà tặng 1,5TR &amp; lắp đặt 0đ.</small></div></a>
-        <a class="hp-card" href="san-pham-robot-hut-bui-hitachi-rv-x20p.html"><img src="robot-hut-bui-hitachi-rv-x20p.jpg" alt="Robot Hút Bụi Lau Nhà Hitachi RV-X20P"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫8,790,000</span><strong>Robot Hút Bụi Lau Nhà Hitachi RV-X20P</strong><small>Lực hút 5000Pa, điều hướng LDS lưu 5 bản đồ, bảo hành 24 tháng.</small></div></a>
-        <a class="hp-card" href="san-pham-noi-com-dien-mini-da-nang-hap-lau.html"><img src="noi-com-dien-mini-da-nang-hap-lau.jpg" alt="Nồi cơm điện mini đa năng nấu cơm, hấp, luộc và lẩu"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫658,000</span><strong>Nồi cơm điện mini đa năng nấu cơm, hấp, luộc và lẩu</strong><small>Gọn nhẹ cho gia đình nhỏ, nấu cơm, hấp, luộc và lẩu.</small></div></a>
-        <a class="hp-card" href="san-pham-noi-com-dien-supor-titanium-ih-khong-ma-4l.html"><img src="noi-com-dien-supor-titanium-ih-khong-ma-4l.jpg" alt="Supor | Nồi Cơm Điện Titanium IH Không Mạ 4L"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫13,315,000</span><strong>Supor | Nồi Cơm Điện Titanium IH Không Mạ 4L</strong><small>Lòng niêu Titanium nguyên chất không mạ 4L, kèm xửng hấp tách đường.</small></div></a>
-        <a class="hp-card" href="san-pham-noi-com-dien-supor-titanium-ih-khong-lop-phu.html"><img src="noi-com-dien-supor-titanium-ih-4l.jpg" alt="Supor | Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫11,113,000</span><strong>Supor | Nồi Cơm Điện Titanium Nguyên Chất IH Không Lớp Phủ</strong><small>Lòng nồi Titanium nguyên chất không lớp phủ 4L, IH + khí nóng + hồng ngoại xa.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-am-tu-doi-inverter-feuer-f688.html"><img src="bep-am-tu-doi-inverter-feuer-f688.jpg" alt="Bếp âm từ đôi inverter FEUER F688 - Mặt kính SuperKeramik từ Đức, Sôi liu riu, NK Malaysia, BH 3 năm"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫9,419,000</span><strong>Bếp âm từ đôi inverter FEUER F688 - Mặt kính SuperKeramik từ Đức, Sôi liu riu, NK Malaysia, BH 3 năm</strong><small>Mặt kính SuperKeramik Đức phủ Atranzit, 4200W, sôi liu riu, BH 3 năm.</small></div></a>
-        <a class="hp-card" href="san-pham-bep-dien-tu-doi-nanoco-nicl481.html"><img src="bep-dien-tu-doi-nanoco-nicl481.jpg" alt="Bếp điện từ đôi Nanoco NICL481 - Công nghệ hiện đại, an toàn tuyệt đối!"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫10,900,000</span><strong>Bếp điện từ đôi Nanoco NICL481 - Công nghệ hiện đại, an toàn tuyệt đối!</strong><small>Booster 5200W, công nghệ Inverter Half-Bridge sôi liu riu, mâm dây đồng 100%.</small></div></a>
-        <a class="hp-card" href="san-pham-may-loc-nuoc-robot-hydroelite-9.html"><img src="may-loc-nuoc-robot-hydroelite-9.jpg" alt="Máy Lọc Nước R.O Hydrogen Kiềm Nóng Thông Minh Lạnh ROBOT HydroElite-9"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫11,270,000</span><strong>Máy Lọc Nước R.O Hydrogen Kiềm Nóng Thông Minh Lạnh ROBOT HydroElite-9</strong><small>5 loại nước pH ~7.0–9.5, nóng tức thì 4 mức nhiệt, làm lạnh Block.</small></div></a>
-        <a class="hp-card" href="san-pham-may-loc-nuoc-robot-spring-pro-9410g-ur.html"><img src="may-loc-nuoc-robot-spring-pro-9410g-ur.jpg" alt="Máy Lọc Nước ROBOT Bán Công Nghiệp Lọc R.O + UF SPRING Pro 9410G-UR"><div class="hp-body"><span class="rlabel">Deal Lazada · ₫10,010,000</span><strong>Máy Lọc Nước ROBOT Bán Công Nghiệp Lọc R.O + UF SPRING Pro 9410G-UR</strong><small>10 cấp lọc bảo vệ 3 tầng UF + R.O + RMC-LCD, công suất lọc 100L/H.</small></div></a>
-        <a class="hp-card" href="san-pham-robot-hut-bui-kuchen-ku-ppr2809.html"><img src="robot-hut-bui-kuchen-ku-ppr2809.jpg" alt="Robot lau nhà, hút bụi KU PPR2809 - KUCHEN Đức nhập khẩu chính hãng"><div class="hp-body"><span class="rlabel">Sản phẩm mới · ₫10,500,000</span><strong>Robot lau nhà, hút bụi KU PPR2809 - KUCHEN Đức nhập khẩu chính hãng</strong><small>Thân mỏng 7,5 cm, lực hút 2700Pa, bình nước điện tử 350ml.</small></div></a>
-        <a class="hp-card" href="san-pham-robot-hut-bui-lydsto-r3.html"><img src="robot-hut-bui-lydsto-r3.jpg" alt="Robot hút bụi lau nhà thông minh Xiaomi LYDSTO R3, tự đổ rác (Bản quốc tế)"><div class="hp-body"><span class="rlabel">Sản phẩm mới · ₫5,586,000</span><strong>Robot hút bụi lau nhà thông minh Xiaomi LYDSTO R3, tự đổ rác (Bản quốc tế)</strong><small>Hút bụi lau nhà kết hợp trạm sạc tự đổ rác, bản quốc tế.</small></div></a>
-        <a class="hp-card" href="san-pham-may-hut-bui-khong-day-yofidra-1-5l.html"><img src="may-hut-bui-khong-day-yofidra-1-5l.jpg" alt="Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V</strong><small>Lực hút 27–30KPa, 2 tốc độ, động cơ BL, hộp chứa bụi 1.5L, tương thích pin Makita 18V–21V.</small></div></a>
-        <a class="hp-card" href="san-pham-tu-lanh-luu-tru-insulin-2-8-do.html"><img src="tu-lanh-mini-insulin-2-8-do.jpg" alt="Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Tủ Lạnh Mini Lưu Trữ Thuốc / Insulin 2–8°C</strong><small>Màn hình nhiệt độ, 2 chế độ làm lạnh – giữ ấm, dùng gia đình, văn phòng, ký túc xá &amp; ô tô.</small></div></a>
-        <a class="hp-card" href="san-pham-tu-lanh-o-to-mini-cam-tay-sast-12v-24v.html"><img src="tu-lanh-mini-sast.jpg" alt="Tủ lạnh ô tô mini cầm tay SAST 12V/24V 2 cánh nóng lạnh"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Tủ lạnh ô tô mini cầm tay SAST 12V/24V 2 cánh nóng lạnh</strong><small>2 cánh chia ngăn nóng – lạnh 2 chiều, chạy êm ~50W, dùng ô tô 12V/24V và 220V.</small></div></a>
-        <a class="hp-card" href="san-pham-tu-lanh-toshiba-194l-gr-rt252we-pmv52.html"><img src="tu-lanh-toshiba-194l.jpg" alt="Tủ lạnh Toshiba Inverter 194 lít GR-RT252WE-PMV(52)"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Tủ lạnh Toshiba Inverter 194 lít GR-RT252WE-PMV(52)</strong><small>194L gọn đẹp, ngăn Cooling Zone không cần rã đông, PureBio Ag+ Bio, Origin Inverter.</small></div></a>
-        <a class="hp-card" href="san-pham-binh-giu-nhiet-elmich-el8352.html"><img src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bình giữ nhiệt Elmich 1,9 lít"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Bình giữ nhiệt Elmich 1,9 lít</strong><small>Inox 304, giữ lạnh và giữ nóng lâu, miệng bình rộng dễ vệ sinh.</small></div></a>
-        <a class="hp-card" href="san-pham-bo-dao-redchef-6-mon.html"><img src="bo-dao-redchef-6-mon.jpg" alt="Bộ dao Redchef 6 món"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Bộ dao Redchef 6 món</strong><small>Thép không gỉ, đủ dao cho sơ chế hằng ngày, có giá cắm dao.</small></div></a>
-        <a class="hp-card" href="san-pham-may-ep-bosch-mes25a0.html"><img src="may-ep-bosch-mes25a0.jpg" alt="Máy ép trái cây Bosch MES25A0"><div class="hp-body"><span class="rlabel">Sản phẩm mới</span><strong>Máy ép trái cây Bosch MES25A0</strong><small>Ly tâm 700W, ống nạp lớn, ép nguyên quả và dễ tháo rửa.</small></div></a>
-      </div>
-    </div>
-    <div class="page-head" style="background:transparent;">
-      <h2 style="color:var(--navy);">Bài viết mới nhất</h2>
-      <p>Các bài hướng dẫn và so sánh mới nhất, cập nhật đều đặn.</p>
-    </div>
-<div class="grid">
-        <div class="card"><img class="card-thumb" src="may-hut-bui-khong-day-yofidra-1-5l.jpg" alt="Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn robot hút bụi lau nhà tự động cho căn hộ và nhà phố</h3><p>Hướng dẫn chọn robot hút bụi lau nhà theo công nghệ điều hướng LiDAR, lực hút Pa, dung lượng pin, khả năng vượt gờ và diện tích mặt sàn.</p><a class="more" href="bai-35-cach-chon-robot-hut-bui-lau-nha-tu-dong-cho-gia-dinh.html">Đọc bài →</a></div>
-                <div class="card"><img class="card-thumb" src="smart-tivi-hikers-65-inch-4k-hk65a500ua.jpg" alt="Smart Tivi Hikers 65 inch 4K HK65A500UA" loading="lazy"><div class="tag">Review</div><h3>Review Smart Tivi Hikers 65 inch 4K HK65A500UA: màn hình lớn giá mềm, điều khiển giọng nói</h3><p>Đánh giá chi tiết Smart Tivi Hikers 65 inch 4K HK65A500UA: màn hình lớn 65 inch 4K Ultra HD tràn viền khung kim loại, Android TV tích hợp điều khiển giọng nói, hỗ trợ trả góp 0% và bảo hành 2 năm.</p><a class="more" href="bai-40-review-smart-tivi-hikers-65-inch-4k-hk65a500ua.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="smart-tivi-samsung-vision-ai-mini-led-m77ha-4k-2026.jpg" alt="Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026)" loading="lazy"><div class="tag">Review</div><h3>Review Smart Tivi Samsung Vision AI Mini LED M77HA 4K (2026): có gì mới?</h3><p>Đánh giá chi tiết Tivi Mini LED Samsung M77HA - Mới 2026: công nghệ đèn nền Mini LED 4K độ tương phản cao, Samsung Vision AI 2026, thiết kế MetalStream viền mỏng ba cạnh, bảo hành 2 năm.</p><a class="more" href="bai-39-review-tivi-mini-led-samsung-m77ha-4k-2026.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="google-tivi-tcl-qd-miniled-55-inch-55t8d.jpg" alt="Google Tivi TCL QD-Mini LED 4K 55 Inch 55T8D" loading="lazy"><div class="tag">Review</div><h3>Review Google Tivi TCL QD-Mini LED 4K 55 inch 55T8D: màn hình 144Hz, HDR10+, Dolby Atmos</h3><p>Đánh giá chi tiết Google Tivi TCL QD-Mini LED 4K 55 inch 55T8D: đèn nền QD-Mini LED kết hợp tấm nền HVA, tần số quét gốc 144Hz (hỗ trợ 288 VRR), chuẩn HDR10+ và âm thanh Dolby Atmos.</p><a class="more" href="bai-38-review-google-tivi-tcl-qd-miniled-55-inch-55t8d-144hz.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bep-tu-hafele-hc-i2732a.jpg" alt="Bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726" loading="lazy"><div class="tag">Review</div><h3>Review bếp từ hai vùng nấu Hafele HC-I2732A 536.61.726: kính SCHOTT Ceran, Inverter có đáng mua?</h3><p>Đánh giá chi tiết bếp từ đôi lắp âm Hafele HC-I2732A 536.61.726: mặt kính SCHOTT Ceran, công nghệ Inverter, công suất tối đa 4400W (Booster 2.2 kW), khoét đá 680 × 380 mm, xuất xứ Malaysia.</p><a class="more" href="bai-37-review-bep-tu-doi-hafele-hc-i2732a-536-61-726.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="chuong-cua-man-hinh-tuya-7-inch-1080p.jpg" alt="Chuông Cửa Màn Hình Cảm Ứng 7 Inch Tuya WiFi 1080P HD" loading="lazy"><div class="tag">Review</div><h3>Review chuông cửa màn hình cảm ứng 7 inch Tuya WiFi 1080P HD: có đáng lắp cho nhà phố?</h3><p>Đánh giá chi tiết chuông cửa màn hình cảm ứng 7 inch Tuya WiFi 1080P HD: quan sát góc rộng 140°, đàm thoại 2 chiều qua app Tuya Smart/Smart Life, mở khóa từ xa và lưu thẻ nhớ.</p><a class="more" href="bai-36-review-chuong-cua-man-hinh-tuya-7-inch-1080p-cho-nha-pho.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="tu-lanh-inox-4-canh.jpg" alt="Tủ lạnh công nghiệp inox 4 cánh" loading="lazy"><div class="tag">Bài mới</div><h3>Kinh nghiệm chọn tủ lạnh công nghiệp inox 4 cánh cho quán ăn, nhà hàng</h3><p>Hướng dẫn chọn tủ mát, tủ đông inox 4 cánh cho bếp kinh doanh: dung tích thực, chất liệu inox chống gỉ, chế độ làm lạnh quạt gió và tiêu thụ điện.</p><a class="more" href="bai-34-kinh-nghiem-chon-tu-lanh-cong-nghiep-inox-4-canh-cho-quan-an.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="kerui-bo-bao-dong.jpg" alt="Bộ báo động chống trộm Kerui" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn thiết bị báo động chống trộm cho nhà ở và cửa hàng nhỏ</h3><p>Tiêu chí chọn bộ báo động chống trộm độc lập hoặc kết nối điện thoại: cảm biến cửa từ, hồng ngoại PIR, âm lượng còi hú và pin dự phòng.</p><a class="more" href="bai-33-cach-chon-thiet-bi-bao-dong-chong-trom-cho-nha-o-va-cua-hang.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bo-chao-redchef-9-mon.jpg" alt="Bộ nồi chảo Redchef 9 món" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn bộ nồi chảo chống dính dùng được cho bếp từ</h3><p>Hướng dẫn chọn bộ nồi chảo đồng bộ cho gia đình: chất liệu đáy từ, lớp phủ chống dính an toàn, tay cầm cách nhiệt và kích cỡ đủ dùng.</p><a class="more" href="bai-32-cach-chon-bo-noi-chao-chong-dinh-dung-duoc-cho-bep-tu.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Bếp từ đôi Kangaroo KGIC38D1C" loading="lazy"><div class="tag">Bài mới</div><h3>Kinh nghiệm chọn bếp từ đôi âm cho gia đình nấu ăn hằng ngày</h3><p>Những tiêu chí quan trọng khi chọn bếp từ đôi: mặt kính chịu lực chịu nhiệt, tổng công suất, mâm từ, tính năng an toàn và kích thước khoét đá.</p><a class="more" href="bai-31-kinh-nghiem-chon-bep-tu-doi-am-cho-gia-dinh.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="may-xay-ca-phe-wancle.jpg" alt="Máy xay cà phê mini Wancle" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn máy xay cà phê mini tại nhà giữ trọn hương vị</h3><p>Kinh nghiệm chọn máy xay cà phê mini theo kiểu lưỡi xay, dung tích hộc hạt, độ mịn bột và cách vệ sinh để pha phin hay espresso đều chuẩn vị.</p><a class="more" href="bai-30-cach-chon-may-xay-ca-phe-mini-tai-nha.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="may-xay-nau-kangaroo-kgnm135b01.jpg" alt="Máy xay nấu đa năng Kangaroo KGNM135B01" loading="lazy"><div class="tag">Bài mới</div><h3>Cách chọn máy xay nấu sữa hạt đa năng cho gia đình</h3><p>Hướng dẫn chọn máy xay nấu đa năng theo công suất gia nhiệt, lưỡi dao inox, dung tích cối và độ ồn để nấu sữa hạt, súp, sinh tố tiện lợi.</p><a class="more" href="bai-29-cach-chon-may-xay-nau-sua-hat-da-nang-cho-gia-dinh.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="may-loc-nuoc-kangaroo-kg11s9-h4.jpg" alt="Máy lọc nước" loading="lazy"><div class="tag">Bài viết</div><h3>RO, UF hay nano: nên chọn công nghệ lọc nước nào?</h3><p>Máy lọc nước dùng nhiều công nghệ khác nhau. Hiểu cách mỗi công nghệ hoạt động giúp bạn chọn đúng loại cho nguồn nước nhà mình.</p><a class="more" href="bai-04-ro-uf-hay-nano-nen-chon-cong-nghe-loc-nuoc-nao.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="noi-com-philips-hd3170.jpg" alt="Nồi cơm điện" loading="lazy"><div class="tag">Bài viết</div><h3>Tiêu chí chọn nồi cơm điện cho gia đình</h3><p>Nồi cơm điện là thiết bị dùng hằng ngày nên chất lượng nấu và độ bền rất quan trọng. Bạn nên chọn theo số người ăn và cách nấu của gia đình.</p><a class="more" href="bai-05-tieu-chi-chon-noi-com-dien-cho-gia-dinh.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Bếp từ đôi" loading="lazy"><div class="tag">Bài viết</div><h3>Bếp từ hay bếp hồng ngoại: nên mua loại nào?</h3><p>Bếp từ và bếp hồng ngoại đều phổ biến trong bếp gia đình, nhưng nguyên lý nấu và yêu cầu về nồi hoàn toàn khác nhau.</p><a class="more" href="bai-06-bep-tu-hay-bep-hong-ngoai-nen-mua-loai-nao.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bo-chao-redchef-9-mon.jpg" alt="Bộ nồi chảo chống dính" loading="lazy"><div class="tag">Bài viết</div><h3>Cách chọn chảo chống dính an toàn</h3><p>Chảo chống dính giúp nấu ít dầu và dễ rửa. Để dùng lâu bền và an toàn, bạn cần chú ý đến lớp phủ, đáy chảo và cách sử dụng.</p><a class="more" href="bai-07-cach-chon-chao-chong-dinh-an-toan.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bo-dao-redchef-6-mon.jpg" alt="Bộ dao bếp" loading="lazy"><div class="tag">Bài viết</div><h3>Nên chọn loại dao bếp nào cho gia đình?</h3><p>Một bộ dao bếp tốt giúp nấu nướng nhanh và an toàn hơn. Bạn không cần nhiều dao, chỉ cần vài loại thực sự cần thiết.</p><a class="more" href="bai-08-nen-chon-loai-dao-bep-nao-cho-gia-dinh.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="may-hut-bui-khong-day-yofidra-1-5l.jpg" alt="Máy hút bụi không dây YOFIDRA 1.5L dùng pin Makita 18V–21V" loading="lazy"><div class="tag">Bài viết</div><h3>Máy hút bụi cầm tay: chọn theo nhu cầu</h3><p>Máy hút bụi cầm tay tiện cho việc dọn dẹp nhanh, nhưng mỗi loại phù hợp với không gian và thói quen khác nhau.</p><a class="more" href="bai-09-may-hut-bui-cam-tay-chon-theo-nhu-cau.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="noi-com-philips-hd3170.jpg" alt="Nồi điện gia đình" loading="lazy"><div class="tag">Bài viết</div><h3>Nồi áp suất điện có nên mua không?</h3><p>Nồi áp suất điện giúp nấu nhanh các món cần hầm lâu. Tuy nhiên, không phải gia đình nào cũng cần một chiếc.</p><a class="more" href="bai-10-noi-ap-suat-dien-co-nen-mua-khong.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Thiết bị bếp" loading="lazy"><div class="tag">Bài viết</div><h3>Chọn lò vi sóng theo kích thước bếp</h3><p>Lò vi sóng chiếm khá nhiều không gian trên bàn bếp. Đo đạc trước khi mua giúp bạn tránh chọn nhầm kích thước.</p><a class="more" href="bai-11-chon-lo-vi-song-theo-kich-thuoc-bep.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="binh-giu-nhiet-elmich-el8352.jpg" alt="Bình giữ & đun nước" loading="lazy"><div class="tag">Bài viết</div><h3>Dung tích và chất liệu bình đun siêu tốc</h3><p>Bình đun siêu tốc là thiết bị đun nước nhanh và tiết kiệm thời gian. Dung tích và chất liệu thân bình ảnh hưởng đến cách bạn sử dụng.</p><a class="more" href="bai-12-dung-tich-va-chat-lieu-binh-dun-sieu-toc.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="may-xay-ca-phe-wancle.jpg" alt="Pha chế tại nhà" loading="lazy"><div class="tag">Bài viết</div><h3>Máy pha cà phê mini cho gia đình</h3><p>Máy pha cà phê mini giúp bạn thưởng thức cà phê tại nhà mà không cần ra quán. Nên chọn loại phù hợp với cách bạn uống cà phê.</p><a class="more" href="bai-13-may-pha-ca-phe-mini-cho-gia-dinh.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="noi-chien-15l-2.jpg" alt="Nồi chiên không dầu" loading="lazy"><div class="tag">Bài viết</div><h3>Cách bảo quản nồi chiên không dầu đúng cách</h3><p>Nồi chiên không dầu bền hơn nếu được vệ sinh và cất giữ đúng cách. Một số thói quen nhỏ có thể làm giảm tuổi thọ máy rất nhanh.</p><a class="more" href="bai-14-cach-bao-quan-noi-chien-khong-dau-dung-cach.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="may-ep-bosch-mes25a0.jpg" alt="Máy ép & máy xay" loading="lazy"><div class="tag">Bài viết</div><h3>Cách vệ sinh máy xay và máy ép</h3><p>Máy xay và máy ép tiếp xúc trực tiếp với thực phẩm nên cần vệ sinh kỹ sau mỗi lần dùng. Vệ sinh đúng cách cũng giúp bảo vệ lưỡi dao và gioăng cao su.</p><a class="more" href="bai-15-cach-ve-sinh-may-xay-va-may-ep.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bo-chao-redchef-9-mon.jpg" alt="Mua đồ gia dụng online" loading="lazy"><div class="tag">Bài viết</div><h3>Sai lầm thường gặp khi mua đồ gia dụng online</h3><p>Mua đồ gia dụng trên sàn thương mại điện tử tiện lợi, nhưng dễ mắc một số sai lầm nếu chỉ nhìn giá và hình ảnh.</p><a class="more" href="bai-16-sai-lam-thuong-gap-khi-mua-do-gia-dung-online.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bep-tu-kangaroo-kgic38d1c.jpg" alt="Công suất W" loading="lazy"><div class="tag">Bài viết</div><h3>Cách đọc công suất (W) trên nhãn sản phẩm</h3><p>Công suất là thông số xuất hiện trên hầu hết đồ gia dụng. Hiểu ý nghĩa của nó giúp bạn so sánh các sản phẩm chính xác hơn.</p><a class="more" href="bai-17-cach-doc-cong-suat-w-tren-nhan-san-pham.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="may-xay-ca-phe-wancle.jpg" alt="Đánh giá sản phẩm" loading="lazy"><div class="tag">Bài viết</div><h3>Cách kiểm tra đánh giá sản phẩm trên sàn thương mại điện tử</h3><p>Đánh giá của người mua là nguồn thông tin quan trọng, nhưng không phải đánh giá nào cũng đáng tin. Biết cách lọc giúp bạn ra quyết định tốt hơn.</p><a class="more" href="bai-18-cach-kiem-tra-danh-gia-san-pham-tren-san-thuong-mai-die.html">Đọc bài →</a></div>
-        <div class="card"><img class="card-thumb" src="bo-dao-redchef-6-mon.jpg" alt="Dụng cụ nhà bếp cơ bản" loading="lazy"><div class="tag">Bài viết</div><h3>Bộ dụng cụ nhà bếp cơ bản cho người mới ở riêng</h3><p>Khi mới ở riêng, bạn không cần mua đầy đủ mọi thứ ngay. Một bộ dụng cụ cơ bản đủ để nấu phần lớn món ăn hằng ngày.</p><a class="more" href="bai-19-bo-dung-cu-nha-bep-co-ban-cho-nguoi-moi-o-rieng.html">Đọc bài →</a></div>
-      </div>
-  </div>
-</section>
-<div class="featured-comparisons-bar" style="margin:20px auto;max-width:1160px;padding:14px 18px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;">
-  <strong style="color:#0f172a;margin-right:10px;">Bài so sánh nổi bật:</strong> <a href="bai-71-so-sanh-camera-vlog-5k-ai-gimbal-zitek-motioncam-x3-pro-va-camera-hanh-trinh-yyluut-l9.html" style="color:#0f4c81;text-decoration:underline;">So sánh Camera Vlog 5K, ZITEK MotionCam X3 Pro &amp; YYLUUT L9</a> · <a href="bai-72-so-sanh-bep-ga-rinnai-noi-dia-nhat-voi-bep-tu-doi-elmich-ice8852-feuer-f688-nanoco-nicl481.html" style="color:#0f4c81;text-decoration:underline;">So sánh Bếp Ga Rinnai Nội Địa Nhật với Bếp Từ Đôi Elmich, Feuer &amp; Nanoco</a>
-</div>
-</main>
-
-<footer>
-  <div class="wrap foot-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
-    <div>
-      <h4>shopping24h</h4>
-      <p>Review và so sánh đồ gia dụng, nhà bếp nhỏ. Một số liên kết là liên kết tiếp thị liên kết.</p>
-    </div>
-    <div>
-      <h4>Điều hướng</h4>
-      <a href="index.html">Trang chủ</a>
-      <a href="danhmuc.html">Danh mục</a>
-      <a href="review-noi-chien.html">Review mẫu</a>
-      <a href="baiviet.html">Bài viết</a>
-    </div>
-    <div>
-      <h4>Thông tin</h4>
-      <a href="gioi-thieu.html">Giới thiệu</a>
-      <a href="faq.html">Hỏi đáp (FAQ)</a>
-      <a href="mailto:trailuongtai01@gmail.com">trailuongtai01@gmail.com</a>
-    </div>
-  </div>
-    <div>
-      <h4>Nhận bài mới</h4>
-      <div class="newsletter-box">
-        <p>Đăng ký nhận bài review &amp; hướng dẫn chọn đồ gia dụng mới nhất qua Google Form hoặc Mailchimp.</p>
-        <form class="newsletter-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdw25Kgt6mpYR2ctcSRulPnN6BTyVxJtlpHXf9lqGK-90i5-w/viewform?usp=publish-editor" method="get" target="_blank" rel="noopener">
-          <input type="email" name="email" aria-label="Nhập địa chỉ email nhận bài mới" placeholder="Email của bạn (tùy chọn)">
-          <button type="submit">Đăng ký bài mới</button>
-        </form>
-        <div class="newsletter-note">Mở biểu mẫu đăng ký trên <a href="https://docs.google.com/forms/d/e/1FAIpQLSdw25Kgt6mpYR2ctcSRulPnN6BTyVxJtlpHXf9lqGK-90i5-w/viewform?usp=publish-editor" target="_blank" rel="noopener">Google Form</a> (có thể đổi sang Mailchimp dễ dàng).</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap copy">© 2026 shopping24h. Đã đăng ký bản quyền.</div>
-</footer>
-<a class="totop" href="#top" aria-label="Lên đầu trang">↑</a>
 
 <script>
 (function(){
@@ -2237,7 +1115,6 @@ a.buy-btn .dot {
 })();
 </script>
 
-
 <div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Thông báo cookie" style="display:none;">
   <div class="cookie-text">Website dùng cookie để đo lượt truy cập bằng Google Analytics và cải thiện nội dung. Bạn có thể xem thêm tại <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</div>
   <div class="cookie-actions">
@@ -2285,3 +1162,4 @@ a.buy-btn .dot {
 </script>
 </body>
 </html>
+```
