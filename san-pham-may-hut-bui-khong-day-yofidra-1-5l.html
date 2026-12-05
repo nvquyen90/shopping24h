@@ -895,6 +895,289 @@ a.buy-btn .dot {
     border-color: var(--accent);
     background: #fff5f0;
   }
+
+/* === v91: Gắn link Công cụ bếp & Bảo dưỡng thiết bị + Thu gọn đầu trang & chân trang cân đối === */
+@media (min-width: 900px) {
+  header.sidebar-nav,
+  header:has(.nav-bar) {
+    width: 216px !important;
+  }
+  header .nav-bar {
+    padding: 14px 10px 18px !important;
+  }
+  header .logo {
+    padding: 0 6px 10px !important;
+    font-size: 1.28rem !important;
+    margin-bottom: 4px !important;
+  }
+  .menu-group {
+    padding: 10px 10px 4px !important;
+    font-size: 0.68rem !important;
+  }
+  .menu a {
+    padding: 6px 10px !important;
+    font-size: 0.87rem !important;
+    line-height: 1.25 !important;
+    gap: 8px !important;
+  }
+  .menu a svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  body > .search-bar,
+  body > main,
+  body > footer,
+  .search-bar,
+  main,
+  footer {
+    margin-left: 216px !important;
+  }
+}
+
+footer {
+  padding: 24px 0 16px !important;
+  font-size: 0.86rem !important;
+}
+footer .wrap.foot-grid,
+.foot-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px 20px !important;
+  align-items: start !important;
+}
+@media (max-width: 980px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+footer h4 {
+  margin: 0 0 8px !important;
+  font-size: 0.92rem !important;
+}
+footer p {
+  margin: 0 0 8px !important;
+  line-height: 1.45 !important;
+  font-size: 0.84rem !important;
+}
+footer a {
+  margin-bottom: 4px !important;
+  font-size: 0.85rem !important;
+  line-height: 1.35 !important;
+}
+.newsletter-box {
+  padding: 10px 12px !important;
+  margin-top: 6px !important;
+  border-radius: 10px !important;
+}
+.newsletter-box p {
+  margin: 0 0 8px !important;
+  font-size: 0.82rem !important;
+  line-height: 1.35 !important;
+}
+.newsletter-form input[type="email"] {
+  padding: 7px 10px !important;
+  font-size: 0.84rem !important;
+}
+.newsletter-form button {
+  padding: 7px 12px !important;
+  font-size: 0.84rem !important;
+}
+.newsletter-note {
+  margin-top: 6px !important;
+  font-size: 0.76rem !important;
+  line-height: 1.3 !important;
+}
+.copy {
+  margin-top: 16px !important;
+  padding-top: 12px !important;
+  font-size: 0.8rem !important;
+}
+
+
+/* === v94: Thanh điều hướng ngang gọn gàng trên cùng & Chân trang siêu gọn chuẩn đẹp === */
+@media (min-width: 900px) {
+  header,
+  header.sidebar-nav,
+  header:has(.nav-bar) {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 44px !important;
+    overflow: visible !important;
+    box-shadow: 0 2px 8px rgba(15, 27, 45, 0.14) !important;
+    z-index: 60 !important;
+  }
+  header .nav-bar {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    max-width: 1280px !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 5px 16px !important;
+    gap: 10px !important;
+  }
+  header .logo {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 1.08rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  header .logo svg.logo-icon {
+    width: 20px !important;
+    height: 20px !important;
+    margin-right: 6px !important;
+  }
+  .menu-toggle {
+    display: none !important;
+  }
+  .menu-group {
+    display: none !important;
+  }
+  nav.menu,
+  .menu {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    position: static !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 2px 4px !important;
+    flex: 1 1 auto !important;
+  }
+  .menu a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  .menu a svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  body > .search-bar,
+  body > main,
+  body > footer,
+  .search-bar,
+  main,
+  footer {
+    margin-left: 0 !important;
+  }
+}
+
+.search-bar {
+  padding: 8px 0 !important;
+}
+.search-bar .wrap {
+  max-width: 1280px !important;
+}
+.search-box input {
+  padding: 7px 12px !important;
+  font-size: 0.88rem !important;
+}
+.quick-tags {
+  margin-top: 6px !important;
+  gap: 5px !important;
+}
+.qtag {
+  padding: 3px 9px !important;
+  font-size: 0.76rem !important;
+}
+
+footer {
+  padding: 16px 0 12px !important;
+  font-size: 0.8rem !important;
+}
+footer .wrap {
+  max-width: 1280px !important;
+}
+footer .wrap.foot-grid,
+.foot-grid {
+  display: grid !important;
+  grid-template-columns: 1.2fr 1fr 1fr 1.5fr !important;
+  gap: 12px 18px !important;
+  align-items: start !important;
+}
+@media (max-width: 900px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+footer h4 {
+  margin: 0 0 5px !important;
+  font-size: 0.85rem !important;
+}
+footer p {
+  margin: 0 0 5px !important;
+  line-height: 1.35 !important;
+  font-size: 0.78rem !important;
+}
+footer a {
+  margin-bottom: 2px !important;
+  font-size: 0.79rem !important;
+  line-height: 1.3 !important;
+}
+.newsletter-box {
+  padding: 8px 10px !important;
+  margin-top: 4px !important;
+  border-radius: 8px !important;
+}
+.newsletter-box p {
+  margin: 0 0 6px !important;
+  font-size: 0.76rem !important;
+  line-height: 1.3 !important;
+}
+.newsletter-form {
+  gap: 6px !important;
+}
+.newsletter-form input[type="email"] {
+  padding: 5px 8px !important;
+  font-size: 0.78rem !important;
+}
+.newsletter-form button {
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+}
+.newsletter-note {
+  margin-top: 4px !important;
+  font-size: 0.72rem !important;
+  line-height: 1.25 !important;
+}
+.copy {
+  margin-top: 10px !important;
+  padding-top: 8px !important;
+  font-size: 0.75rem !important;
+}
+
 </style>
 
 <meta property="og:site_name" content="shopping24h">
@@ -1107,6 +1390,7 @@ a.buy-btn .dot {
       <a href="danhmuc.html">Danh mục</a>
       <a href="review-noi-chien.html">Review mẫu</a>
       <a href="baiviet.html">Bài viết</a>
+      <a href="cong-cu-bep.html">Công cụ bếp</a>
     </div>
     <div>
       <h4>Thông tin</h4>
