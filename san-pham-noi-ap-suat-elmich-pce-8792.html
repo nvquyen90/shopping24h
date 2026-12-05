@@ -1172,6 +1172,87 @@ footer a {
   font-size: 0.75rem !important;
 }
 
+
+/* === v103: Chân trang gọn chiều cao, cân đối 4 cột đều hàng === */
+footer {
+  padding: 18px 0 14px !important;
+  font-size: 0.82rem !important;
+}
+footer .wrap.foot-grid,
+.foot-grid {
+  display: grid !important;
+  grid-template-columns: 1.25fr 1fr 1fr 1.55fr !important;
+  gap: 12px 20px !important;
+  align-items: start !important;
+}
+footer h4 {
+  margin: 0 0 6px !important;
+  font-size: 0.88rem !important;
+}
+footer p {
+  margin: 0 0 6px !important;
+  font-size: 0.8rem !important;
+  line-height: 1.38 !important;
+}
+footer a {
+  margin-bottom: 3px !important;
+  font-size: 0.8rem !important;
+  line-height: 1.32 !important;
+}
+.newsletter-box {
+  padding: 9px 12px !important;
+  margin-top: 4px !important;
+  border-radius: 10px !important;
+}
+.newsletter-box p {
+  margin: 0 0 6px !important;
+  font-size: 0.78rem !important;
+  line-height: 1.32 !important;
+}
+.newsletter-note {
+  margin-top: 5px !important;
+  font-size: 0.74rem !important;
+  line-height: 1.3 !important;
+}
+.newsletter-form {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  align-items: center !important;
+}
+.newsletter-form input[type="email"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 6px 10px !important;
+  font-size: 0.8rem !important;
+}
+.newsletter-form button {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 6px 12px !important;
+  font-size: 0.8rem !important;
+}
+.copy {
+  margin-top: 12px !important;
+  padding-top: 10px !important;
+  font-size: 0.76rem !important;
+}
+@media (max-width: 960px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  footer .wrap.foot-grid,
+  .foot-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .newsletter-form {
+    flex-wrap: wrap !important;
+  }
+}
+
 </style>
 
 <meta property="og:site_name" content="shopping24h">
@@ -1386,7 +1467,6 @@ footer a {
       <a href="faq.html">Hỏi đáp (FAQ)</a>
       <a href="mailto:trailuongtai01@gmail.com">trailuongtai01@gmail.com</a>
     </div>
-  </div>
     <div>
       <h4>Nhận bài mới</h4>
       <div class="newsletter-box">
