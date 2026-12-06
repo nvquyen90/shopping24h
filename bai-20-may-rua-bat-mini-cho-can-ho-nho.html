@@ -1315,6 +1315,14 @@ footer a {
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8174775743094511"
      crossorigin="anonymous"></script>
 <style>@media (min-width:1025px){footer .wrap.foot-grid,.foot-grid{grid-template-columns:1.2fr 1fr 1fr 1fr 1.6fr !important;}}</style>
+<style id="s24-adfix">
+/* v112: ẩn khung quảng cáo trống phía trên chân trang */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+.ad-slot-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]),.ad-infeed-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]),.ad-slot-wrap.s24-empty,.ad-infeed-wrap.s24-empty{display:none!important}
+.cmt-msg:empty{display:none}
+main{padding-bottom:0}
+footer{clear:both;position:relative}
+</style>
 </head>
 <body id="top">
 
@@ -1914,5 +1922,23 @@ footer a {
 </script>
 
 <script src="s24-track.js" defer></script>
+<script id="s24-adfix-js">
+(function(){
+  function check(){
+    document.querySelectorAll('.ad-slot-wrap,.ad-infeed-wrap').forEach(function(w){
+      var ins=w.querySelector('ins.adsbygoogle');
+      var st=ins&&ins.getAttribute('data-ad-status');
+      var empty=!ins||st==='unfilled'||(st!=='filled'&&ins.offsetHeight<20);
+      w.classList.toggle('s24-empty',!!empty);
+    });
+  }
+  window.addEventListener('load',function(){
+    setTimeout(check,2500);setTimeout(check,6000);
+    document.querySelectorAll('ins.adsbygoogle').forEach(function(i){
+      new MutationObserver(check).observe(i,{attributes:true,attributeFilter:['data-ad-status']});
+    });
+  });
+})();
+</script>
 </body>
 </html>
