@@ -54,3 +54,4 @@
   .cmt-stars-on, .cmt-stars-off { font-size:0.82rem !important; }
   .cmt-stars-num { font-size:0.75rem !important; }
 }
+.cmt-msg:empty{display:none}
