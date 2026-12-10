@@ -840,6 +840,35 @@ a.buy-btn .dot {
 .model-links .buy-btn, .buy-row .buy-btn { width: auto !important; min-width: 210px; justify-content: center; gap: 8px; }
 .model-links .btn-detail, .buy-row .btn-detail { width: auto !important; display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; background: #162438; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
 
+
+/* === Highlight sáng đẹp cho menu khi hover & active === */
+.menu a {
+  position: relative;
+  transition: all 0.25s ease !important;
+  border: 1px solid transparent !important;
+}
+.menu a:hover {
+  background: rgba(242, 107, 58, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(242, 107, 58, 0.4) !important;
+  transform: translateY(-1px);
+}
+.menu a.active {
+  background: linear-gradient(135deg, rgba(242, 107, 58, 0.32) 0%, rgba(242, 107, 58, 0.14) 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(242, 107, 58, 0.8) !important;
+  box-shadow: 0 0 14px rgba(242, 107, 58, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+.menu a.active svg {
+  stroke: #ff8c61 !important;
+  filter: drop-shadow(0 0 5px rgba(242, 107, 58, 0.9));
+  opacity: 1 !important;
+}
+.menu a:active {
+  transform: scale(0.97);
+}
+
 </style>
 
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -1381,7 +1410,7 @@ footer a {
       <div class="menu-group">Tổng quan</div>
       <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Trang chủ</a>
       <a href="danhmuc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Danh mục</a>
-      <a href="review-noi-chien.html"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Review mẫu</a>
+      <a href="review-mau-san-pham.html"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Review mẫu</a>
       <a href="baiviet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>Bài viết</a>
       <a href="tu-lanh-inox-4-canh-nha-hang.html"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>Tủ lạnh nhà hàng</a>
       <div class="menu-group">Thông tin</div>
@@ -1860,7 +1889,7 @@ footer a {
       <h4>Điều hướng</h4>
       <a href="index.html">Trang chủ</a>
       <a href="danhmuc.html">Danh mục</a>
-      <a href="review-noi-chien.html">Review mẫu</a>
+      <a href="review-mau-san-pham.html">Review mẫu</a>
       <a href="baiviet.html">Bài viết</a>
       <a href="cong-cu-bep.html">Công cụ bếp</a>
       <a href="goc-deal.html">Góc deal</a>
@@ -1895,5 +1924,21 @@ footer a {
   <div class="wrap copy">© 2026 shopping24h. Đã đăng ký bản quyền.</div>
 </footer>
 <script src="s24-track.js" defer></script>
+
+<script>
+(function () {
+  var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var target = file;
+  if (file.indexOf('bai-') === 0) target = 'baiviet.html';
+  else if (file.indexOf('san-pham-') === 0) target = 'review-mau-san-pham.html';
+  else if (file === 'so-sanh-nhanh.html' || file === 'combo-nha-bep.html' || file === 'goc-deal.html') target = 'danhmuc.html';
+
+  document.querySelectorAll('#menu a').forEach(function (a) {
+    var href = (a.getAttribute('href') || '').toLowerCase();
+    a.classList.toggle('active', href === target || href === file);
+  });
+})();
+</script>
+
 </body>
 </html>

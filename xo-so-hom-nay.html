@@ -736,6 +736,35 @@ footer a {
   }
 }
 
+
+/* === Highlight sáng đẹp cho menu khi hover & active === */
+.menu a {
+  position: relative;
+  transition: all 0.25s ease !important;
+  border: 1px solid transparent !important;
+}
+.menu a:hover {
+  background: rgba(242, 107, 58, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(242, 107, 58, 0.4) !important;
+  transform: translateY(-1px);
+}
+.menu a.active {
+  background: linear-gradient(135deg, rgba(242, 107, 58, 0.32) 0%, rgba(242, 107, 58, 0.14) 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(242, 107, 58, 0.8) !important;
+  box-shadow: 0 0 14px rgba(242, 107, 58, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+.menu a.active svg {
+  stroke: #ff8c61 !important;
+  filter: drop-shadow(0 0 5px rgba(242, 107, 58, 0.9));
+  opacity: 1 !important;
+}
+.menu a:active {
+  transform: scale(0.97);
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8174775743094511"
      crossorigin="anonymous"></script>
@@ -786,7 +815,7 @@ footer a {
       <div class="menu-group">Tổng quan</div>
       <a href="index.html">Trang chủ</a>
       <a href="danhmuc.html">Danh mục</a>
-      <a href="review-noi-chien.html">Review mẫu</a>
+      <a href="review-mau-san-pham.html">Review mẫu</a>
       <a href="baiviet.html">Bài viết</a>
       <div class="menu-group">Thông tin</div>
       <a href="gioi-thieu.html">Giới thiệu</a>
@@ -1297,7 +1326,7 @@ footer a {
       <h4>Điều hướng</h4>
       <a href="index.html">Trang chủ</a>
       <a href="danhmuc.html">Danh mục</a>
-      <a href="review-noi-chien.html">Review mẫu</a>
+      <a href="review-mau-san-pham.html">Review mẫu</a>
       <a href="baiviet.html">Bài viết</a>
       <a href="cong-cu-bep.html">Công cụ bếp</a>
       <a href="goc-deal.html">Góc deal</a>
@@ -1332,5 +1361,21 @@ footer a {
   <div class="wrap copy">© 2026 shopping24h. Đã đăng ký bản quyền.</div>
 </footer>
 <script src="s24-track.js" defer></script>
+
+<script>
+(function () {
+  var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var target = file;
+  if (file.indexOf('bai-') === 0) target = 'baiviet.html';
+  else if (file.indexOf('san-pham-') === 0) target = 'review-mau-san-pham.html';
+  else if (file === 'so-sanh-nhanh.html' || file === 'combo-nha-bep.html' || file === 'goc-deal.html') target = 'danhmuc.html';
+
+  document.querySelectorAll('#menu a').forEach(function (a) {
+    var href = (a.getAttribute('href') || '').toLowerCase();
+    a.classList.toggle('active', href === target || href === file);
+  });
+})();
+</script>
+
 </body>
 </html>
